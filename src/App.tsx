@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AccountPage } from './components/AccountPage';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { AuthModal } from './components/AuthModal';
@@ -50,8 +52,32 @@ function getDocumentTitle(route: RouteMatch): string {
   }
 }
 
+function getVercelRoutePattern(route: RouteMatch): string {
+  switch (route.page) {
+    case 'home':
+      return '/';
+    case 'collections':
+      return '/collections/[category]';
+    case 'product':
+      return '/products/[handle]';
+    case 'account':
+      return '/account';
+    case 'science':
+      return '/pages/science';
+    case 'contact':
+      return '/pages/contact';
+    case 'shipping-policy':
+      return '/policies/shipping';
+    case 'returns-policy':
+      return '/policies/returns';
+    case 'not-found':
+      return '/404';
+  }
+}
+
 function StorefrontRoutes() {
-  const { route } = useRouter();
+  const { route, pathname } = useRouter();
+  const vercelRoute = getVercelRoutePattern(route);
 
   useEffect(() => {
     document.title = getDocumentTitle(route);
@@ -61,38 +87,48 @@ function StorefrontRoutes() {
     throw new Error('STORE_PRODUCTS must include at least one product.');
   }
 
-  switch (route.page) {
-    case 'home':
-      return <HomePage flagshipProduct={FLAGSHIP_PRODUCT} />;
-    case 'collections':
-      return <CollectionPage category={route.category} />;
-    case 'product': {
-      const matched = findProductByHandle(route.handle);
-      if (!matched) {
-        return <NotFoundPage path={`/products/${route.handle}`} />;
+  const renderPage = () => {
+    switch (route.page) {
+      case 'home':
+        return <HomePage flagshipProduct={FLAGSHIP_PRODUCT} />;
+      case 'collections':
+        return <CollectionPage category={route.category} />;
+      case 'product': {
+        const matched = findProductByHandle(route.handle);
+        if (!matched) {
+          return <NotFoundPage path={`/products/${route.handle}`} />;
+        }
+        return (
+          <ProductDetailPage
+            key={matched.id}
+            product={matched}
+            showRelated
+            headingLevel="h1"
+          />
+        );
       }
-      return (
-        <ProductDetailPage
-          key={matched.id}
-          product={matched}
-          showRelated
-          headingLevel="h1"
-        />
-      );
+      case 'account':
+        return <AccountPage />;
+      case 'science':
+        return <SciencePage />;
+      case 'contact':
+        return <ContactPage />;
+      case 'shipping-policy':
+        return <PolicyPage kind="shipping" />;
+      case 'returns-policy':
+        return <PolicyPage kind="returns" />;
+      case 'not-found':
+        return <NotFoundPage path={route.path} />;
     }
-    case 'account':
-      return <AccountPage />;
-    case 'science':
-      return <SciencePage />;
-    case 'contact':
-      return <ContactPage />;
-    case 'shipping-policy':
-      return <PolicyPage kind="shipping" />;
-    case 'returns-policy':
-      return <PolicyPage kind="returns" />;
-    case 'not-found':
-      return <NotFoundPage path={route.path} />;
-  }
+  };
+
+  return (
+    <>
+      {renderPage()}
+      <SpeedInsights route={vercelRoute} />
+      <Analytics route={vercelRoute} path={pathname} />
+    </>
+  );
 }
 
 export function App() {

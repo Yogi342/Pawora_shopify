@@ -8,6 +8,7 @@ A headless Shopify Hydrogen-inspired e-commerce storefront built with **React (V
 - **Styling:** Tailwind CSS v4
 - **Icons:** `lucide-react` + official PAWORA SVG/PNG brand assets
 - **Data Layer:** Shopify Storefront GraphQL-shaped catalog (`src/data/products.ts`)
+- **Observability:** `@vercel/speed-insights` + `@vercel/analytics` (route-aware Core Web Vitals & traffic)
 
 ## Key CRO Features
 - **Slide-Out Cart Drawer** (`React Context` + `localStorage` persistence)
