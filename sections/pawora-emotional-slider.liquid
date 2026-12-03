@@ -1,0 +1,173 @@
+{% schema %}
+{
+  "name": "PAWORA Emotional Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Text",
+      "default": "💔 Separation Anxiety to Pure Daily Bliss"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Happens While You're Away?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "78% of indoor pets suffer from silent loneliness, pacing, and stress. See how PAWORA transforms their daily life into active joy and restorative peace."
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before Label",
+      "default": "Without PAWORA (The Lonely Pet)"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After Label",
+      "default": "With PAWORA (Pure Joy & Calm)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Emotional Slider"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="pawora-emotion-section" id="pawora-transformation">
+  <div class="pawora-container">
+    
+    <!-- Section Header -->
+    <div class="pawora-section-header">
+      <div class="pawora-pill-tag pawora-pill-emotion">
+        <span>{{ section.settings.badge }}</span>
+      </div>
+      <h2 class="pawora-emotion-title">{{ section.settings.heading }}</h2>
+      <p class="pawora-emotion-sub">{{ section.settings.subheading }}</p>
+    </div>
+
+    <!-- Interactive Before / After Dual Stage -->
+    <div class="pawora-emotion-stage-wrap">
+      
+      <!-- Mode Toggle Buttons -->
+      <div class="pawora-emotion-toggle-bar">
+        <button type="button" class="pawora-etoggle-btn" data-mode="before">
+          <span class="pawora-etoggle-icon">🥺</span>
+          <span>The Lonely Pet (Before)</span>
+        </button>
+        <button type="button" class="pawora-etoggle-btn active" data-mode="after">
+          <span class="pawora-etoggle-icon">✨</span>
+          <span>The PAWORA Joy (After)</span>
+        </button>
+      </div>
+
+      <!-- Split Interactive Card Grid -->
+      <div class="pawora-emotion-grid">
+        
+        <!-- Left: The Lonely Pet (Separation Anxiety) -->
+        <div class="pawora-emotion-card pawora-card-before" id="pawora-emotion-before">
+          <div class="pawora-ecard-badge pawora-ecard-badge-sad">
+            <span>⚠️ Silent Separation Stress</span>
+          </div>
+          <div class="pawora-ecard-media">
+            <img 
+              src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=700&q=80" 
+              alt="Lonely Dog Waiting by Window"
+              class="pawora-ecard-img"
+              loading="lazy"
+              width="500"
+              height="340"
+            >
+            <div class="pawora-ecard-media-overlay pawora-overlay-muted"></div>
+            <!-- Interactive Distress Markers -->
+            <div class="pawora-ecard-marker pawora-marker-1" title="Door Pacing & Whining">
+              <span class="pawora-pulse-dot"></span>
+              <span class="pawora-marker-tip">8+ hours waiting alone</span>
+            </div>
+            <div class="pawora-ecard-marker pawora-marker-2" title="Destructive Chewing">
+              <span class="pawora-pulse-dot"></span>
+              <span class="pawora-marker-tip">Furniture chewing & scratching</span>
+            </div>
+          </div>
+          <div class="pawora-ecard-body">
+            <h3 class="pawora-ecard-h3">Boredom, Guilt & Anxiety</h3>
+            <ul class="pawora-ecard-list pawora-list-sad">
+              <li>
+                <span class="pawora-li-icon">✖</span>
+                <span><strong>Separation Heartache:</strong> Waiting endlessly by the door with restless pacing.</span>
+              </li>
+              <li>
+                <span class="pawora-li-icon">✖</span>
+                <span><strong>Frustration Destructiveness:</strong> Chewing table legs, pillows, or curtains out of sheer under-stimulation.</span>
+              </li>
+              <li>
+                <span class="pawora-li-icon">✖</span>
+                <span><strong>Stiff, Uneasy Rest:</strong> Sleeping on hard floor tiles causing joint discomfort & anxiety.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: The Transformed Pet (Pure Tail-Wagging Bliss) -->
+        <div class="pawora-emotion-card pawora-card-after highlighted" id="pawora-emotion-after">
+          <div class="pawora-ecard-badge pawora-ecard-badge-joy">
+            <span>✨ 100% Tail-Wagging Happiness</span>
+          </div>
+          <div class="pawora-ecard-media">
+            <img 
+              src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80" 
+              alt="Happy Dog Playing Joyfully"
+              class="pawora-ecard-img"
+              loading="lazy"
+              width="500"
+              height="340"
+            >
+            <div class="pawora-ecard-media-overlay pawora-overlay-golden"></div>
+            <!-- Interactive Joy Markers -->
+            <div class="pawora-ecard-marker pawora-marker-joy-1" title="Interactive Brain Stimulation">
+              <span class="pawora-pulse-dot pawora-pulse-joy"></span>
+              <span class="pawora-marker-tip">45+ mins daily mental exercise</span>
+            </div>
+            <div class="pawora-ecard-marker pawora-marker-joy-2" title="Deep Orthopedic Calm">
+              <span class="pawora-pulse-dot pawora-pulse-joy"></span>
+              <span class="pawora-marker-tip">CloudFluff™ deep restorative sleep</span>
+            </div>
+          </div>
+          <div class="pawora-ecard-body">
+            <h3 class="pawora-ecard-h3">Pure Energy, Bonding & Deep Sleep</h3>
+            <ul class="pawora-ecard-list pawora-list-joy">
+              <li>
+                <span class="pawora-li-icon">✓</span>
+                <span><strong>45+ Mins Daily Brain IQ:</strong> Smart bouncing balls & treat tumblers eliminate indoor boredom completely.</span>
+              </li>
+              <li>
+                <span class="pawora-li-icon">✓</span>
+                <span><strong>100% Furniture Protection:</strong> Natural Hevea rubber bones redirect chewing instincts safely.</span>
+              </li>
+              <li>
+                <span class="pawora-li-icon">✓</span>
+                <span><strong>Orthopedic Cloud Rest:</strong> CloudFluff™ anti-anxiety rim cradles spine & joints for heavenly sleep.</span>
+              </li>
+            </ul>
+            <div class="pawora-ecard-cta-wrap">
+              <a href="{{ routes.all_products_collection_url }}" class="pawora-btn-primary pawora-btn-glow">
+                <span>Give Your Pet Pure Joy Today 🐾</span>
+              </a>
+              <span class="pawora-ecard-guarantee">✨ 30-Day Happy Tail Guarantee • Free Delivery ₹499+</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "refund_policy": {
+      "type": "pawora-refund-policy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "refund_policy"
+  ]
+}

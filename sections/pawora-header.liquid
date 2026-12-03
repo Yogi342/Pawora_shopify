@@ -1,0 +1,321 @@
+{% schema %}
+{
+  "name": "PAWORA Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 240,
+      "step": 10,
+      "default": 160,
+      "unit": "px",
+      "label": "Logo Width"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Navigation Menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Header"
+    }
+  ]
+}
+{% endschema %}
+
+<header class="pawora-header">
+  <div class="pawora-header-container">
+    <!-- Brand Logo -->
+    <a href="{{ routes.root_url }}" class="pawora-brand-logo">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 400 }}" alt="{{ shop.name }}" width="180" height="42">
+      {%- else -%}
+        <img src="{{ 'pawora-brand-logo.png' | asset_url }}" alt="PAWORA Pet Toys" width="180" height="42">
+      {%- endif -%}
+    </a>
+
+    <!-- Navigation Menu with Dropdowns -->
+    <nav class="pawora-nav">
+      <ul class="pawora-nav-links">
+        <li class="pawora-nav-item">
+          <a href="{{ routes.all_products_collection_url }}" class="pawora-nav-link">Shop All</a>
+        </li>
+
+        <!-- Dog Toys Dropdown -->
+        <li class="pawora-nav-item pawora-has-dropdown">
+          <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-nav-link">
+            <span>Dog Toys 🐶</span>
+            <svg class="pawora-dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <div class="pawora-dropdown-menu">
+            <div class="pawora-dropdown-grid">
+              <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-dropdown-link pawora-dropdown-featured">
+                <span class="pawora-dd-icon">🐕</span>
+                <div>
+                  <div class="pawora-dd-title">All Dog Toys</div>
+                  <div class="pawora-dd-desc">Explore full canine range</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🎾</span>
+                <div>
+                  <div class="pawora-dd-title">Interactive & Tugs</div>
+                  <div class="pawora-dd-desc">Fetch balls & active toys</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=puzzle" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🧩</span>
+                <div>
+                  <div class="pawora-dd-title">Puzzle & Mental IQ</div>
+                  <div class="pawora-dd-desc">Brain games & problem solvers</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🦴</span>
+                <div>
+                  <div class="pawora-dd-title">Chew & Teething</div>
+                  <div class="pawora-dd-desc">Heavy-chewer bite toys</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🍖</span>
+                <div>
+                  <div class="pawora-dd-title">Treat Feeders</div>
+                  <div class="pawora-dd-desc">Wobble tumblers & slow snacks</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">⚡</span>
+                <div>
+                  <div class="pawora-dd-title">Smart Auto Play</div>
+                  <div class="pawora-dd-desc">Sensor & bounce toys</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Cat Toys Dropdown -->
+        <li class="pawora-nav-item pawora-has-dropdown">
+          <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-nav-link">
+            <span>Cat Toys 🐱</span>
+            <svg class="pawora-dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <div class="pawora-dropdown-menu">
+            <div class="pawora-dropdown-grid">
+              <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-dropdown-link pawora-dropdown-featured">
+                <span class="pawora-dd-icon">🐈</span>
+                <div>
+                  <div class="pawora-dd-title">All Cat Toys</div>
+                  <div class="pawora-dd-desc">Explore full feline range</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">⚡</span>
+                <div>
+                  <div class="pawora-dd-title">Laser & Motion Hunters</div>
+                  <div class="pawora-dd-desc">Automatic chase toys</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🐾</span>
+                <div>
+                  <div class="pawora-dd-title">Active Bouncing Balls</div>
+                  <div class="pawora-dd-desc">Smart USB sensor rollers</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🪶</span>
+                <div>
+                  <div class="pawora-dd-title">Teasers & Stalking</div>
+                  <div class="pawora-dd-desc">Natural hunt stimulation</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <!-- By Play Style Dropdown -->
+        <li class="pawora-nav-item pawora-has-dropdown">
+          <a href="{{ routes.all_products_collection_url }}" class="pawora-nav-link">
+            <span>By Play Style 🎯</span>
+            <svg class="pawora-dropdown-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <div class="pawora-dropdown-menu">
+            <div class="pawora-dropdown-grid">
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🎾</span>
+                <div>
+                  <div class="pawora-dd-title">Interactive Toys</div>
+                  <div class="pawora-dd-desc">Fetch, bounce & active play</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=puzzle" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🧩</span>
+                <div>
+                  <div class="pawora-dd-title">Puzzle & Enrichment</div>
+                  <div class="pawora-dd-desc">Brain games & maze feeders</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🍖</span>
+                <div>
+                  <div class="pawora-dd-title">Treat-Dispensing</div>
+                  <div class="pawora-dd-desc">Slow feeders & wobble tumblers</div>
+                </div>
+              </a>
+              <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-dropdown-link">
+                <span class="pawora-dd-icon">🦴</span>
+                <div>
+                  <div class="pawora-dd-title">Chew & Tough Play</div>
+                  <div class="pawora-dd-desc">Heavy bite & durability</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pawora-nav-item">
+          <a href="{{ routes.all_products_collection_url }}?category=bed" class="pawora-nav-link">Beds & Loungers 🛏️</a>
+        </li>
+
+        <li class="pawora-nav-item">
+          <a href="#pawora-science" class="pawora-nav-link">Toy Science 🔬</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="pawora-header-actions">
+      <a href="#pawora-quiz" class="pawora-quiz-header-btn">
+        <img src="{{ 'pawora-icon.png' | asset_url }}" alt="" width="16" height="16" class="pawora-header-brand-icon">
+        <span>Pet Toy Quiz</span>
+      </a>
+
+      <!-- Search Icon -->
+      <a href="{{ routes.search_url }}" class="pawora-action-icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </a>
+
+      <!-- Cart Drawer Trigger -->
+      <button class="pawora-action-icon-btn" data-pawora-open-cart aria-label="Open Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="pawora-cart-count-badge">{{ cart.item_count }}</span>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="pawora-action-icon-btn pawora-mobile-menu-btn" data-pawora-open-mobile-menu aria-label="Toggle Mobile Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="pawora-mobile-drawer" id="pawora-mobile-menu" aria-hidden="true">
+    <div class="pawora-mobile-drawer-overlay" data-pawora-close-mobile-menu></div>
+    <div class="pawora-mobile-drawer-panel">
+      <div class="pawora-mobile-drawer-header">
+        <a href="{{ routes.root_url }}" class="pawora-mobile-logo">
+          <img src="{{ 'pawora-brand-logo.png' | asset_url }}" alt="PAWORA Pet Toys" width="140" height="32">
+        </a>
+        <button class="pawora-mobile-drawer-close" data-pawora-close-mobile-menu aria-label="Close Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pawora-mobile-drawer-body">
+        <ul class="pawora-mobile-nav-list">
+          <li class="pawora-mobile-nav-item">
+            <a href="{{ routes.all_products_collection_url }}" class="pawora-mobile-link">
+              <span>🛍️ Shop All Toys</span>
+            </a>
+          </li>
+
+          <!-- Accordion Dog Toys -->
+          <li class="pawora-mobile-nav-item pawora-accordion-item">
+            <button class="pawora-accordion-btn">
+              <span>🐶 Dog Toys</span>
+              <svg class="pawora-accordion-arrow" width="12" height="8" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+            </button>
+            <div class="pawora-accordion-content">
+              <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-mobile-sublink">🐕 All Dog Toys</a>
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-mobile-sublink">🎾 Interactive & Tugs</a>
+              <a href="{{ routes.all_products_collection_url }}?category=puzzle" class="pawora-mobile-sublink">🧩 Puzzle & Mental IQ</a>
+              <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-mobile-sublink">🦴 Chew & Teething</a>
+              <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-mobile-sublink">🍖 Treat Feeders</a>
+            </div>
+          </li>
+
+          <!-- Accordion Cat Toys -->
+          <li class="pawora-mobile-nav-item pawora-accordion-item">
+            <button class="pawora-accordion-btn">
+              <span>🐱 Cat Toys</span>
+              <svg class="pawora-accordion-arrow" width="12" height="8" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+            </button>
+            <div class="pawora-accordion-content">
+              <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-mobile-sublink">🐈 All Cat Toys</a>
+              <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-mobile-sublink">⚡ Smart Bouncing Balls</a>
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-mobile-sublink">🪶 Interactive Chase & Teasers</a>
+            </div>
+          </li>
+
+          <!-- Accordion Play Styles -->
+          <li class="pawora-mobile-nav-item pawora-accordion-item">
+            <button class="pawora-accordion-btn">
+              <span>🎯 By Play Style</span>
+              <svg class="pawora-accordion-arrow" width="12" height="8" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+            </button>
+            <div class="pawora-accordion-content">
+              <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-mobile-sublink">🎾 Interactive Toys</a>
+              <a href="{{ routes.all_products_collection_url }}?category=puzzle" class="pawora-mobile-sublink">🧩 Puzzle & Enrichment</a>
+              <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-mobile-sublink">🍖 Treat-Dispensing</a>
+              <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-mobile-sublink">🦴 Chew & Durability</a>
+            </div>
+          </li>
+
+          <!-- Beds & Loungers -->
+          <li class="pawora-mobile-nav-item">
+            <a href="{{ routes.all_products_collection_url }}?category=bed" class="pawora-mobile-link">
+              <span>🛏️ Beds & Loungers</span>
+            </a>
+          </li>
+
+          <li class="pawora-mobile-nav-item">
+            <a href="#pawora-science" class="pawora-mobile-link">
+              <span>🔬 Toy Science & Safety</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="pawora-mobile-drawer-footer">
+          <a href="#pawora-quiz" class="pawora-btn pawora-btn-primary pawora-btn-full" data-pawora-close-mobile-menu>
+            🐾 Take Pet Toy Quiz
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

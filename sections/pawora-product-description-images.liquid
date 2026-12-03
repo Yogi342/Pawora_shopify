@@ -1,0 +1,460 @@
+{% schema %}
+{
+  "name": "Product Visual Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "FEATURES & SPECIFICATIONS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore Features & Visual Details"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Swipe or click to view detailed dimensions, technical parameters, and play features in action."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lightbox",
+      "label": "Enable Click to Zoom / Fullscreen",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1360,
+      "step": 20,
+      "default": 1080,
+      "unit": "px",
+      "label": "Max Container Width"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_image",
+      "name": "Custom Feature Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Slide Caption / Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Visual Slider"
+    }
+  ]
+}
+{% endschema %}
+
+{%- assign has_desc_images = false -%}
+{%- if product.description contains '<img' or product.description contains '<IMG' -%}
+  {%- assign has_desc_images = true -%}
+{%- endif -%}
+
+<section
+  class="pawora-visual-slider-section"
+  id="pawora-product-visual-details"
+  style="{% unless has_desc_images or section.blocks.size > 0 %}display: none;{% endunless %}"
+>
+  <!-- Hidden raw source for DOM image extraction -->
+  <div id="pawora-raw-desc-source" style="display: none !important;" aria-hidden="true">
+    {{ product.description }}
+  </div>
+
+  <div class="pawora-container" style="max-width: {{ section.settings.max_width }}px;">
+    
+    <!-- Top Header & Slide Navigation Row -->
+    <div class="pawora-vslider-header-wrap">
+      <div class="pawora-vslider-header-text">
+        {% if section.settings.badge_text != blank %}
+          <div class="pawora-vslider-badge">
+            <span class="pawora-vslider-badge-dot"></span>
+            <span>{{ section.settings.badge_text }}</span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="pawora-vslider-title">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.subheading != blank %}
+          <p class="pawora-vslider-subtitle">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Desktop Floating Slider Control Bar -->
+      <div class="pawora-vslider-controls-desktop" id="pawora-vslider-controls-desktop">
+        <span class="pawora-vslider-counter" id="pawora-vslider-counter">
+          <span id="pawora-vslider-curr">01</span> / <span id="pawora-vslider-total">01</span>
+        </span>
+        <div class="pawora-vslider-nav-btns">
+          <button type="button" class="pawora-vslider-btn pawora-vslider-prev" id="pawora-vslider-prev-top" aria-label="Previous Slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="pawora-vslider-btn pawora-vslider-next" id="pawora-vslider-next-top" aria-label="Next Slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Visual Slider Stage -->
+    <div class="pawora-vslider-stage-card" id="pawora-vslider-stage">
+      <!-- Slides Viewport / Track -->
+      <div class="pawora-vslider-track" id="pawora-vslider-track" role="region" aria-label="Product Features Carousel">
+        <!-- Fallback Server Render -->
+        {%- if has_desc_images -%}
+          {%- assign desc_parts = product.description | split: '<img' -%}
+          {%- for part in desc_parts -%}
+            {%- unless forloop.first -%}
+              {%- assign img_attrs = part | split: '>' | first -%}
+              <div class="pawora-vslider-slide" data-server-rendered="true" data-slide-index="{{ forloop.index0 }}">
+                <div class="pawora-vslider-media-box">
+                  <img {{ img_attrs }} class="pawora-vslider-img" loading="lazy" decoding="async">
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        <!-- Manual Blocks -->
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'custom_image' and block.settings.image != blank -%}
+            <div class="pawora-vslider-slide" {{ block.shopify_attributes }}>
+              <div class="pawora-vslider-media-box">
+                <img
+                  src="{{ block.settings.image | image_url: width: 1400 }}"
+                  alt="{{ block.settings.caption | default: product.title }}"
+                  class="pawora-vslider-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              {%- if block.settings.caption != blank -%}
+                <div class="pawora-vslider-caption">{{ block.settings.caption }}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Floating Zoom Action Hint -->
+      {% if section.settings.enable_lightbox %}
+        <button type="button" class="pawora-vslider-zoom-hint" id="pawora-vslider-zoom-btn" title="Click to view fullscreen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Enlarge</span>
+        </button>
+      {% endif %}
+    </div>
+
+    <!-- Interactive Thumbnails Strip Underneath -->
+    <div class="pawora-vslider-thumbs-wrap" id="pawora-vslider-thumbs-wrap">
+      <div class="pawora-vslider-thumbs-track" id="pawora-vslider-thumbs-track"></div>
+    </div>
+
+    <!-- Mobile Dots & Counter Indicator -->
+    <div class="pawora-vslider-mobile-footer" id="pawora-vslider-mobile-footer">
+      <div class="pawora-vslider-dots" id="pawora-vslider-dots"></div>
+    </div>
+
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  {% if section.settings.enable_lightbox %}
+    <div class="pawora-vslider-modal" id="pawora-vslider-modal" aria-hidden="true">
+      <div class="pawora-vslider-modal-backdrop" id="pawora-vslider-modal-backdrop"></div>
+      <div class="pawora-vslider-modal-dialog">
+        <button type="button" class="pawora-vslider-modal-close" id="pawora-vslider-modal-close" aria-label="Close Preview">✕</button>
+        <div class="pawora-vslider-modal-content">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Enlarged Product Feature" id="pawora-vslider-modal-img">
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<script>
+  (function() {
+    function initProductVisualSlider() {
+      const section = document.getElementById('pawora-product-visual-details');
+      const source = document.getElementById('pawora-raw-desc-source');
+      const track = document.getElementById('pawora-vslider-track');
+      const thumbsTrack = document.getElementById('pawora-vslider-thumbs-track');
+      const dotsWrap = document.getElementById('pawora-vslider-dots');
+      const currLabel = document.getElementById('pawora-vslider-curr');
+      const totalLabel = document.getElementById('pawora-vslider-total');
+      const modal = document.getElementById('pawora-vslider-modal');
+      const modalImg = document.getElementById('pawora-vslider-modal-img');
+      const zoomBtn = document.getElementById('pawora-vslider-zoom-btn');
+
+      if (!section || !source || !track) return;
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(source.innerHTML, 'text/html');
+      const descImages = Array.from(doc.querySelectorAll('img'));
+      const hasThemeBlocks = track.querySelectorAll('[data-shopify-editor-block]').length > 0;
+
+      // Gracefully hide section if no images exist anywhere
+      if (descImages.length === 0 && !hasThemeBlocks) {
+        section.style.display = 'none';
+        return;
+      }
+
+      // Build slides from description images if present
+      if (descImages.length > 0) {
+        const serverPlaceholders = track.querySelectorAll('[data-server-rendered="true"]');
+        serverPlaceholders.forEach(el => el.remove());
+
+        const fragment = document.createDocumentFragment();
+        descImages.forEach((sourceImg, index) => {
+          const rawSrc = sourceImg.getAttribute('src');
+          if (!rawSrc) return;
+
+          const slide = document.createElement('div');
+          slide.className = 'pawora-vslider-slide';
+          slide.setAttribute('data-index', index);
+
+          const mediaBox = document.createElement('div');
+          mediaBox.className = 'pawora-vslider-media-box';
+
+          const img = document.createElement('img');
+          img.src = rawSrc;
+          img.alt = sourceImg.getAttribute('alt') || 'Product feature detail ' + (index + 1);
+          img.className = 'pawora-vslider-img';
+          img.loading = index === 0 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+
+          mediaBox.appendChild(img);
+          slide.appendChild(mediaBox);
+
+          const titleText = sourceImg.getAttribute('title') || sourceImg.getAttribute('alt');
+          if (titleText && titleText.trim().length > 3 && !titleText.includes('http')) {
+            const cap = document.createElement('div');
+            cap.className = 'pawora-vslider-caption';
+            cap.textContent = titleText;
+            slide.appendChild(cap);
+          }
+
+          fragment.appendChild(slide);
+        });
+
+        track.insertBefore(fragment, track.firstChild);
+        section.style.display = 'block';
+      }
+
+      // Setup slider state
+      const slides = Array.from(track.querySelectorAll('.pawora-vslider-slide'));
+      if (slides.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+
+      if (totalLabel) {
+        totalLabel.textContent = totalSlides < 10 ? '0' + totalSlides : totalSlides;
+      }
+
+      // Populate Thumbnails & Dots
+      if (thumbsTrack) thumbsTrack.innerHTML = '';
+      if (dotsWrap) dotsWrap.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const slideImg = slide.querySelector('.pawora-vslider-img');
+        const imgSrc = slideImg ? slideImg.src : '';
+
+        // Thumbnail button
+        if (thumbsTrack && imgSrc) {
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = 'pawora-vslider-thumb' + (idx === 0 ? ' active' : '');
+          thumb.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+          thumb.innerHTML = `<img src="${imgSrc}" alt="Thumbnail ${idx + 1}" loading="lazy">`;
+          thumb.addEventListener('click', () => goToSlide(idx));
+          thumbsTrack.appendChild(thumb);
+        }
+
+        // Dot button
+        if (dotsWrap) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'pawora-vslider-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
+          dot.addEventListener('click', () => goToSlide(idx));
+          dotsWrap.appendChild(dot);
+        }
+      });
+
+      function goToSlide(index) {
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        currentIndex = index;
+
+        // Scroll track smoothly to target slide
+        const targetSlide = slides[currentIndex];
+        if (targetSlide) {
+          targetSlide.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        // Update Counter
+        if (currLabel) {
+          const num = currentIndex + 1;
+          currLabel.textContent = num < 10 ? '0' + num : num;
+        }
+
+        // Update Thumbnails
+        if (thumbsTrack) {
+          const thumbs = thumbsTrack.querySelectorAll('.pawora-vslider-thumb');
+          thumbs.forEach((th, i) => {
+            th.classList.toggle('active', i === currentIndex);
+            if (i === currentIndex) {
+              th.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+          });
+        }
+
+        // Update Dots
+        if (dotsWrap) {
+          const dots = dotsWrap.querySelectorAll('.pawora-vslider-dot');
+          dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        }
+      }
+
+      // Next / Prev listeners
+      const prevBtn = document.getElementById('pawora-vslider-prev-top');
+      const nextBtn = document.getElementById('pawora-vslider-next-top');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(currentIndex - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(currentIndex + 1);
+        });
+      }
+
+      // Touch swipe gestures on visual slider track
+      let vTouchStartX = 0;
+      let vTouchStartY = 0;
+      let vTouchEndX = 0;
+      let vTouchEndY = 0;
+
+      track.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          vTouchStartX = e.changedTouches[0].screenX;
+          vTouchStartY = e.changedTouches[0].screenY;
+        }
+      }, { passive: true });
+
+      track.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          vTouchEndX = e.changedTouches[0].screenX;
+          vTouchEndY = e.changedTouches[0].screenY;
+          const diffX = vTouchEndX - vTouchStartX;
+          const diffY = vTouchEndY - vTouchStartY;
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+            if (diffX < 0) {
+              goToSlide(currentIndex + 1);
+            } else {
+              goToSlide(currentIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Sync on native touch/scroll swipe
+      let scrollTimeout;
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          const scrollLeft = track.scrollLeft;
+          const slideWidth = track.clientWidth;
+          const newIndex = Math.round(scrollLeft / slideWidth);
+          if (newIndex !== currentIndex && newIndex >= 0 && newIndex < totalSlides) {
+            currentIndex = newIndex;
+            if (currLabel) {
+              const num = currentIndex + 1;
+              currLabel.textContent = num < 10 ? '0' + num : num;
+            }
+            if (thumbsTrack) {
+              const thumbs = thumbsTrack.querySelectorAll('.pawora-vslider-thumb');
+              thumbs.forEach((th, i) => th.classList.toggle('active', i === currentIndex));
+            }
+            if (dotsWrap) {
+              const dots = dotsWrap.querySelectorAll('.pawora-vslider-dot');
+              dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+            }
+          }
+        }, 60);
+      });
+
+      // Lightbox functionality
+      if (modal && modalImg) {
+        function openLightbox(src) {
+          modalImg.src = src;
+          modal.classList.add('active');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          modal.classList.remove('active');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        slides.forEach(slide => {
+          slide.addEventListener('click', () => {
+            const img = slide.querySelector('.pawora-vslider-img');
+            if (img && img.src) openLightbox(img.src);
+          });
+        });
+
+        if (zoomBtn) {
+          zoomBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const activeSlide = slides[currentIndex];
+            const img = activeSlide ? activeSlide.querySelector('.pawora-vslider-img') : null;
+            if (img && img.src) openLightbox(img.src);
+          });
+        }
+
+        const closeBtn = document.getElementById('pawora-vslider-modal-close');
+        const backdrop = document.getElementById('pawora-vslider-modal-backdrop');
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (backdrop) backdrop.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('active')) closeLightbox();
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProductVisualSlider);
+    } else {
+      initProductVisualSlider();
+    }
+  })();
+</script>

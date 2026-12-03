@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "pawora_main_product": {
+      "type": "pawora-main-product",
+      "settings": {}
+    },
+    "pawora_description_media": {
+      "type": "pawora-product-description-images",
+      "settings": {
+        "badge_text": "360° VISUAL SHOWCASE & SPECS",
+        "heading": "Explore Features & Technical Details",
+        "subheading": "Swipe or use the arrows to view full dimensions, material safety, and interactive play modes in action.",
+        "enable_lightbox": true,
+        "max_width": 1080
+      }
+    },
+    "pawora_trust": {
+      "type": "pawora-trust-bar",
+      "settings": {}
+    },
+    "pawora_reviews": {
+      "type": "pawora-reviews-ugc",
+      "settings": {}
+    },
+    "pawora_related": {
+      "type": "pawora-featured-products",
+      "settings": {
+        "heading": "You May Also Like",
+        "subheading": "Explore other bestselling canine and feline enrichment toys."
+      }
+    }
+  },
+  "order": [
+    "pawora_main_product",
+    "pawora_description_media",
+    "pawora_trust",
+    "pawora_reviews",
+    "pawora_related"
+  ]
+}

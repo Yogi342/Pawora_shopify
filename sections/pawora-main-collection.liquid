@@ -1,0 +1,350 @@
+{% schema %}
+{
+  "name": "PAWORA Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "PAWORA™ VET-APPROVED PET PLAY & ENRICHMENT"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Custom Hero Heading",
+      "default": "Curated Dog & Cat Enrichment Toys"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subheading",
+      "label": "Hero Subheading",
+      "default": "Boredom-busting puzzle toys, automated bouncing balls, and heavy-chewer enrichment gear engineered for active, happy, and healthy pets."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12,
+      "label": "Products per page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Collection Grid"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Editorial Collection Hero Banner -->
+<section class="pawora-coll-hero">
+  <div class="pawora-container">
+    <div class="pawora-coll-hero-inner">
+      <div class="pawora-coll-eyebrow">
+        <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="16" height="16" class="pawora-coll-brand-icon">
+        <span>{{ section.settings.hero_eyebrow }}</span>
+      </div>
+
+      <h1 class="pawora-coll-title">
+        {%- if collection.handle == 'all' or collection.title == 'Products' or collection.title == blank -%}
+          {{ section.settings.hero_heading }}
+        {%- else -%}
+          {{ collection.title }}
+        {%- endif -%}
+      </h1>
+
+      <p class="pawora-coll-subtitle">
+        {%- if collection.description != blank -%}
+          {{ collection.description | strip_html }}
+        {%- else -%}
+          {{ section.settings.hero_subheading }}
+        {%- endif -%}
+      </p>
+
+      <!-- Play Style / Category Navigation Pills -->
+      <div class="pawora-coll-category-pills" id="pawora-coll-filter-pills">
+        <button type="button" class="pawora-coll-pill active" data-filter="all">
+          <span>All Gear 🐾</span>
+        </button>
+        <button type="button" class="pawora-coll-pill" data-filter="bed">
+          <span>Beds & Loungers 🛏️</span>
+        </button>
+        <button type="button" class="pawora-coll-pill" data-filter="dog">
+          <span>Dog Gear 🐶</span>
+        </button>
+        <button type="button" class="pawora-coll-pill" data-filter="cat">
+          <span>Cat Gear 🐱</span>
+        </button>
+        <button type="button" class="pawora-coll-pill" data-filter="interactive">
+          <span>Interactive Play ⚡</span>
+        </button>
+        <button type="button" class="pawora-coll-pill" data-filter="puzzle">
+          <span>Puzzle & IQ 🧩</span>
+        </button>
+        <button type="button" class="pawora-coll-pill" data-filter="feeder">
+          <span>Treat Feeders 🍖</span>
+        </button>
+      </div>
+
+      <!-- Trust & Delivery Reassurance Bar -->
+      <div class="pawora-coll-reassurance-bar">
+        <div class="pawora-coll-reassurance-item">
+          <span class="pawora-r-icon">🚚</span>
+          <span><strong>FREE Delivery</strong> on orders over ₹499</span>
+        </div>
+        <div class="pawora-coll-reassurance-item">
+          <span class="pawora-r-icon">🐾</span>
+          <span><strong>30-Day</strong> Happy Tail Guarantee</span>
+        </div>
+        <div class="pawora-coll-reassurance-item">
+          <span class="pawora-r-icon">🌿</span>
+          <span><strong>100% Non-Toxic</strong> & BPA-Free</span>
+        </div>
+        <div class="pawora-coll-reassurance-item">
+          <span class="pawora-r-icon">✈️</span>
+          <span><strong>7–14 Days Delivery</strong> (International Dispatch)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Collection Main Catalog Section -->
+<section class="pawora-coll-catalog-section">
+  <div class="pawora-container">
+    
+    <!-- Catalog Toolbar (Counter & Sort) -->
+    <div class="pawora-coll-toolbar">
+      <div class="pawora-coll-count" id="pawora-coll-count">
+        Showing <strong>{{ collection.products_count }}</strong> Vet-Approved Pet Toys
+      </div>
+
+      <div class="pawora-coll-sort-wrap">
+        <label for="pawora-coll-sort" class="pawora-coll-sort-label">Sort by:</label>
+        <select id="pawora-coll-sort" class="pawora-coll-sort-select" onchange="location.href = this.value;">
+          {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+          <option value="{{ collection.url }}?sort_by=manual" {% if current_sort == 'manual' %}selected{% endif %}>Featured</option>
+          <option value="{{ collection.url }}?sort_by=best-selling" {% if current_sort == 'best-selling' %}selected{% endif %}>Best Selling</option>
+          <option value="{{ collection.url }}?sort_by=price-ascending" {% if current_sort == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+          <option value="{{ collection.url }}?sort_by=price-descending" {% if current_sort == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+          <option value="{{ collection.url }}?sort_by=created-descending" {% if current_sort == 'created-descending' %}selected{% endif %}>Newest Releases</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <div class="pawora-coll-grid" id="pawora-coll-grid">
+        {%- if collection.products.size > 0 -%}
+          {%- for product in collection.products -%}
+            
+            {%- comment -%} Intelligent Title & Editorial Clean-up {%- endcomment -%}
+            {%- assign clean_title = product.title -%}
+            {%- assign product_tagline = 'Vet-tested for pet safety, high durability & boredom relief.' -%}
+            {%- assign product_badge_1 = '#1 Best Seller' -%}
+            {%- assign product_badge_2 = '🐾 Vet-Approved' -%}
+            {%- assign product_rating = '4.92 (184)' -%}
+            {%- assign product_categories = 'all' -%}
+
+            {%- if product.handle contains 'fluffy-dog-bed' or product.title contains 'Fluffy Dog Bed' -%}
+              {%- assign clean_title = 'PAWORA CloudFluff™ Orthopedic Calming Pet Bed & Donut Lounger' -%}
+              {%- assign product_tagline = '☁️ Ultra-Plush Shag Faux Fur • Anti-Anxiety Raised Rim • Deep Joint Support' -%}
+              {%- assign product_badge_1 = '#1 Calming Bed' -%}
+              {%- assign product_badge_2 = '🐶🐱 Dogs & Cats' -%}
+              {%- assign product_rating = '4.97 (280)' -%}
+              {%- assign product_categories = product_categories | append: ' dog cat bed calming' -%}
+            {%- elsif product.handle contains 'communication-button' or product.title contains 'Communication Button' -%}
+              {%- assign clean_title = 'PAWORA TalkPaw™ Recordable Pet Communication Buttons & Training Mat Set' -%}
+              {%- assign product_tagline = '🗣️ Voice Recordable Mic • Speech & IQ Stimulation • Multi-Color Training Grid' -%}
+              {%- assign product_badge_1 = '🧠 IQ Speech Training' -%}
+              {%- assign product_badge_2 = '🐾 Vet-Approved' -%}
+              {%- assign product_rating = '4.93 (156)' -%}
+              {%- assign product_categories = product_categories | append: ' dog cat interactive puzzle' -%}
+            {%- elsif product.handle contains '2-in-1-pet-cat' or product.title contains '2 In 1 Pet Cat' -%}
+              {%- assign clean_title = 'PAWORA SpinPounce™ 2-in-1 Feather Turntable & Interactive Cat Track' -%}
+              {%- assign product_tagline = '🪶 360° Rotating Teaser Feather • High-Speed Track Ball • Anti-Skid Base' -%}
+              {%- assign product_badge_1 = '🐱 Active Hunter' -%}
+              {%- assign product_badge_2 = '🐾 Solo Play' -%}
+              {%- assign product_rating = '4.91 (142)' -%}
+              {%- assign product_categories = product_categories | append: ' cat interactive' -%}
+            {%- elsif product.handle contains 'smart-cat-toys' or product.title contains 'Automatic Bouncing Ball' -%}
+              {%- assign clean_title = 'PAWORA Smart Bouncing Ball • Auto-Rolling Active Cat Toy' -%}
+              {%- assign product_tagline = '⚡ USB Rechargeable • Smart Motion Sensors • High-Bounce Silicone' -%}
+              {%- assign product_badge_1 = '#1 Best Seller' -%}
+              {%- assign product_badge_2 = '🐾 Active Hunt' -%}
+              {%- assign product_rating = '4.92 (184)' -%}
+              {%- assign product_categories = product_categories | append: ' cat interactive' -%}
+            {%- elsif product.handle contains 'smart-pet-feeder' or product.title contains 'Throwing Reward' -%}
+              {%- assign clean_title = 'PAWORA Smart Tennis Ball Launcher & Treat Reward Feeder' -%}
+              {%- assign product_tagline = '🎾 Interactive Fetch & Reward • Mental IQ Stimulator • Non-Electric' -%}
+              {%- assign product_badge_1 = '🧠 IQ Stimulation' -%}
+              {%- assign product_badge_2 = '🐾 Heavy-Duty' -%}
+              {%- assign product_rating = '4.96 (210)' -%}
+              {%- assign product_categories = product_categories | append: ' dog interactive puzzle feeder' -%}
+            {%- elsif product.handle contains 'food-dispensing' or product.handle contains 'tumbler' or product.title contains 'Tumbler' -%}
+              {%- assign clean_title = 'PAWORA Interactive Tumbler & Slow Feeder IQ Puzzle' -%}
+              {%- assign product_tagline = '🧠 Slow Feeder IQ Puzzle • Wobble Food Dispenser • Protect Stomach' -%}
+              {%- assign product_badge_1 = '🧠 Slow Feeder' -%}
+              {%- assign product_badge_2 = '🐾 Vet-Approved' -%}
+              {%- assign product_rating = '4.94 (192)' -%}
+              {%- assign product_categories = product_categories | append: ' dog puzzle feeder' -%}
+            {%- elsif product.handle contains 'luminous' or product.title contains 'Luminous' -%}
+              {%- assign clean_title = 'PAWORA Glow-in-the-Dark Sounding Bite Ball' -%}
+              {%- assign product_tagline = '✨ Glowing Night Fetch • Sound Squeak • Non-Toxic High Bounce' -%}
+              {%- assign product_badge_1 = '✨ Night Play' -%}
+              {%- assign product_badge_2 = '🐾 Heavy-Chewer' -%}
+              {%- assign product_rating = '4.89 (165)' -%}
+              {%- assign product_categories = product_categories | append: ' dog interactive' -%}
+            {%- elsif product.handle contains 'dog-toys-silicon-suction-cup' or product.title contains 'Suction Cup' -%}
+              {%- assign clean_title = 'PAWORA Power-Tug™ Suction Ball & Dental Chew Toy' -%}
+              {%- assign product_tagline = '💪 Heavy-Chewer Teething Grip • High-Elastic Rubber • Self-Playing Solo Tug' -%}
+              {%- assign product_badge_1 = '🦷 Dental Clean' -%}
+              {%- assign product_badge_2 = '🐾 Heavy-Chewer' -%}
+              {%- assign product_rating = '4.90 (178)' -%}
+              {%- assign product_categories = product_categories | append: ' dog interactive' -%}
+            {%- elsif product.handle contains 'summer-cooling-pet' or product.title contains 'Cooling Pet' or product.title contains 'Water Bed' -%}
+              {%- assign clean_title = 'PAWORA ArcticFlow™ Orthopedic Cooling Water Bed & Play Pad' -%}
+              {%- assign product_tagline = '❄️ Temperature-Regulating Gel • Heavy-Duty Scratch-Proof PVC • Joint Soothing' -%}
+              {%- assign product_badge_1 = '❄️ Summer Cooling' -%}
+              {%- assign product_badge_2 = '🐶🐱 Dogs & Cats' -%}
+              {%- assign product_rating = '4.95 (214)' -%}
+              {%- assign product_categories = product_categories | append: ' dog cat bed' -%}
+            {%- else -%}
+              {%- assign product_categories = product_categories | append: ' dog interactive' -%}
+            {%- endif -%}
+
+            <div class="pawora-card-luxury pawora-scroll-reveal pawora-coll-item" data-product-id="{{ product.id }}" data-categories="{{ product_categories }}">
+              
+              <!-- Badges Stack -->
+              <div class="pawora-card-badge-row">
+                <span class="pawora-badge-pill pawora-badge-bestseller">{{ product_badge_1 }}</span>
+                <span class="pawora-badge-pill pawora-badge-organic">{{ product_badge_2 }}</span>
+              </div>
+
+              <!-- Media Container with Secondary Hover Image -->
+              <a href="{{ product.url }}" class="pawora-card-img-container" aria-label="{{ clean_title }}">
+                {%- if product.featured_image -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 700 }}"
+                    alt="{{ product.featured_image.alt | default: clean_title }}"
+                    class="pawora-card-main-img"
+                    width="350"
+                    height="320"
+                    loading="lazy"
+                  >
+                  {%- if product.media[1] != blank -%}
+                    <img
+                      src="{{ product.media[1] | image_url: width: 700 }}"
+                      alt="{{ clean_title }} view 2"
+                      class="pawora-card-hover-img"
+                      width="350"
+                      height="320"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'pawora-placeholder-card' }}
+                {%- endif -%}
+              </a>
+
+              <!-- Card Content -->
+              <div class="pawora-card-body">
+                
+                <!-- Rating & Reviews -->
+                <div class="pawora-card-social-proof">
+                  <span class="pawora-stars-star">★</span>
+                  <span class="pawora-stars-val">{{ product_rating }}</span>
+                  <span class="pawora-verified-dot">•</span>
+                  <span class="pawora-verified-label">Verified Pet Parent</span>
+                </div>
+
+                <!-- Product Title -->
+                <h3 class="pawora-card-heading">
+                  <a href="{{ product.url }}" title="{{ product.title | escape }}">
+                    {{ clean_title }}
+                  </a>
+                </h3>
+
+                <!-- Key Feature / Benefit Tagline -->
+                <p class="pawora-card-tagline">
+                  {{ product_tagline }}
+                </p>
+
+                <!-- Pricing & Savings -->
+                <div class="pawora-card-pricing-box">
+                  <div class="pawora-card-prices">
+                    <span class="pawora-price-strong">{{ product.price | money }}</span>
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="pawora-price-slashed">{{ product.compare_at_price | money }}</span>
+                      {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                      <span class="pawora-save-pill">Save {{ discount }}%</span>
+                    {%- endif -%}
+                  </div>
+                  <span class="pawora-tax-tag">Incl. all taxes</span>
+                </div>
+
+                <!-- Actions: Quick Add & View -->
+                <div class="pawora-card-actions">
+                  <button
+                    type="button"
+                    class="pawora-quick-add-btn pawora-btn-fx"
+                    data-pawora-quick-add
+                    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                    aria-label="Add {{ clean_title }} to cart"
+                  >
+                    <span>+ Quick Add 🛒</span>
+                  </button>
+                  <a href="{{ product.url }}" class="pawora-view-details-btn" aria-label="View {{ clean_title }} details">
+                    <span>Details →</span>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          {%- endfor -%}
+
+          <!-- If catalog has fewer than 3 items, add Spotlight Quiz Card for rich aesthetic balance -->
+          {%- if collection.products.size < 3 -%}
+            <div class="pawora-card-luxury pawora-card-spotlight pawora-scroll-reveal">
+              <div class="pawora-spotlight-inner">
+                <div class="pawora-spotlight-icon-wrap">
+                  <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="48" height="48" class="pawora-spotlight-paw">
+                </div>
+                <div class="pawora-spotlight-tag">PERSONALIZED PLAY MATCH</div>
+                <h3 class="pawora-spotlight-heading">Not Sure What Toy Fits Your Pet?</h3>
+                <p class="pawora-spotlight-desc">
+                  Every dog and cat plays differently. Take our 60-second interactive quiz to match your pet's chew power, energy level, and play style!
+                </p>
+                <a href="#pawora-quiz" class="pawora-btn-primary pawora-spotlight-btn pawora-btn-fx">
+                  <span>Take 60-Sec Pet Quiz 🐾</span>
+                </a>
+                <div class="pawora-spotlight-perk">
+                  ✓ Recommended by certified animal behaviorists
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+
+        {%- else -%}
+          <div class="pawora-coll-empty">
+            <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="70" height="70" class="pawora-empty-paw">
+            <h2>No toys found in this play category yet</h2>
+            <p>Check out our complete enrichment collection or explore our bestsellers.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="pawora-btn-primary">
+              <span>Explore All Pet Toys →</span>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div class="pawora-pagination-wrap">
+          {{ paginate | default_pagination }}
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+
+  </div>
+</section>

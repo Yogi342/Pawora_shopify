@@ -1,0 +1,25 @@
+{
+  "name": "PAWORA Header Group",
+  "type": "header",
+  "sections": {
+    "pawora_announcement": {
+      "type": "pawora-announcement-bar",
+      "settings": {
+        "message_1": "🐾 India's #1 Dog & Cat Enrichment Toy Brand • Toxin-Free & Pet-Safe",
+        "message_2": "✈️ Free International Delivery Across India on Orders Above ₹499 (7–14 Business Days)",
+        "message_3": "🐶 Vet & Trainer Approved Boredom-Busting Puzzle & Chew Toys",
+        "message_4": "🎁 Use Code 'PAWPLAY' for 10% Off Your First Pet Toy Box"
+      }
+    },
+    "pawora_header": {
+      "type": "pawora-header",
+      "settings": {
+        "logo_width": 160
+      }
+    }
+  },
+  "order": [
+    "pawora_announcement",
+    "pawora_header"
+  ]
+}

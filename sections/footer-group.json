@@ -1,0 +1,13 @@
+{
+  "name": "PAWORA Footer Group",
+  "type": "footer",
+  "sections": {
+    "pawora_footer": {
+      "type": "pawora-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "pawora_footer"
+  ]
+}

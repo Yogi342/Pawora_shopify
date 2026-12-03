@@ -1,0 +1,75 @@
+{% schema %}
+{
+  "name": "PAWORA Toy Categories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Shop Pet Toys by Play Style"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Section Subheading",
+      "default": "Vet-approved canine & feline enrichment toys designed to beat boredom, reduce anxiety, and stimulate your pet's natural instincts."
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Toy Categories"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="pawora-categories-section">
+  <div class="pawora-section-header">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+
+  <div class="pawora-category-grid">
+    <a href="{{ routes.all_products_collection_url }}?category=interactive" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🎾</div>
+      <div class="pawora-cat-title">Interactive Toys</div>
+      <div class="pawora-cat-count">Fetch, Tugs & Wand Teasers</div>
+    </a>
+
+    <a href="{{ routes.all_products_collection_url }}?category=puzzle" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🧩</div>
+      <div class="pawora-cat-title">Puzzle & Enrichment</div>
+      <div class="pawora-cat-count">Brain & IQ Maze Games</div>
+    </a>
+
+    <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🍖</div>
+      <div class="pawora-cat-title">Treat-Dispensing</div>
+      <div class="pawora-cat-count">Tumblers & Slow Feeders</div>
+    </a>
+
+    <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🐱</div>
+      <div class="pawora-cat-title">Cat Active Hunters</div>
+      <div class="pawora-cat-count">Auto-Rolling & Bouncing Balls</div>
+    </a>
+
+    <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🦴</div>
+      <div class="pawora-cat-title">Chew & Tough Play</div>
+      <div class="pawora-cat-count">Heavy-Chewer & Sound Balls</div>
+    </a>
+
+    <a href="{{ routes.all_products_collection_url }}?category=bed" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🛏️</div>
+      <div class="pawora-cat-title">Beds & Calming Mats</div>
+      <div class="pawora-cat-count">Orthopedic Beds & Cooling Mats</div>
+    </a>
+
+    <a href="{{ routes.all_products_collection_url }}" class="pawora-category-card">
+      <div class="pawora-cat-img-wrap">🐾</div>
+      <div class="pawora-cat-title">All Enrichment Gear</div>
+      <div class="pawora-cat-count">Explore Full Pet Collection</div>
+    </a>
+  </div>
+</section>

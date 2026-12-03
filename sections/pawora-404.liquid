@@ -1,0 +1,113 @@
+{% schema %}
+{
+  "name": "PAWORA 404 Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Oops! The Dog Buried This Page! 🦴"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "We couldn't sniff out the page you were looking for. It might have rolled under the couch or been moved to a new spot!"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="pawora-404-section">
+  <div class="pawora-container">
+    <div class="pawora-404-card pawora-scroll-reveal">
+      
+      <!-- Playful Pet Visual -->
+      <div class="pawora-404-visual">
+        <div class="pawora-404-emoji-badge">🐶🎾</div>
+        <div class="pawora-404-code">404</div>
+      </div>
+
+      <!-- Smart Redirect Notice (Shown only if auto-redirecting) -->
+      <div id="pawora-404-redirecting" class="pawora-404-redirect-box" style="display: none;">
+        <span class="pawora-live-pulse-dot"></span>
+        <span>Redirecting you to our active pet toy catalog...</span>
+      </div>
+
+      <!-- Main Copy -->
+      <div class="pawora-404-eyebrow">
+        <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="16" height="16" class="pawora-404-brand-icon">
+        <span>PET RESCUE ROUTE</span>
+      </div>
+      <h1 class="pawora-404-title">{{ section.settings.heading }}</h1>
+      <p class="pawora-404-desc">{{ section.settings.subtext }}</p>
+
+      <!-- Quick Search Bar -->
+      <form action="{{ routes.search_url }}" method="get" role="search" class="pawora-404-search-form">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search balls, feeders, chew toys, wands..."
+          class="pawora-404-search-input"
+          aria-label="Search store"
+        >
+        <button type="submit" class="pawora-404-search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Find Toy</span>
+        </button>
+      </form>
+
+      <!-- Action Button Hub -->
+      <div class="pawora-404-cta-hub">
+        <a href="{{ routes.all_products_collection_url }}" class="pawora-btn-primary">
+          <span>🛍️ Browse All Toys</span>
+        </a>
+        <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-btn-secondary">
+          <span>🐶 Dog Toys</span>
+        </a>
+        <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-btn-secondary">
+          <span>🐱 Cat Toys</span>
+        </a>
+        <a href="{{ routes.root_url }}#pawora-quiz" class="pawora-btn-outline">
+          <span>🐾 Take Toy Finder Quiz</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    try {
+      const path = window.location.pathname.toLowerCase();
+      // If customer hit any legacy or missing collection URL
+      if (path.startsWith('/collections/') && path !== '/collections/all' && path !== '/collections/all/') {
+        let target = '{{ routes.all_products_collection_url }}';
+        if (path.includes('dog')) {
+          target += '?category=dog';
+        } else if (path.includes('cat')) {
+          target += '?category=cat';
+        } else if (path.includes('puzzle') || path.includes('enrichment')) {
+          target += '?category=puzzle';
+        } else if (path.includes('feeder') || path.includes('treat') || path.includes('tumbler')) {
+          target += '?category=feeder';
+        } else if (path.includes('interactive') || path.includes('ball')) {
+          target += '?category=interactive';
+        }
+
+        const redirectBox = document.getElementById('pawora-404-redirecting');
+        if (redirectBox) {
+          redirectBox.style.display = 'inline-flex';
+        }
+
+        setTimeout(function() {
+          window.location.replace(target);
+        }, 700);
+      }
+    } catch(e) {}
+  })();
+</script>

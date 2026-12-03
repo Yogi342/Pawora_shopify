@@ -1,0 +1,573 @@
+{% schema %}
+{
+  "name": "PAWORA Video Row",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "WATCH PAWORA PETS IN ACTION"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Pets. 100% Focused, Calm & Happy."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Watch real dogs and cats channel their natural hunting instincts, beat boredom, and stay mentally sharp with our bestselling enrichment toys."
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_detect_videos",
+      "label": "Automatically include products with videos",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "limit_videos",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "label": "Maximum videos to show",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "Custom Product Video",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video MP4 URL"
+        },
+        {
+          "type": "text",
+          "id": "poster_url",
+          "label": "Poster Image URL"
+        },
+        {
+          "type": "text",
+          "id": "live_badge",
+          "label": "Badge Text",
+          "default": "🐾 Real Action"
+        },
+        {
+          "type": "text",
+          "id": "pet_caption",
+          "label": "Feature Caption",
+          "default": "Enrichment Toy in Action"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Display Title"
+        },
+        {
+          "type": "text",
+          "id": "product_price",
+          "label": "Display Price"
+        },
+        {
+          "type": "url",
+          "id": "product_url",
+          "label": "Product Page Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Video Row"
+    }
+  ]
+}
+{% endschema %}
+
+{%- assign max_videos = section.settings.limit_videos | default: 8 -%}
+{%- assign auto_video_count = 0 -%}
+{%- assign rendered_product_ids = '' -%}
+
+<section class="pawora-vrow-section" id="pawora-vrow-{{ section.id }}">
+  <div class="pawora-container">
+    
+    <!-- Section Header -->
+    <div class="pawora-section-header pawora-scroll-reveal">
+      <div class="pawora-vrow-eyebrow">
+        <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="16" height="16" class="pawora-vrow-brand-icon">
+        <span>{{ section.settings.eyebrow }}</span>
+      </div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+    </div>
+
+    <!-- Video Slider Wrapper -->
+    <div class="pawora-vrow-wrapper">
+
+      <!-- Navigation Arrows -->
+      <button type="button" class="pawora-vrow-nav-btn pawora-vrow-prev" aria-label="Previous Video">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <!-- Video Cards Track / Grid -->
+      <div class="pawora-vrow-grid" id="pawora-vrow-track-{{ section.id }}" tabindex="0" role="region" aria-label="Product Videos Slider">
+        
+        <!-- 1. Automatic Product Video Discovery from Catalog -->
+        {%- if section.settings.auto_detect_videos -%}
+          {%- for product in collections.all.products -%}
+            {%- if auto_video_count >= max_videos -%}{%- break -%}{%- endif -%}
+            
+            {%- assign p_video_url = '' -%}
+            {%- assign p_poster_url = '' -%}
+            
+            {%- for media in product.media -%}
+              {%- if media.media_type == 'video' and p_video_url == blank -%}
+                {%- for source in media.sources -%}
+                  {%- if source.format == 'mp4' and p_video_url == blank -%}
+                    {%- assign p_video_url = source.url -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if p_video_url == blank and media.sources.size > 0 -%}
+                  {%- assign p_video_url = media.sources[0].url -%}
+                {%- endif -%}
+                {%- assign p_poster_url = media.preview_image | image_url: width: 800 -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if p_video_url != blank -%}
+              {%- assign auto_video_count = auto_video_count | plus: 1 -%}
+              {%- assign rendered_product_ids = rendered_product_ids | append: product.id | append: ',' -%}
+              
+              {%- liquid
+                assign p_badge = '🐾 Real Pet Action'
+                if product.tags contains 'cat' or product.title contains 'Cat' or product.title contains 'Kitten'
+                  assign p_badge = '🐱 Active Hunt & Play'
+                elsif product.tags contains 'dog' or product.title contains 'Dog'
+                  assign p_badge = '🐶 Active Chew & IQ'
+                endif
+
+                assign p_caption = product.type
+                if p_caption == blank
+                  assign p_caption = 'Interactive Pet Enrichment'
+                endif
+
+                assign clean_title = product.title
+                if clean_title contains 'Food Dispensing Dog Toy'
+                  assign clean_title = 'Tumbler Leaky Food Ball'
+                elsif clean_title contains 'Smart Cat Toys Rolling Ball'
+                  assign clean_title = 'Smart Bouncing Ball • Cat Toy'
+                elsif clean_title contains 'Smart Pet Feeder Tennis'
+                  assign clean_title = 'Smart Tennis Ball Feeder'
+                elsif clean_title contains 'Summer Cooling Pet Water Bed'
+                  assign clean_title = 'Summer Cooling Pet Water Bed'
+                elsif clean_title contains 'Luminous Sounding Dog'
+                  assign clean_title = 'Luminous Sounding Dog Ball'
+                else
+                  assign clean_title = product.title | truncate: 34
+                endif
+              -%}
+
+              <div class="pawora-vcard pawora-scroll-reveal" data-index="{{ auto_video_count | minus: 1 }}">
+                <div class="pawora-vcard-media-box">
+                  <video
+                    class="pawora-vcard-video"
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    {% if p_poster_url != blank %}poster="{{ p_poster_url }}"{% endif %}
+                  >
+                    <source src="{{ p_video_url }}" type="video/mp4">
+                  </video>
+
+                  <!-- Top Status Badges -->
+                  <div class="pawora-vcard-top-bar">
+                    <div class="pawora-vcard-live-badge">
+                      <span class="pawora-live-pulse-dot"></span>
+                      <span>{{ p_badge }}</span>
+                    </div>
+                    
+                    <!-- Audio Mute/Unmute Toggle -->
+                    <button type="button" class="pawora-vcard-sound-btn" aria-label="Toggle Sound" title="Click to unmute">
+                      <svg class="pawora-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                        <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
+                        <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                      </svg>
+                      <svg class="pawora-icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Feature Caption Overlay -->
+                  <div class="pawora-vcard-caption-pill">
+                    <span>{{ p_caption }}</span>
+                  </div>
+
+                  <!-- Pinned Product Tag at Bottom -->
+                  <div class="pawora-vcard-product-tag">
+                    <div class="pawora-vcard-prod-info">
+                      <span class="pawora-vcard-prod-name">{{ clean_title }}</span>
+                      <span class="pawora-vcard-prod-price">{{ product.price | money }}</span>
+                    </div>
+                    <a href="{{ product.url }}" class="pawora-vcard-shop-btn" aria-label="Shop {{ clean_title }}">
+                      <span>Shop Toy →</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        <!-- 2. Custom Configured Blocks (If merchant added custom blocks that aren't already auto-detected) -->
+        {%- if section.blocks.size > 0 and auto_video_count == 0 -%}
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign p_obj = block.settings.product
+              if p_obj != blank and rendered_product_ids contains p_obj.id
+                continue
+              endif
+
+              assign prod_title = block.settings.product_title
+              if prod_title == blank and p_obj != blank
+                assign prod_title = p_obj.title
+              endif
+
+              assign prod_price = block.settings.product_price
+              if prod_price == blank and p_obj != blank
+                assign prod_price = p_obj.price | money
+              endif
+
+              assign prod_url = block.settings.product_url
+              if prod_url == blank and p_obj != blank
+                assign prod_url = p_obj.url
+              endif
+              if prod_url == blank
+                assign prod_url = routes.all_products_collection_url
+              endif
+
+              assign video_src = block.settings.video_url
+              assign poster_src = block.settings.poster_url
+              if poster_src == blank and p_obj != blank and p_obj.featured_image != blank
+                assign poster_src = p_obj.featured_image | image_url: width: 600
+              endif
+            -%}
+
+            {%- if video_src != blank -%}
+              {%- assign auto_video_count = auto_video_count | plus: 1 -%}
+              <div class="pawora-vcard pawora-scroll-reveal" data-index="{{ auto_video_count | minus: 1 }}" {{ block.shopify_attributes }}>
+                <div class="pawora-vcard-media-box">
+                  <video
+                    class="pawora-vcard-video"
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    {% if poster_src != blank %}poster="{{ poster_src }}"{% endif %}
+                  >
+                    <source src="{{ video_src }}" type="video/mp4">
+                  </video>
+
+                  <div class="pawora-vcard-top-bar">
+                    <div class="pawora-vcard-live-badge">
+                      <span class="pawora-live-pulse-dot"></span>
+                      <span>{{ block.settings.live_badge | default: '🐾 Real Action' }}</span>
+                    </div>
+                    
+                    <button type="button" class="pawora-vcard-sound-btn" aria-label="Toggle Sound" title="Click to unmute">
+                      <svg class="pawora-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                        <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
+                        <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                      </svg>
+                      <svg class="pawora-icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  {% if block.settings.pet_caption != blank %}
+                    <div class="pawora-vcard-caption-pill">
+                      <span>{{ block.settings.pet_caption }}</span>
+                    </div>
+                  {% endif %}
+
+                  <div class="pawora-vcard-product-tag">
+                    <div class="pawora-vcard-prod-info">
+                      <span class="pawora-vcard-prod-name">{{ prod_title | default: 'Shop Toy' }}</span>
+                      <span class="pawora-vcard-prod-price">{{ prod_price }}</span>
+                    </div>
+                    <a href="{{ prod_url }}" class="pawora-vcard-shop-btn" aria-label="Shop {{ prod_title }}">
+                      <span>Shop Toy →</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        <!-- 3. Fallback to Verified Product Videos if catalog has no uploaded videos -->
+        {%- if auto_video_count == 0 -%}
+          {%- assign fallback_videos = "https://cdn.shopify.com/videos/c/vp/b18108687e0444908d8aa74161563583/b18108687e0444908d8aa74161563583.SD-480p-1.0Mbps-94013601.mp4,https://cdn.shopify.com/videos/c/vp/39dd1a9d6bcd49e4a520720322aaf982/39dd1a9d6bcd49e4a520720322aaf982.SD-480p-1.0Mbps-93919509.mp4,https://cdn.shopify.com/videos/c/vp/b8f9484451504544b0944ae8dccc86cf/b8f9484451504544b0944ae8dccc86cf.SD-480p-1.0Mbps-94017889.mp4,https://cdn.shopify.com/videos/c/vp/9968aed37e914d799ba09ecac3eb8fe7/9968aed37e914d799ba09ecac3eb8fe7.SD-480p-0.9Mbps-94017714.mp4" | split: "," -%}
+          {%- assign fallback_posters = "https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/b18108687e0444908d8aa74161563583.thumbnail.0000000000.jpg?v=1789040082,https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/39dd1a9d6bcd49e4a520720322aaf982.thumbnail.0000000000.jpg?v=1788964256,https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/b8f9484451504544b0944ae8dccc86cf.thumbnail.0000000000.jpg?v=1789043006,https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/9968aed37e914d799ba09ecac3eb8fe7.thumbnail.0000000000.jpg?v=1789042774" | split: "," -%}
+          {%- assign fallback_badges = "🐱 Active Hunt & Auto-Roll,🐶 Mental IQ & Treat Fetch,🧠 Slow Feeder IQ Puzzle,✨ Glowing Sound Fetch" | split: "," -%}
+          {%- assign fallback_captions = "Interactive USB Motion Sensor,Automatic Throw & Reward Machine,Wobble Dispenser & Digestion Guard,High-Bounce Night Fetch & Squeak" | split: "," -%}
+          {%- assign fallback_titles = "Smart Bouncing Ball • Cat Toy,Smart Tennis Ball Feeder,Tumbler Leaky Food Ball,Luminous Sounding Dog Ball" | split: "," -%}
+          {%- assign fallback_prices = "₹1,599,₹4,499,₹2,299,₹2,099" | split: "," -%}
+          {%- assign fallback_urls = "/products/smart-cat-toys-rolling-ball-pet-cat-owner-interactive-pets-toys-automatic-bouncing-ball-usb-self-hi-teasing-kittens-jumping-ball,/products/smart-pet-feeder-tennis-ball-missing-device-throwing-reward-machine,/products/food-dispensing-dog-toy-tumbler-leaky-food-ball-puzzle-toys-interactive-slowly-feeding-protect-stomach-increase-intelligence-pets-toy-pet-products,/products/luminous-sounding-dog-toy-ball" | split: "," -%}
+
+          {%- for i in (0..3) -%}
+            {%- assign auto_video_count = auto_video_count | plus: 1 -%}
+            <div class="pawora-vcard pawora-scroll-reveal" data-index="{{ i }}">
+              <div class="pawora-vcard-media-box">
+                <video
+                  class="pawora-vcard-video"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="{{ fallback_posters[i] }}"
+                >
+                  <source src="{{ fallback_videos[i] }}" type="video/mp4">
+                </video>
+
+                <div class="pawora-vcard-top-bar">
+                  <div class="pawora-vcard-live-badge">
+                    <span class="pawora-live-pulse-dot"></span>
+                    <span>{{ fallback_badges[i] }}</span>
+                  </div>
+                  
+                  <button type="button" class="pawora-vcard-sound-btn" aria-label="Toggle Sound" title="Click to unmute">
+                    <svg class="pawora-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                      <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
+                      <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
+                      <line x1="12" y1="19" x2="12" y2="23"></line>
+                      <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    <svg class="pawora-icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="pawora-vcard-caption-pill">
+                  <span>{{ fallback_captions[i] }}</span>
+                </div>
+
+                <div class="pawora-vcard-product-tag">
+                  <div class="pawora-vcard-prod-info">
+                    <span class="pawora-vcard-prod-name">{{ fallback_titles[i] }}</span>
+                    <span class="pawora-vcard-prod-price">{{ fallback_prices[i] }}</span>
+                  </div>
+                  <a href="{{ fallback_urls[i] }}" class="pawora-vcard-shop-btn" aria-label="Shop {{ fallback_titles[i] }}">
+                    <span>Shop Toy →</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+      </div>
+
+      <!-- Next Button -->
+      <button type="button" class="pawora-vrow-nav-btn pawora-vrow-next" aria-label="Next Video">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <!-- Slider Pagination Dots (Mobile) -->
+      <div class="pawora-vrow-dots" id="pawora-vrow-dots-{{ section.id }}" aria-label="Video Pagination">
+        {%- assign total_dots = auto_video_count | at_least: 1 -%}
+        {%- for d in (1..total_dots) -%}
+          <button type="button" class="pawora-vrow-dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to video {{ forloop.index }}"></button>
+        {%- endfor -%}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var section = document.getElementById('pawora-vrow-{{ section.id }}');
+    if (!section) return;
+
+    var track = section.querySelector('.pawora-vrow-grid');
+    var prevBtn = section.querySelector('.pawora-vrow-prev');
+    var nextBtn = section.querySelector('.pawora-vrow-next');
+    var dots = section.querySelectorAll('.pawora-vrow-dot');
+    var cards = section.querySelectorAll('.pawora-vcard');
+    var allVideos = section.querySelectorAll('.pawora-vcard-video');
+
+    // Single-Video Playback Controller:
+    // Only ONE video can ever be playing at a time.
+    var currentPlayingVideo = null;
+
+    function playOnlyOneVideo(targetVideo) {
+      if (!targetVideo) return;
+      allVideos.forEach(function(v) {
+        var card = v.closest('.pawora-vcard');
+        if (v === targetVideo) {
+          currentPlayingVideo = v;
+          if (card) card.classList.add('is-playing');
+          if (v.paused) {
+            var playPromise = v.play();
+            if (playPromise !== undefined && typeof playPromise.catch === 'function') {
+              playPromise.catch(function() {});
+            }
+          }
+        } else {
+          if (card) card.classList.remove('is-playing');
+          if (!v.paused) {
+            v.pause();
+          }
+        }
+      });
+    }
+
+    // Cursor / Hover event: wherever cursor goes, that video plays and all others pause
+    cards.forEach(function(card) {
+      var video = card.querySelector('.pawora-vcard-video');
+      if (!video) return;
+
+      function handleHoverPlay() {
+        if (currentPlayingVideo !== video) {
+          playOnlyOneVideo(video);
+        }
+      }
+
+      card.addEventListener('mouseenter', handleHoverPlay);
+      card.addEventListener('pointerenter', function(e) {
+        if (e.pointerType === 'mouse') {
+          handleHoverPlay();
+        }
+      });
+
+      // Also activate on tap/click if not clicking shop/sound buttons
+      card.addEventListener('click', function(e) {
+        if (!e.target.closest('.pawora-vcard-shop-btn') && !e.target.closest('.pawora-vcard-sound-btn')) {
+          handleHoverPlay();
+        }
+      });
+    });
+
+    // Default on page load: only the first video plays
+    if (allVideos.length > 0) {
+      playOnlyOneVideo(allVideos[0]);
+    }
+
+    // Sound toggle buttons
+    section.querySelectorAll('.pawora-vcard-sound-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var card = btn.closest('.pawora-vcard');
+        var video = card ? card.querySelector('.pawora-vcard-video') : null;
+        if (!video) return;
+        var isMuted = video.muted;
+        video.muted = !isMuted;
+        var mutedIcon = btn.querySelector('.pawora-icon-muted');
+        var unmutedIcon = btn.querySelector('.pawora-icon-unmuted');
+        if (mutedIcon && unmutedIcon) {
+          mutedIcon.style.display = video.muted ? 'block' : 'none';
+          unmutedIcon.style.display = video.muted ? 'none' : 'block';
+        }
+        // Ensure this video is active
+        playOnlyOneVideo(video);
+      });
+    });
+
+    // Slider navigation arrows
+    function scrollCard(direction) {
+      if (!track || !cards.length) return;
+      var cardWidth = cards[0].getBoundingClientRect().width;
+      var gap = window.innerWidth <= 768 ? 0 : 20;
+      track.scrollBy({ left: direction * (cardWidth + gap), behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function() { scrollCard(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { scrollCard(1); });
+
+    // Slider dot click
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        var idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (cards[idx]) {
+          cards[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+          var vid = cards[idx].querySelector('.pawora-vcard-video');
+          if (vid) playOnlyOneVideo(vid);
+        }
+      });
+    });
+
+    // Mobile IntersectionObserver: ensure only the 1 visible video plays on mobile viewport
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        if (window.innerWidth > 768) return; // Desktop uses cursor hover
+        entries.forEach(function(entry) {
+          var card = entry.target;
+          var video = card.querySelector('.pawora-vcard-video');
+          var idx = parseInt(card.getAttribute('data-index'), 10);
+
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            if (video) {
+              playOnlyOneVideo(video);
+            }
+            dots.forEach(function(d, i) {
+              d.classList.toggle('is-active', i === idx);
+            });
+          }
+        });
+      }, {
+        threshold: [0.2, 0.55, 0.85]
+      });
+
+      cards.forEach(function(card) {
+        observer.observe(card);
+      });
+    }
+
+    // Scroll listener fallback for dots and mobile play sync
+    var scrollTimeout;
+    track.addEventListener('scroll', function() {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(function() {
+        if (!cards.length) return;
+        var scrollLeft = track.scrollLeft;
+        var cardWidth = cards[0].getBoundingClientRect().width;
+        var gap = window.innerWidth <= 768 ? 0 : 20;
+        var activeIndex = Math.round(scrollLeft / (cardWidth + gap));
+        if (activeIndex >= 0 && activeIndex < dots.length) {
+          dots.forEach(function(d, i) {
+            d.classList.toggle('is-active', i === activeIndex);
+          });
+          if (window.innerWidth <= 768 && cards[activeIndex]) {
+            var activeVid = cards[activeIndex].querySelector('.pawora-vcard-video');
+            if (activeVid) playOnlyOneVideo(activeVid);
+          }
+        }
+      }, 50);
+    }, { passive: true });
+  });
+</script>

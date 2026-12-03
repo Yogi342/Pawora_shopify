@@ -1,0 +1,115 @@
+<!-- PAWORA Gamified 3D Lucky Paw Gift Modal & Urgency Countdown -->
+<div class="pawora-lucky-gift-root" id="pawora-lucky-gift-root">
+
+  <!-- Floating Sticky Gift Trigger Badge -->
+  <button type="button" class="pawora-floating-gift-btn" id="pawora-open-gift-btn" aria-label="Unlock Your Pet's Welcome Gift">
+    <span class="pawora-gift-shimmer"></span>
+    <span class="pawora-floating-gift-icon">🎁</span>
+    <span class="pawora-floating-gift-text">
+      <strong>Pet's Gift Box</strong>
+      <small>Tap to Open ✨</small>
+    </span>
+    <span class="pawora-floating-gift-ping"></span>
+  </button>
+
+  <!-- Sticky Urgency Countdown Bar (Shown after voucher is unlocked) -->
+  <div class="pawora-urgency-bar" id="pawora-urgency-bar" style="display: none;">
+    <div class="pawora-urgency-inner">
+      <span class="pawora-urgency-pulse">🐾</span>
+      <span class="pawora-urgency-text">
+        <strong>Voucher Unlocked: ₹150 OFF</strong> with code <code class="pawora-code-tag">LOVEPET150</code>! Reserved for:
+      </span>
+      <span class="pawora-countdown-timer" id="pawora-countdown-val">14:59</span>
+      <a href="{{ routes.all_products_collection_url }}" class="pawora-urgency-cta">Shop Now →</a>
+      <button type="button" class="pawora-urgency-close" id="pawora-urgency-close" aria-label="Dismiss">✕</button>
+    </div>
+  </div>
+
+  <!-- 3D Gift Box Modal Backdrop & Dialog -->
+  <div class="pawora-gift-modal" id="pawora-gift-modal" aria-hidden="true">
+    <div class="pawora-gift-backdrop" id="pawora-gift-backdrop"></div>
+    <div class="pawora-gift-dialog">
+      
+      <!-- Close Button -->
+      <button type="button" class="pawora-gift-close" id="pawora-gift-close" aria-label="Close">✕</button>
+      
+      <!-- Confetti Canvas -->
+      <canvas id="pawora-confetti-canvas" class="pawora-confetti-canvas"></canvas>
+
+      <!-- Stage 1: The 3D Shaking Gift Box -->
+      <div class="pawora-gift-stage-unopened" id="pawora-gift-stage-1">
+        <div class="pawora-pill-tag pawora-pill-gold">
+          <span>✨ Tap To Unbox Your Pet's Reward</span>
+        </div>
+        <h3 class="pawora-gift-h3">Does Your Pet Deserve A Treat Today?</h3>
+        <p class="pawora-gift-sub">Tap the 3D mystery box below to reveal your pet parent welcome gift!</p>
+
+        <div class="pawora-3d-box-wrap" id="pawora-tap-box">
+          <div class="pawora-3d-box">
+            <div class="pawora-box-lid">
+              <span class="pawora-box-ribbon-bow">🎀</span>
+            </div>
+            <div class="pawora-box-base">
+              <span class="pawora-box-icon">🐾</span>
+            </div>
+          </div>
+          <div class="pawora-tap-pulse">👆 Tap Box to Open</div>
+        </div>
+      </div>
+
+      <!-- Stage 2: The Unlocked Reward Reveal -->
+      <div class="pawora-gift-stage-opened" id="pawora-gift-stage-2" style="display: none;">
+        <div class="pawora-gift-sparkle-row">🎉 🐾 ✨</div>
+        <div class="pawora-pill-tag pawora-pill-gold">
+          <span>🎁 Welcome Gift Unlocked!</span>
+        </div>
+        <h3 class="pawora-gift-h3">Extra ₹150 OFF Your Order!</h3>
+        <p class="pawora-gift-sub">
+          Plus a <strong>FREE Digital Pet Play & Enrichment Guide</strong> included with your delivery.
+        </p>
+
+        <!-- Voucher Code Display Box -->
+        <div class="pawora-voucher-box">
+          <div class="pawora-voucher-code" id="pawora-voucher-code">LOVEPET150</div>
+          <button type="button" class="pawora-btn-copy" id="pawora-copy-code-btn">
+            <span id="pawora-copy-btn-text">Copy Code 📋</span>
+          </button>
+        </div>
+
+        <div class="pawora-voucher-note">
+          ✓ Applicable on all dog & cat toys, cooling water beds & calming donut loungers.
+        </div>
+
+        <div class="pawora-gift-cta-wrap">
+          <a href="{{ routes.all_products_collection_url }}" class="pawora-btn-primary pawora-btn-glow pawora-gift-claim-btn" id="pawora-claim-gift-btn">
+            <span>Apply ₹150 & Explore Toys 🐕🐈</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Exit-Intent Emotional Retention Modal -->
+  <div class="pawora-exit-modal" id="pawora-exit-modal" aria-hidden="true" style="display: none;">
+    <div class="pawora-exit-backdrop" id="pawora-exit-backdrop"></div>
+    <div class="pawora-exit-dialog">
+      <button type="button" class="pawora-exit-close" id="pawora-exit-close" aria-label="Close">✕</button>
+      <div class="pawora-exit-emoji-banner">🥺 🐾 💖</div>
+      <h3 class="pawora-exit-h3">Wait! Don't Leave Empty-Pawed...</h3>
+      <p class="pawora-exit-p">
+        Your furry best friend is counting on you for happy play & peaceful sleep. Claim your <strong>₹150 Welcome Gift</strong> before you leave!
+      </p>
+      <div class="pawora-exit-voucher-chip">Code: <strong>LOVEPET150</strong> (Extra ₹150 OFF)</div>
+      <div class="pawora-exit-actions">
+        <button type="button" class="pawora-btn-primary pawora-btn-glow" id="pawora-exit-accept">
+          <span>Claim ₹150 Pet Gift 🎁</span>
+        </button>
+        <button type="button" class="pawora-exit-dismiss" id="pawora-exit-dismiss">
+          No thanks, my pet has enough joy
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

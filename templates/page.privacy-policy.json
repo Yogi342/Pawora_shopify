@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "privacy_policy": {
+      "type": "pawora-privacy-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "privacy_policy"
+  ]
+}

@@ -1,0 +1,224 @@
+{% schema %}
+{
+  "name": "PAWORA Featured Pet Toys",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best Selling Dog & Cat Toys"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Vet-approved enrichment toys engineered for heavy chewers, hunting cats, and curious minds."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Featured Pet Toys"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="pawora-products-section">
+  <div class="pawora-section-header">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+
+  <div class="pawora-product-grid">
+    {%- assign selected_collection = collections[section.settings.collection] -%}
+    {%- if selected_collection == blank or selected_collection.products_count == 0 -%}
+      {%- assign selected_collection = collections.all -%}
+    {%- endif -%}
+    {%- if selected_collection != blank and selected_collection.products_count > 0 -%}
+      {%- for product in selected_collection.products limit: 8 -%}
+        {%- assign card_title = product.title -%}
+        {%- if product.handle contains 'fluffy-dog-bed' or product.title contains 'Fluffy Dog Bed' -%}
+          {%- assign card_title = 'PAWORA CloudFluff™ Orthopedic Calming Pet Bed & Donut Lounger' -%}
+        {%- elsif product.handle contains 'communication-button' or product.title contains 'Communication Button' -%}
+          {%- assign card_title = 'PAWORA TalkPaw™ Recordable Pet Communication Buttons & Training Mat Set' -%}
+        {%- elsif product.handle contains '2-in-1-pet-cat' or product.title contains '2 In 1 Pet Cat' -%}
+          {%- assign card_title = 'PAWORA SpinPounce™ 2-in-1 Feather Turntable & Interactive Cat Track' -%}
+        {%- elsif product.handle contains 'smart-cat-toys' or product.title contains 'Automatic Bouncing Ball' -%}
+          {%- assign card_title = 'PAWORA Smart Bouncing Ball • Auto-Rolling Active Cat Toy' -%}
+        {%- elsif product.handle contains 'smart-pet-feeder' or product.title contains 'Throwing Reward' -%}
+          {%- assign card_title = 'PAWORA Smart Tennis Ball Launcher & Treat Reward Feeder' -%}
+        {%- elsif product.handle contains 'food-dispensing' or product.handle contains 'tumbler' or product.title contains 'Tumbler' -%}
+          {%- assign card_title = 'PAWORA Interactive Tumbler & Slow Feeder IQ Puzzle' -%}
+        {%- elsif product.handle contains 'luminous' or product.title contains 'Luminous' -%}
+          {%- assign card_title = 'PAWORA Glow-in-the-Dark Sounding Bite Ball' -%}
+        {%- elsif product.handle contains 'dog-toys-silicon-suction-cup' or product.title contains 'Suction Cup' -%}
+          {%- assign card_title = 'PAWORA Power-Tug™ Suction Ball & Dental Chew Toy' -%}
+        {%- elsif product.handle contains 'summer-cooling-pet' or product.title contains 'Cooling Pet' or product.title contains 'Water Bed' -%}
+          {%- assign card_title = 'PAWORA ArcticFlow™ Orthopedic Cooling Water Bed & Play Pad' -%}
+        {%- endif -%}
+
+        <div class="pawora-product-card">
+          <!-- Full-card overlay link: ensures clicking ANYWHERE on the card opens product page -->
+          <a href="{{ product.url }}" class="pawora-card-overlay-link" aria-label="{{ card_title | escape }}"></a>
+
+          <div class="pawora-product-badge-stack">
+            <span class="pawora-badge-pill pawora-badge-organic">🐾 Non-Toxic</span>
+            {%- if forloop.first -%}
+              <span class="pawora-badge-pill pawora-badge-bestseller">#1 Best Seller</span>
+            {%- endif -%}
+          </div>
+
+          <!-- Product Image Link -->
+          <a href="{{ product.url }}" class="pawora-card-img-wrap" aria-label="{{ card_title | escape }}" title="{{ card_title | escape }}">
+            {%- if product.featured_image -%}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ card_title | escape }}" loading="lazy" width="300" height="270">
+            {%- else -%}
+              <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80" alt="{{ card_title }}" loading="lazy" width="300" height="270">
+            {%- endif -%}
+          </a>
+
+          <div class="pawora-card-content">
+            <div class="pawora-card-meta">
+              <div class="pawora-card-rating">
+                <span>★</span> 4.9 (168)
+              </div>
+              <span class="pawora-card-botanical-tag">Pet-Safe</span>
+            </div>
+
+            <a href="{{ product.url }}" class="pawora-card-title">{{ card_title }}</a>
+            <div class="pawora-card-benefit">Premium pet enrichment toy tested for safety, durability and daily play.</div>
+
+            <div class="pawora-card-footer">
+              <div class="pawora-card-price">
+                <span class="pawora-current-price">{{ product.price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}
+                  <span class="pawora-compare-price">{{ product.compare_at_price | money }}</span>
+                {%- endif -%}
+              </div>
+
+              <!-- Quick Add to Cart button (remains clickable independently) -->
+              <button type="button" class="pawora-quick-add-btn" data-pawora-quick-add data-variant-id="{{ product.variants.first.id }}" aria-label="Add {{ card_title | escape }} to cart">
+                <span>+ Add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <!-- Demonstration Dog & Cat Toy Products -->
+      <div class="pawora-product-card">
+        <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-card-overlay-link" aria-label="PAWORA IQ Treat Tumbler & Slow Feeder"></a>
+        <div class="pawora-product-badge-stack">
+          <span class="pawora-badge-pill pawora-badge-bestseller">#1 Best Seller</span>
+          <span class="pawora-badge-pill pawora-badge-organic">🐶 Dogs & Cats</span>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-card-img-wrap" aria-label="PAWORA IQ Treat Tumbler & Slow Feeder">
+          <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80" alt="IQ Treat Tumbler" loading="lazy" width="300" height="270">
+        </a>
+        <div class="pawora-card-content">
+          <div class="pawora-card-meta">
+            <div class="pawora-card-rating"><span>★</span> 4.96 (540)</div>
+            <span class="pawora-card-botanical-tag">Treat-Dispenser</span>
+          </div>
+          <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-card-title">PAWORA IQ Treat Tumbler & Slow Feeder</a>
+          <div class="pawora-card-benefit">Interactive wobble dispenser that challenges mental IQ and slows fast eating.</div>
+          <div class="pawora-card-footer">
+            <div class="pawora-card-price">
+              <span class="pawora-current-price">₹699</span>
+              <span class="pawora-compare-price">₹899</span>
+            </div>
+            <a href="{{ routes.all_products_collection_url }}?category=feeder" class="pawora-quick-add-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
+              <span>Explore</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pawora-product-card">
+        <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-card-overlay-link" aria-label="Ultra-Tough Natural Rubber Chew Bone"></a>
+        <div class="pawora-product-badge-stack">
+          <span class="pawora-badge-pill pawora-badge-organic">🐶 Heavy Chewer</span>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-card-img-wrap" aria-label="Ultra-Tough Natural Rubber Chew Bone">
+          <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80" alt="Rubber Chew Bone" loading="lazy" width="300" height="270">
+        </a>
+        <div class="pawora-card-content">
+          <div class="pawora-card-meta">
+            <div class="pawora-card-rating"><span>★</span> 4.91 (380)</div>
+            <span class="pawora-card-botanical-tag">Chew Toys</span>
+          </div>
+          <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-card-title">Ultra-Tough Natural Rubber Chew Bone</a>
+          <div class="pawora-card-benefit">Dental textured ridges clean teeth and massage gums during aggressive chewing.</div>
+          <div class="pawora-card-footer">
+            <div class="pawora-card-price">
+              <span class="pawora-current-price">₹549</span>
+              <span class="pawora-compare-price">₹699</span>
+            </div>
+            <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-quick-add-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
+              <span>Explore</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pawora-product-card">
+        <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-card-overlay-link" aria-label="Organic Catnip Feather Wand & Laser Hunter"></a>
+        <div class="pawora-product-badge-stack">
+          <span class="pawora-badge-pill pawora-badge-organic">🐱 Organic Catnip</span>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-card-img-wrap" aria-label="Organic Catnip Feather Wand & Laser Hunter">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Catnip Wand Teaser" loading="lazy" width="300" height="270">
+        </a>
+        <div class="pawora-card-content">
+          <div class="pawora-card-meta">
+            <div class="pawora-card-rating"><span>★</span> 4.97 (310)</div>
+            <span class="pawora-card-botanical-tag">Catnip & Laser</span>
+          </div>
+          <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-card-title">Organic Catnip Feather Wand & Laser Hunter</a>
+          <div class="pawora-card-benefit">Telescopic wand with natural feathers and organic catnip for feline agility.</div>
+          <div class="pawora-card-footer">
+            <div class="pawora-card-price">
+              <span class="pawora-current-price">₹499</span>
+              <span class="pawora-compare-price">₹649</span>
+            </div>
+            <a href="{{ routes.all_products_collection_url }}?category=cat" class="pawora-quick-add-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
+              <span>Explore</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pawora-product-card">
+        <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-card-overlay-link" aria-label="Multi-Layer Garden Snuffle Foraging Mat"></a>
+        <div class="pawora-product-badge-stack">
+          <span class="pawora-badge-pill pawora-badge-bestseller">🐶🐱 Calming</span>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-card-img-wrap" aria-label="Multi-Layer Garden Snuffle Foraging Mat">
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80" alt="Snuffle Mat" loading="lazy" width="300" height="270">
+        </a>
+        <div class="pawora-card-content">
+          <div class="pawora-card-meta">
+            <div class="pawora-card-rating"><span>★</span> 4.95 (410)</div>
+            <span class="pawora-card-botanical-tag">Snuffle & Forage</span>
+          </div>
+          <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-card-title">Multi-Layer Garden Snuffle Foraging Mat</a>
+          <div class="pawora-card-benefit">15 minutes of foraging calms anxiety and satisfies natural sniffing drives.</div>
+          <div class="pawora-card-footer">
+            <div class="pawora-card-price">
+              <span class="pawora-current-price">₹799</span>
+              <span class="pawora-compare-price">₹999</span>
+            </div>
+            <a href="{{ routes.all_products_collection_url }}?category=dog" class="pawora-quick-add-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
+              <span>Explore</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>

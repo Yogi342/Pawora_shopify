@@ -1,0 +1,338 @@
+{% schema %}
+{
+  "name": "PAWORA Personality Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Overline Badge Text",
+      "default": "🐾 Interactive Play Style Matcher"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "What kind of player is your pet?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Every pet plays differently. Find the toy that matches their personality."
+    },
+    {
+      "type": "header",
+      "content": "Category 1: The Chewer"
+    },
+    {
+      "type": "url",
+      "id": "chewer_url",
+      "label": "Chewer Category URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "chewer_image",
+      "label": "Chewer Custom Image"
+    },
+    {
+      "type": "header",
+      "content": "Category 2: The Thinker"
+    },
+    {
+      "type": "url",
+      "id": "thinker_url",
+      "label": "Thinker Category URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "thinker_image",
+      "label": "Thinker Custom Image"
+    },
+    {
+      "type": "header",
+      "content": "Category 3: The Chaser"
+    },
+    {
+      "type": "url",
+      "id": "chaser_url",
+      "label": "Chaser Category URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "chaser_image",
+      "label": "Chaser Custom Image"
+    },
+    {
+      "type": "header",
+      "content": "Category 4: The Sniffer"
+    },
+    {
+      "type": "url",
+      "id": "sniffer_url",
+      "label": "Sniffer Category URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "sniffer_image",
+      "label": "Sniffer Custom Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Personality Hero"
+    }
+  ]
+}
+{% endschema %}
+
+{%- assign default_chewer_url = routes.all_products_collection_url | append: '?category=dog' -%}
+{%- assign default_thinker_url = routes.all_products_collection_url | append: '?category=puzzle' -%}
+{%- assign default_chaser_url = routes.all_products_collection_url | append: '?category=interactive' -%}
+{%- assign default_sniffer_url = routes.all_products_collection_url | append: '?category=feeder' -%}
+
+<section class="pawora-personality-hero" id="pawora-hero-{{ section.id }}">
+  <div class="pawora-hero-container">
+    
+    <!-- Section Header -->
+    <div class="pawora-personality-header">
+      <div class="pawora-personality-badge">
+        <span>{{ section.settings.badge_text }}</span>
+      </div>
+      <h1 class="pawora-personality-title">
+        {{ section.settings.heading }}
+      </h1>
+      <p class="pawora-personality-subtitle">
+        {{ section.settings.subheading }}
+      </p>
+    </div>
+
+    <!-- 4 Personality Selector Cards -->
+    <div class="pawora-personality-selector-wrap">
+      <div class="pawora-personality-selector" role="tablist" aria-label="Select Pet Personality">
+        
+        <button type="button" class="pawora-pcard is-active" data-3d-tilt data-profile="chewer" role="tab" aria-selected="true" id="tab-chewer" aria-controls="panel-profile">
+          <div class="pawora-pcard-top">
+            <span class="pawora-pcard-icon">🦴</span>
+            <span class="pawora-pcard-num">01</span>
+          </div>
+          <div class="pawora-pcard-name">The Chewer</div>
+          <div class="pawora-pcard-sub">Loves to chew, tug & bite</div>
+          <div class="pawora-pcard-cat">Chew Toys</div>
+          <span class="pawora-pcard-indicator" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="pawora-pcard" data-3d-tilt data-profile="thinker" role="tab" aria-selected="false" id="tab-thinker" aria-controls="panel-profile">
+          <div class="pawora-pcard-top">
+            <span class="pawora-pcard-icon">🧠</span>
+            <span class="pawora-pcard-num">02</span>
+          </div>
+          <div class="pawora-pcard-name">The Thinker</div>
+          <div class="pawora-pcard-sub">Loves puzzles & challenges</div>
+          <div class="pawora-pcard-cat">Puzzle & Enrichment</div>
+          <span class="pawora-pcard-indicator" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="pawora-pcard" data-3d-tilt data-profile="chaser" role="tab" aria-selected="false" id="tab-chaser" aria-controls="panel-profile">
+          <div class="pawora-pcard-top">
+            <span class="pawora-pcard-icon">🎾</span>
+            <span class="pawora-pcard-num">03</span>
+          </div>
+          <div class="pawora-pcard-name">The Chaser</div>
+          <div class="pawora-pcard-sub">Loves movement & chasing</div>
+          <div class="pawora-pcard-cat">Interactive Toys</div>
+          <span class="pawora-pcard-indicator" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="pawora-pcard" data-3d-tilt data-profile="sniffer" role="tab" aria-selected="false" id="tab-sniffer" aria-controls="panel-profile">
+          <div class="pawora-pcard-top">
+            <span class="pawora-pcard-icon">👃</span>
+            <span class="pawora-pcard-num">04</span>
+          </div>
+          <div class="pawora-pcard-name">The Sniffer</div>
+          <div class="pawora-pcard-sub">Loves searching & sniffing</div>
+          <div class="pawora-pcard-cat">Snuffle & Enrichment</div>
+          <span class="pawora-pcard-indicator" aria-hidden="true"></span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Active Profile Dynamic Showcase Stage -->
+    <div class="pawora-profile-showcase" id="panel-profile" role="tabpanel" aria-labelledby="tab-chewer">
+      <div class="pawora-showcase-grid">
+        
+        <!-- Left: Personality Editorial & Discovery -->
+        <div class="pawora-showcase-content">
+          <div class="pawora-showcase-cat-pill" id="profile-category">
+            Category: Chew Toys
+          </div>
+
+          <div class="pawora-showcase-heading-group">
+            <span class="pawora-showcase-icon" id="profile-icon">🦴</span>
+            <div>
+              <h2 class="pawora-showcase-title" id="profile-title">The Chewer</h2>
+              <p class="pawora-showcase-tagline" id="profile-tagline">Loves to chew, tug and bite.</p>
+            </div>
+          </div>
+
+          <p class="pawora-showcase-desc" id="profile-desc">
+            Strong jaws need safe, durable outlets. Engineered from dense, tear-resistant natural rubber to satisfy powerful chewing instincts, soothe teeth and gums, and protect home furniture.
+          </p>
+
+          <div class="pawora-showcase-traits" id="profile-traits">
+            <span class="pawora-trait-tag">Heavy Chewing</span>
+            <span class="pawora-trait-tag">Tug & Shake</span>
+            <span class="pawora-trait-tag">Dental Health</span>
+          </div>
+
+          <div class="pawora-showcase-action">
+            <a href="{{ section.settings.chewer_url | default: default_chewer_url }}" class="pawora-profile-cta" id="profile-cta">
+              <span id="profile-cta-text">Find Their Toy</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="pawora-showcase-hint">Click any profile above to explore play styles</span>
+          </div>
+        </div>
+
+        <!-- Right: Authentic Lifestyle Photography Visual -->
+        <div class="pawora-showcase-visual">
+          <div class="pawora-showcase-img-card">
+            <img 
+              id="profile-img" 
+              src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1200&q=85" 
+              alt="The Chewer - Dog playing with durable chew toy" 
+              width="600" 
+              height="480"
+              loading="eager"
+            >
+            <div class="pawora-showcase-img-badge" id="profile-badge">
+              <span class="pawora-badge-dot"></span>
+              <span id="profile-badge-text">Chew Toys Collection</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var hero = document.getElementById('pawora-hero-{{ section.id }}');
+    if (!hero) return;
+
+    var profiles = {
+      chewer: {
+        title: 'The Chewer',
+        tagline: 'Loves to chew, tug and bite.',
+        category: 'Category: Chew Toys',
+        badge: 'Chew Toys Collection',
+        icon: '🦴',
+        desc: 'Strong jaws need safe, durable outlets. Engineered from dense, tear-resistant natural rubber to satisfy powerful chewing instincts, soothe teeth and gums, and protect home furniture.',
+        traits: ['Heavy Chewing', 'Tug & Shake', 'Dental Health'],
+        img: '{%- if section.settings.chewer_image != blank -%}{{ section.settings.chewer_image | image_url: width: 1200 }}{%- else -%}https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1200&q=85{%- endif -%}',
+        alt: 'The Chewer - Dog happily chewing durable rubber toy',
+        url: '{{ section.settings.chewer_url | default: default_chewer_url }}'
+      },
+      thinker: {
+        title: 'The Thinker',
+        tagline: 'Loves puzzles, challenges and problem-solving.',
+        category: 'Category: Puzzle & Enrichment',
+        badge: 'Puzzle & Enrichment Collection',
+        icon: '🧠',
+        desc: 'Curious minds crave cognitive workouts. Multi-step treat puzzles and interactive brain challenges channel restless energy into focused satisfaction, lowering daily boredom and anxiety.',
+        traits: ['Mental Stimulation', 'Problem Solving', 'Calming Focus'],
+        img: '{%- if section.settings.thinker_image != blank -%}{{ section.settings.thinker_image | image_url: width: 1200 }}{%- else -%}https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=1200&q=85{%- endif -%}',
+        alt: 'The Thinker - Pet focused on puzzle problem solving',
+        url: '{{ section.settings.thinker_url | default: default_thinker_url }}'
+      },
+      chaser: {
+        title: 'The Chaser',
+        tagline: 'Loves movement, chasing and interactive play.',
+        category: 'Category: Interactive Toys',
+        badge: 'Interactive Toys Collection',
+        icon: '🎾',
+        desc: 'High-energy pets born for action. Dynamic erratic-bounce balls and motion-activated gear ignite natural prey drive, burn excess stamina, and strengthen your interactive bond.',
+        traits: ['Sprint & Agility', 'Prey Drive', 'Interactive Bonding'],
+        img: '{%- if section.settings.chaser_image != blank -%}{{ section.settings.chaser_image | image_url: width: 1200 }}{%- else -%}https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=85{%- endif -%}',
+        alt: 'The Chaser - Active dog chasing ball in motion',
+        url: '{{ section.settings.chaser_url | default: default_chaser_url }}'
+      },
+      sniffer: {
+        title: 'The Sniffer',
+        tagline: 'Loves searching, sniffing and discovering.',
+        category: 'Category: Snuffle & Enrichment',
+        badge: 'Snuffle & Enrichment Collection',
+        icon: '👃',
+        desc: 'Nose to the ground, instinct in gear. Multi-layered textured snuffle mats and hidden-treat games encourage natural foraging instincts, helping to naturally reduce stress and ground your pet.',
+        traits: ['Nosework Instinct', 'Natural Foraging', 'Stress Relief'],
+        img: '{%- if section.settings.sniffer_image != blank -%}{{ section.settings.sniffer_image | image_url: width: 1200 }}{%- else -%}https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=1200&q=85{%- endif -%}',
+        alt: 'The Sniffer - Dog sniffing and foraging naturally',
+        url: '{{ section.settings.sniffer_url | default: default_sniffer_url }}'
+      }
+    };
+
+    var buttons = hero.querySelectorAll('.pawora-pcard');
+    var catElem = hero.querySelector('#profile-category');
+    var iconElem = hero.querySelector('#profile-icon');
+    var titleElem = hero.querySelector('#profile-title');
+    var taglineElem = hero.querySelector('#profile-tagline');
+    var descElem = hero.querySelector('#profile-desc');
+    var traitsElem = hero.querySelector('#profile-traits');
+    var ctaElem = hero.querySelector('#profile-cta');
+    var imgElem = hero.querySelector('#profile-img');
+    var badgeElem = hero.querySelector('#profile-badge-text');
+    var showcase = hero.querySelector('#panel-profile');
+
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var key = this.getAttribute('data-profile');
+        var data = profiles[key];
+        if (!data) return;
+
+        // Update tabs
+        buttons.forEach(function(b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        if (showcase) {
+          showcase.setAttribute('aria-labelledby', btn.id);
+        }
+
+        // Smooth transition animation
+        if (showcase) {
+          showcase.classList.add('is-transitioning');
+        }
+
+        setTimeout(function() {
+          if (catElem) catElem.textContent = data.category;
+          if (iconElem) iconElem.textContent = data.icon;
+          if (titleElem) titleElem.textContent = data.title;
+          if (taglineElem) taglineElem.textContent = data.tagline;
+          if (descElem) descElem.textContent = data.desc;
+          if (badgeElem) badgeElem.textContent = data.badge;
+          if (ctaElem) ctaElem.href = data.url;
+
+          if (traitsElem) {
+            traitsElem.innerHTML = data.traits.map(function(t) {
+              return '<span class="pawora-trait-tag">' + t + '</span>';
+            }).join('');
+          }
+
+          if (imgElem) {
+            imgElem.src = data.img;
+            imgElem.alt = data.alt;
+          }
+
+          if (showcase) {
+            showcase.classList.remove('is-transitioning');
+          }
+        }, 160);
+      });
+    });
+  });
+</script>

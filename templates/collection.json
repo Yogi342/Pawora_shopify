@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "pawora_collection": {
+      "type": "pawora-main-collection",
+      "settings": {
+        "hero_eyebrow": "PAWORA™ VET-APPROVED PET PLAY & ENRICHMENT",
+        "hero_heading": "Curated Dog & Cat Enrichment Toys",
+        "hero_subheading": "Boredom-busting puzzle toys, automated bouncing balls, and heavy-chewer enrichment gear engineered for active, happy, and healthy pets.",
+        "products_per_page": 12
+      }
+    },
+    "pawora_trust": {
+      "type": "pawora-trust-bar",
+      "settings": {}
+    },
+    "pawora_reviews": {
+      "type": "pawora-reviews-ugc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "pawora_collection",
+    "pawora_trust",
+    "pawora_reviews"
+  ]
+}

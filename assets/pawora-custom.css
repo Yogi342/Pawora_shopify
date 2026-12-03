@@ -1,0 +1,7328 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+/* ==========================================================================
+   PAWORA THEME ENGINE & DESIGN SYSTEM
+   Brand Colors: Forest Green (#1B3320), Moss (#4A6B36), Sand (#F8F9F6)
+   ========================================================================== */
+
+:root {
+  --pawora-forest: #1B3320;
+  --pawora-forest-dark: #122215;
+  --pawora-forest-light: #25462C;
+  --pawora-moss: #4A6B36;
+  --pawora-sage: #8A9E75;
+  --pawora-sage-light: #E4ECE0;
+  --pawora-sage-subtle: #F4F7F2;
+  --pawora-cream: #FFFFFF;
+  --pawora-sand: #F8F9F6;
+  --pawora-terracotta: #E07A5F;
+  --pawora-gold: #E5A93C;
+  --pawora-text: #1C241D;
+  --pawora-text-muted: #556258;
+  --pawora-border: rgba(27, 51, 32, 0.12);
+  --pawora-card-shadow: 0 10px 30px -6px rgba(27, 51, 32, 0.08), 0 4px 12px -2px rgba(27, 51, 32, 0.03);
+  --pawora-hover-shadow: 0 20px 40px -8px rgba(27, 51, 32, 0.14), 0 8px 16px -3px rgba(27, 51, 32, 0.05);
+  --pawora-radius-sm: 8px;
+  --pawora-radius-md: 12px;
+  --pawora-radius-lg: 20px;
+  --pawora-radius-full: 9999px;
+  --pawora-font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --pawora-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --pawora-transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Resets & Global Box-Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: var(--pawora-text);
+  font-family: var(--pawora-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden !important;
+  margin: 0;
+  width: 100%;
+  max-width: 100vw !important;
+}
+
+.pawora-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .pawora-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+h1, h2, h3, h4, h5, h6,
+.pawora-heading,
+.pawora-hero-title,
+.pawora-section-header h2,
+.pawora-quiz-title,
+.pawora-card-title,
+.pawora-ing-name,
+.pawora-simple-title,
+.pawora-ba-heading {
+  font-family: var(--pawora-font-heading);
+  color: var(--pawora-forest);
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--pawora-font-body);
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Global Container Utility */
+.pawora-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. ANNOUNCEMENT TICKER
+   ========================================================================== */
+.pawora-announcement-wrapper {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 0;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1001;
+}
+
+.pawora-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: paworaTicker 35s linear infinite;
+}
+
+.pawora-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.pawora-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 28px;
+  white-space: nowrap;
+}
+
+.pawora-ticker-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--pawora-gold);
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes paworaTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   2. HEADER & NAVBAR
+   ========================================================================== */
+.pawora-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--pawora-border);
+  transition: var(--pawora-transition);
+  width: 100%;
+}
+
+.pawora-header-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pawora-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.pawora-brand-logo img {
+  width: 155px;
+  height: auto;
+  max-height: 44px;
+  object-fit: contain;
+}
+
+.pawora-nav {
+  display: flex;
+  align-items: center;
+}
+
+.pawora-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pawora-nav-item {
+  position: relative;
+}
+
+.pawora-nav-link {
+  font-family: var(--pawora-font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  padding: 10px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--pawora-transition);
+}
+
+.pawora-nav-link:hover {
+  color: var(--pawora-moss);
+}
+
+.pawora-dropdown-caret {
+  transition: transform 0.2s ease;
+}
+
+.pawora-has-dropdown:hover .pawora-dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.pawora-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 480px;
+  background: #FFFFFF;
+  border-radius: var(--pawora-radius-md);
+  padding: 16px;
+  box-shadow: 0 16px 40px rgba(27, 51, 32, 0.12);
+  border: 1px solid var(--pawora-border);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1010;
+}
+
+.pawora-has-dropdown:hover .pawora-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.pawora-dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pawora-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--pawora-radius-sm);
+  transition: var(--pawora-transition);
+}
+
+.pawora-dropdown-link:hover {
+  background: var(--pawora-sage-subtle);
+  transform: translateX(3px);
+}
+
+.pawora-dropdown-featured {
+  grid-column: span 2;
+  background: var(--pawora-sage-subtle);
+  border: 1px solid var(--pawora-sage-light);
+}
+
+.pawora-dd-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.pawora-dd-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  line-height: 1.2;
+}
+
+.pawora-dd-desc {
+  font-size: 11.5px;
+  color: var(--pawora-text-muted);
+  margin-top: 2px;
+}
+
+.pawora-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.pawora-quiz-header-btn {
+  background: var(--pawora-sage-subtle);
+  color: var(--pawora-forest);
+  border: 1.5px solid var(--pawora-sage-light);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--pawora-radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--pawora-transition);
+}
+
+.pawora-quiz-header-btn:hover {
+  background: var(--pawora-moss);
+  color: #FFFFFF;
+  border-color: var(--pawora-moss);
+}
+
+.pawora-action-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pawora-forest);
+  background: var(--pawora-sand);
+  transition: var(--pawora-transition);
+  position: relative;
+}
+
+.pawora-action-icon-btn:hover {
+  background: var(--pawora-sage-light);
+}
+
+.pawora-cart-count-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--pawora-terracotta);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+.pawora-mobile-menu-btn {
+  display: none;
+}
+
+/* Mobile Drawer (Supports both .active and .open) */
+.pawora-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.pawora-mobile-drawer.active,
+.pawora-mobile-drawer.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.pawora-mobile-drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 34, 21, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.pawora-mobile-drawer-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 85vw;
+  background: #FFFFFF;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.pawora-mobile-drawer.active .pawora-mobile-drawer-panel,
+.pawora-mobile-drawer.open .pawora-mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+.pawora-mobile-drawer-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-mobile-drawer-header img {
+  height: 32px;
+  width: auto;
+}
+
+.pawora-mobile-drawer-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pawora-mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pawora-mobile-link,
+.pawora-accordion-btn {
+  font-family: var(--pawora-font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  padding: 10px 12px;
+  border-radius: var(--pawora-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pawora-accordion-content {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0 6px 14px;
+}
+
+.pawora-accordion-item.open .pawora-accordion-content {
+  display: flex;
+}
+
+.pawora-mobile-sublink {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pawora-moss);
+  padding: 6px 10px;
+}
+
+/* ==========================================================================
+   3. HERO BANNER
+   ========================================================================== */
+.pawora-hero-section {
+  padding: 24px 20px 48px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pawora-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(135deg, #F4F7F2 0%, #FAF8F5 100%);
+  border-radius: var(--pawora-radius-lg);
+  padding: 44px 44px;
+  border: 1px solid var(--pawora-border);
+  box-shadow: var(--pawora-card-shadow);
+}
+
+.pawora-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  color: var(--pawora-forest);
+  border: 1.5px solid var(--pawora-sage-light);
+  padding: 6px 16px;
+  border-radius: var(--pawora-radius-full);
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.pawora-hero-title {
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: var(--pawora-forest);
+}
+
+.pawora-hero-title span {
+  color: var(--pawora-moss);
+}
+
+.pawora-hero-subtitle {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--pawora-text-muted);
+  margin-bottom: 26px;
+  max-width: 540px;
+}
+
+.pawora-hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.pawora-btn-primary {
+  background: var(--pawora-forest);
+  color: #FFFFFF !important;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 13px 28px;
+  border-radius: var(--pawora-radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--pawora-transition);
+}
+
+.pawora-btn-primary:hover {
+  background: var(--pawora-moss);
+  transform: translateY(-1px);
+}
+
+.pawora-btn-secondary {
+  background: #FFFFFF;
+  color: var(--pawora-forest) !important;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 13px 26px;
+  border-radius: var(--pawora-radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--pawora-sage-light);
+  transition: var(--pawora-transition);
+}
+
+.pawora-btn-secondary:hover {
+  border-color: var(--pawora-forest);
+  background: var(--pawora-sand);
+}
+
+.pawora-btn-sm {
+  padding: 10px 20px;
+  font-size: 13.5px;
+}
+
+.pawora-hero-social-proof {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pawora-proof-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pawora-text);
+}
+
+.pawora-proof-stars {
+  color: var(--pawora-gold);
+  font-size: 16px;
+}
+
+.pawora-hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   PAWORA PET PERSONALITY EXPERIENCE HERO
+   "What kind of player is your pet?"
+   ========================================================================== */
+.pawora-personality-hero {
+  background: #F9FAF7;
+  padding: 56px 0 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pawora-hero-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.pawora-personality-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 36px;
+}
+
+.pawora-personality-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #EBF2E9;
+  color: var(--pawora-forest);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 18px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(20, 50, 36, 0.08);
+}
+
+.pawora-personality-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  text-transform: none;
+}
+
+.pawora-personality-subtitle {
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: #526357;
+  margin: 0 auto;
+  max-width: 580px;
+  font-weight: 500;
+}
+
+/* 4 Personality Selector Cards */
+.pawora-personality-selector-wrap {
+  margin-bottom: 28px;
+}
+
+.pawora-personality-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.pawora-pcard {
+  background: #FFFFFF;
+  border: 1.5px solid #E5EBE3;
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  font-family: inherit;
+}
+
+.pawora-pcard:hover {
+  border-color: #3D5A47;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20, 50, 36, 0.07);
+}
+
+.pawora-pcard.is-active {
+  border-color: var(--pawora-forest);
+  background: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(20, 50, 36, 0.1);
+  transform: translateY(-3px);
+}
+
+.pawora-pcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pawora-pcard-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.pawora-pcard-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: #8C9C90;
+  letter-spacing: 0.5px;
+}
+
+.pawora-pcard.is-active .pawora-pcard-num {
+  color: var(--pawora-forest);
+}
+
+.pawora-pcard-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.pawora-pcard-sub {
+  font-size: 12px;
+  color: #66786C;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.pawora-pcard-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3D5A47;
+  background: #F1F6F0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(20, 50, 36, 0.06);
+}
+
+.pawora-pcard.is-active .pawora-pcard-cat {
+  background: #E4EFE2;
+  color: var(--pawora-forest);
+  font-weight: 800;
+}
+
+.pawora-pcard-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.pawora-pcard.is-active .pawora-pcard-indicator {
+  background: var(--pawora-forest);
+}
+
+/* Dynamic Showcase Stage */
+.pawora-profile-showcase {
+  background: #FFFFFF;
+  border: 1.5px solid #E5EBE3;
+  border-radius: 26px;
+  padding: 40px;
+  box-shadow: 0 20px 48px rgba(20, 50, 36, 0.06);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pawora-profile-showcase.is-transitioning {
+  opacity: 0.35;
+  transform: scale(0.995);
+}
+
+.pawora-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.pawora-showcase-cat-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #3D5A47;
+  background: #F1F6F0;
+  border: 1px solid #DCE7DA;
+  padding: 5px 14px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 20px;
+}
+
+.pawora-showcase-heading-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pawora-showcase-icon {
+  width: 52px;
+  height: 52px;
+  background: #F4F7F2;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+  border: 1px solid #E1EAE0;
+}
+
+.pawora-showcase-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.pawora-showcase-tagline {
+  font-size: 15px;
+  font-weight: 600;
+  color: #526357;
+  margin: 0;
+}
+
+.pawora-showcase-desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3B4A40;
+  margin: 0 0 24px;
+}
+
+.pawora-showcase-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.pawora-trait-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  background: #FAFBF9;
+  border: 1px solid #E2ECE0;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.pawora-showcase-action {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pawora-profile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--pawora-forest);
+  color: #FFFFFF !important;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 6px 18px rgba(20, 50, 36, 0.16);
+}
+
+.pawora-profile-cta:hover {
+  background: #1C4431;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 50, 36, 0.24);
+  color: #FFFFFF !important;
+}
+
+.pawora-profile-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.pawora-profile-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.pawora-showcase-hint {
+  font-size: 13px;
+  color: #738478;
+  font-weight: 500;
+}
+
+/* Right Visual Image Card */
+.pawora-showcase-visual {
+  position: relative;
+  width: 100%;
+}
+
+.pawora-showcase-img-card {
+  width: 100%;
+  height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 14px 34px rgba(20, 50, 36, 0.08);
+  background: #EAEFE8;
+}
+
+.pawora-showcase-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.pawora-showcase-img-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: rgba(20, 50, 36, 0.88);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pawora-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #68D391;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 991px) {
+  .pawora-personality-title {
+    font-size: 36px;
+  }
+  .pawora-personality-selector {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .pawora-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .pawora-showcase-img-card {
+    height: 320px;
+  }
+  .pawora-profile-showcase {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 576px) {
+  .pawora-personality-hero {
+    padding: 36px 0 48px;
+  }
+  .pawora-personality-title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .pawora-personality-subtitle {
+    font-size: 15px;
+  }
+  .pawora-pcard {
+    padding: 14px 12px;
+  }
+  .pawora-pcard-name {
+    font-size: 14.5px;
+  }
+  .pawora-pcard-sub {
+    display: none;
+  }
+  .pawora-showcase-title {
+    font-size: 24px;
+  }
+  .pawora-showcase-img-card {
+    height: 240px;
+  }
+  .pawora-profile-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .pawora-showcase-hint {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   4. TRUST BAR
+   ========================================================================== */
+.pawora-trust-section {
+  padding: 12px 20px 36px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pawora-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.pawora-trust-card,
+.pawora-trust-item {
+  background: #FFFFFF;
+  border: 1px solid var(--pawora-border);
+  padding: 18px 16px;
+  border-radius: var(--pawora-radius-md);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: var(--pawora-transition);
+}
+
+.pawora-trust-card:hover,
+.pawora-trust-item:hover {
+  border-color: var(--pawora-moss);
+  box-shadow: var(--pawora-card-shadow);
+  transform: translateY(-2px);
+}
+
+.pawora-trust-icon-box,
+.pawora-trust-icon {
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--pawora-sage-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pawora-trust-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 3px;
+}
+
+.pawora-trust-desc,
+.pawora-trust-subtitle {
+  font-size: 12.5px;
+  color: var(--pawora-text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   5. PLAY STYLE CATEGORIES SECTION
+   ========================================================================== */
+.pawora-categories-section {
+  padding: 40px 20px 56px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pawora-section-header {
+  text-align: center;
+  margin-bottom: 32px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pawora-section-header h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.pawora-section-header p {
+  font-size: 15px;
+  color: var(--pawora-text-muted);
+  line-height: 1.5;
+}
+
+.pawora-category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.pawora-category-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pawora-border);
+  border-radius: var(--pawora-radius-md);
+  padding: 24px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: var(--pawora-transition);
+  text-decoration: none;
+}
+
+.pawora-category-card:hover {
+  border-color: var(--pawora-moss);
+  box-shadow: var(--pawora-card-shadow);
+  transform: translateY(-4px);
+  background: var(--pawora-sage-subtle);
+}
+
+.pawora-cat-img-wrap {
+  font-size: 36px;
+  margin-bottom: 12px;
+  width: 64px;
+  height: 64px;
+  background: var(--pawora-sand);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.pawora-category-card:hover .pawora-cat-img-wrap {
+  transform: scale(1.1);
+}
+
+.pawora-cat-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 4px;
+}
+
+.pawora-cat-count {
+  font-size: 12px;
+  color: var(--pawora-text-muted);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   6. INTERACTIVE PET ROUTINE QUIZ SECTION
+   ========================================================================== */
+.pawora-quiz-section {
+  padding: 44px 20px 60px;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--pawora-sand) 100%);
+  border-top: 1px solid var(--pawora-border);
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-quiz-container {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: var(--pawora-radius-lg);
+  padding: 36px 36px;
+  border: 1px solid var(--pawora-border);
+  box-shadow: var(--pawora-card-shadow);
+}
+
+.pawora-quiz-progress-wrap {
+  margin-bottom: 28px;
+}
+
+.pawora-quiz-step-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pawora-quiz-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--pawora-sage-light);
+  border-radius: var(--pawora-radius-full);
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.pawora-quiz-progress-fill {
+  height: 100%;
+  width: 33.3%;
+  background: var(--pawora-moss);
+  border-radius: var(--pawora-radius-full);
+  transition: width 0.35s ease;
+}
+
+.pawora-quiz-step {
+  display: none;
+}
+
+.pawora-quiz-step.active {
+  display: block;
+  animation: paworaFadeIn 0.3s ease;
+}
+
+@keyframes paworaFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pawora-quiz-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--pawora-forest);
+}
+
+.pawora-quiz-desc {
+  font-size: 14.5px;
+  color: var(--pawora-text-muted);
+  margin-bottom: 24px;
+}
+
+.pawora-quiz-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.pawora-quiz-option-card {
+  background: #FFFFFF;
+  border: 2px solid var(--pawora-border);
+  border-radius: var(--pawora-radius-md);
+  padding: 20px 16px;
+  cursor: pointer;
+  transition: var(--pawora-transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pawora-quiz-option-card:hover {
+  border-color: var(--pawora-moss);
+  background: var(--pawora-sage-subtle);
+  transform: translateY(-2px);
+}
+
+.pawora-quiz-option-card.selected {
+  border-color: var(--pawora-forest);
+  background: var(--pawora-sage-subtle);
+  box-shadow: 0 0 0 1.5px var(--pawora-forest);
+}
+
+.pawora-quiz-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.pawora-quiz-opt-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 4px;
+}
+
+.pawora-quiz-opt-desc {
+  font-size: 12.5px;
+  color: var(--pawora-text-muted);
+  line-height: 1.35;
+}
+
+.pawora-quiz-result-box {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--pawora-sand);
+  border-radius: var(--pawora-radius-md);
+  padding: 24px;
+  border: 1px solid var(--pawora-border);
+}
+
+.pawora-result-img {
+  width: 130px;
+  height: 130px;
+  border-radius: var(--pawora-radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #FFFFFF;
+  box-shadow: var(--pawora-card-shadow);
+}
+
+.pawora-result-details {
+  flex: 1;
+}
+
+.pawora-quiz-nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pawora-border);
+}
+
+/* ==========================================================================
+   7. FEATURED PRODUCTS SECTION
+   ========================================================================== */
+.pawora-products-section {
+  padding: 44px 20px 56px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pawora-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.pawora-product-card {
+  background: #FFFFFF;
+  border-radius: var(--pawora-radius-lg);
+  border: 1px solid var(--pawora-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--pawora-transition);
+  cursor: pointer;
+}
+
+.pawora-card-overlay-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pawora-product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pawora-moss);
+  box-shadow: var(--pawora-card-shadow);
+}
+
+.pawora-product-badge-stack {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.pawora-badge-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--pawora-radius-full);
+  letter-spacing: 0.3px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.pawora-badge-organic {
+  background: #FFFFFF;
+  color: var(--pawora-forest);
+  border: 1px solid var(--pawora-sage-light);
+}
+
+.pawora-badge-bestseller {
+  background: var(--pawora-terracotta);
+  color: #FFFFFF;
+}
+
+.pawora-card-img-wrap {
+  width: 100%;
+  height: 250px;
+  background: var(--pawora-sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pawora-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.pawora-product-card:hover .pawora-card-img-wrap img {
+  transform: scale(1.04);
+}
+
+.pawora-card-content {
+  padding: 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  position: relative;
+}
+
+.pawora-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pawora-card-rating {
+  color: var(--pawora-gold);
+  font-weight: 700;
+}
+
+.pawora-card-botanical-tag {
+  color: var(--pawora-moss);
+  font-weight: 700;
+  background: var(--pawora-sage-subtle);
+  padding: 2px 8px;
+  border-radius: var(--pawora-radius-sm);
+}
+
+.pawora-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 6px;
+  line-height: 1.3;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.pawora-card-title:hover {
+  color: var(--pawora-moss);
+}
+
+.pawora-card-benefit {
+  font-size: 13px;
+  color: var(--pawora-text-muted);
+  margin-bottom: 16px;
+  flex-grow: 1;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pawora-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--pawora-border);
+  padding-top: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.pawora-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pawora-current-price {
+  font-family: var(--pawora-font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-compare-price {
+  font-size: 13px;
+  color: var(--pawora-text-muted);
+  text-decoration: line-through;
+}
+
+.pawora-quick-add-btn {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: var(--pawora-radius-full);
+  transition: var(--pawora-transition);
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.pawora-quick-add-btn:hover {
+  background: var(--pawora-moss);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   8. TOY SCIENCE & SAFE MATERIALS SECTION
+   ========================================================================== */
+.pawora-ingredients-section {
+  padding: 44px 20px 56px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pawora-ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.pawora-ingredient-card {
+  background: #FFFFFF;
+  border: 1px solid var(--pawora-border);
+  border-radius: var(--pawora-radius-md);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--pawora-transition);
+}
+
+.pawora-ingredient-card:hover {
+  border-color: var(--pawora-moss);
+  transform: translateY(-3px);
+  box-shadow: var(--pawora-card-shadow);
+}
+
+.pawora-ing-icon-wrap {
+  font-size: 30px;
+  width: 52px;
+  height: 52px;
+  background: var(--pawora-sage-subtle);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.pawora-ing-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 4px;
+}
+
+.pawora-ing-latin {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pawora-moss);
+  margin-bottom: 10px;
+}
+
+.pawora-ing-benefits {
+  font-size: 13px;
+  color: var(--pawora-text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ==========================================================================
+   9. BEFORE & AFTER TRANSFORMATION SLIDER
+   ========================================================================== */
+.pawora-before-after-section {
+  padding: 44px 20px 60px;
+  background: var(--pawora-sand);
+  border-top: 1px solid var(--pawora-border);
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-ba-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.pawora-ba-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pawora-ba-heading {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--pawora-forest);
+}
+
+.pawora-ba-subheading {
+  font-size: 15px;
+  color: var(--pawora-text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.pawora-ba-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pawora-ba-list li {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pawora-forest);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pawora-ba-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pawora-sage-light);
+  color: var(--pawora-forest);
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Visual Draggable Slider */
+.pawora-ba-slider-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: var(--pawora-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--pawora-card-shadow);
+  border: 4px solid #FFFFFF;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.pawora-ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pawora-ba-img-after-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.pawora-ba-img-after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.pawora-ba-label {
+  position: absolute;
+  top: 16px;
+  z-index: 3;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: var(--pawora-radius-full);
+  letter-spacing: 0.5px;
+}
+
+.pawora-ba-label-before {
+  right: 16px;
+  background: rgba(27, 51, 32, 0.85);
+  color: #FFFFFF;
+}
+
+.pawora-ba-label-after {
+  left: 16px;
+  background: rgba(224, 122, 95, 0.9);
+  color: #FFFFFF;
+}
+
+.pawora-ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: #FFFFFF;
+  z-index: 5;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pawora-ba-handle span {
+  width: 38px;
+  height: 38px;
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   10. CUSTOMER REVIEWS & UGC
+   ========================================================================== */
+.pawora-reviews-section {
+  padding: 44px 20px 60px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pawora-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pawora-review-card {
+  background: #FFFFFF;
+  border-radius: var(--pawora-radius-lg);
+  padding: 26px 22px;
+  border: 1px solid var(--pawora-border);
+  display: flex;
+  flex-direction: column;
+  transition: var(--pawora-transition);
+}
+
+.pawora-review-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--pawora-moss);
+  box-shadow: var(--pawora-card-shadow);
+}
+
+.pawora-review-stars {
+  color: var(--pawora-gold);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.pawora-review-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pawora-text);
+  font-style: italic;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.pawora-review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--pawora-border);
+  padding-top: 14px;
+}
+
+.pawora-author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pawora-author-moss {
+  background: var(--pawora-moss);
+}
+
+.pawora-author-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-author-tag {
+  font-size: 12px;
+  color: var(--pawora-text-muted);
+}
+
+/* ==========================================================================
+   11. PROFESSIONAL, SMOOTH & HIGH-CONVERTING PRODUCT PAGE
+   ========================================================================== */
+.pawora-pdp-section,
+.pawora-simple-pdp {
+  background: #FFFFFF;
+  padding: 24px 0 70px;
+}
+
+/* Minimalist Editorial Breadcrumbs */
+.pawora-breadcrumbs,
+.pawora-simple-breadcrumbs {
+  font-size: 13px;
+  font-weight: 500;
+  color: #71717a;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  width: 100%;
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.pawora-breadcrumbs a,
+.pawora-simple-breadcrumbs a {
+  color: var(--pawora-text-muted);
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+.pawora-breadcrumbs a:hover,
+.pawora-simple-breadcrumbs a:hover {
+  color: var(--pawora-forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pawora-bc-sep,
+.pawora-simple-breadcrumbs .sep {
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.pawora-bc-current,
+.pawora-simple-breadcrumbs .current {
+  color: var(--pawora-forest);
+  font-weight: 700;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* 2-Column Balanced Luxury Product Grid Layout */
+.pawora-pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pawora-simple-grid {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 48px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Left: Media Gallery Column */
+.pawora-pdp-gallery-wrap {
+  position: sticky;
+  top: 96px;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.pawora-simple-gallery {
+  position: sticky;
+  top: 90px;
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pawora-main-media-box {
+  position: relative !important;
+  width: 100%;
+  height: 540px;
+  aspect-ratio: 1 / 1;
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  border-radius: 24px;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 36px rgba(27, 51, 32, 0.06);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pawora-main-media-box:hover {
+  box-shadow: 0 16px 44px rgba(27, 51, 32, 0.1);
+  border-color: rgba(27, 51, 32, 0.15);
+}
+
+.pawora-simple-main-img-box {
+  position: relative !important;
+  width: 100%;
+  height: 440px;
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  border-radius: 20px;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.3s ease;
+}
+
+.pawora-main-media-box:hover,
+.pawora-simple-main-img-box:hover {
+  box-shadow: 0 10px 30px rgba(27, 51, 32, 0.07);
+}
+
+.pawora-main-img-holder {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.pawora-main-media-box > img,
+.pawora-main-media-box #pawora-main-product-img,
+.pawora-main-img-holder > img,
+.pawora-main-prod-img,
+.pawora-simple-main-img-box > img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: auto !important;
+  display: block !important;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease;
+}
+
+.pawora-main-media-box:hover > img,
+.pawora-main-media-box:hover #pawora-main-product-img,
+.pawora-main-img-holder:hover > img,
+.pawora-simple-main-img-box:hover > img {
+  transform: scale(1.02);
+}
+
+/* Floating Glassmorphic Badge */
+.pawora-media-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(27, 51, 32, 0.1);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  white-space: nowrap !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: fit-content !important;
+  pointer-events: none;
+}
+
+.pawora-media-badge img,
+.pawora-badge-brand-icon {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Gallery Navigation Arrows */
+.pawora-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(27, 51, 32, 0.16);
+  color: var(--pawora-forest);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.92 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  pointer-events: auto !important;
+}
+
+.pawora-main-media-box:hover .pawora-gallery-arrow {
+  opacity: 1 !important;
+}
+
+.pawora-gallery-arrow:hover {
+  opacity: 1 !important;
+  background: #FFFFFF;
+  color: var(--pawora-forest);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(27, 51, 32, 0.22);
+}
+
+.pawora-gallery-prev {
+  left: 12px;
+}
+
+.pawora-gallery-next {
+  right: 12px;
+}
+
+/* Thumbnail Carousel */
+.pawora-gallery-thumbs,
+.pawora-simple-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding: 4px 2px;
+  scrollbar-width: none;
+}
+
+.pawora-gallery-thumbs::-webkit-scrollbar,
+.pawora-simple-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.pawora-gallery-thumb,
+.pawora-simple-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: #FAFBF9;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pawora-gallery-thumb:hover,
+.pawora-simple-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.pawora-gallery-thumb.active,
+.pawora-simple-thumb.active {
+  border-color: var(--pawora-forest);
+  box-shadow: 0 4px 12px rgba(27, 51, 32, 0.15);
+}
+
+.pawora-gallery-thumb img,
+.pawora-simple-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Gallery Video Thumb Badge & Player */
+.pawora-gallery-thumb--video {
+  position: relative !important;
+}
+
+.pawora-thumb-video-badge {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(27, 51, 32, 0.45) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  color: #FFFFFF !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  transition: background 0.2s ease !important;
+}
+
+.pawora-gallery-thumb--video:hover .pawora-thumb-video-badge,
+.pawora-gallery-thumb--video.active .pawora-thumb-video-badge {
+  background: rgba(27, 51, 32, 0.25) !important;
+}
+
+.pawora-thumb-play-icon {
+  width: 18px !important;
+  height: 18px !important;
+  fill: #FFFFFF !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)) !important;
+}
+
+.pawora-thumb-video-text {
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+  line-height: 1 !important;
+}
+
+/* Floating Watch Video Button on Main Image */
+.pawora-watch-video-badge {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 10 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(27, 51, 32, 0.88) !important;
+  color: #FFFFFF !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(8px) !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.25s ease !important;
+}
+
+.pawora-watch-video-badge:hover {
+  background: var(--pawora-forest) !important;
+  transform: translateY(-1px) scale(1.03) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
+}
+
+.pawora-watch-video-pulse {
+  width: 7px !important;
+  height: 7px !important;
+  background: #E5A93C !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.7) !important;
+  animation: pawora-pulse-glow 1.8s infinite !important;
+}
+
+@keyframes pawora-pulse-glow {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(229, 169, 60, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(229, 169, 60, 0); }
+}
+
+/* Video Holder in Main Box (Hidden by default until video thumbnail or Watch Video button is clicked) */
+.pawora-main-video-holder {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: #000000 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  z-index: 6 !important;
+}
+
+.pawora-main-video-holder.is-active {
+  display: flex !important;
+}
+
+.pawora-main-prod-video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  background: #000000 !important;
+}
+
+.pawora-pdp-video-controls {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  z-index: 12 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.pawora-pdp-sound-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.pawora-pdp-sound-toggle:hover {
+  background: rgba(0, 0, 0, 0.85) !important;
+  transform: scale(1.04) !important;
+}
+
+
+/* Gallery Micro-Perks Row */
+.pawora-gallery-perks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--pawora-sand);
+  border-radius: 12px;
+  border: 1px solid var(--pawora-border);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pawora-perk-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  white-space: nowrap;
+}
+
+/* Right: Product Details & Buy Box */
+.pawora-pdp-details,
+.pawora-simple-info {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Meta Header: Tag & Stock Status */
+.pawora-meta-header,
+.pawora-simple-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pawora-certified-tag,
+.pawora-simple-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  background: var(--pawora-sage-light);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  letter-spacing: 0.5px;
+}
+
+.pawora-stock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.pawora-stock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: paworaPulse 2s infinite;
+}
+
+@keyframes paworaPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+/* Title */
+.pawora-product-title,
+.pawora-simple-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  line-height: 1.22;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Rating Row */
+.pawora-rating-row,
+.pawora-simple-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pawora-stars-group {
+  color: var(--pawora-gold);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.pawora-rating-score {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--pawora-forest);
+}
+
+.pawora-review-count {
+  font-size: 13px;
+  color: var(--pawora-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.pawora-review-count:hover {
+  color: var(--pawora-forest);
+}
+
+/* Price Section */
+.pawora-price-container {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-price-row,
+.pawora-simple-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.pawora-price-main,
+.pawora-simple-price-current {
+  font-family: var(--pawora-font-heading);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--pawora-forest);
+}
+
+.pawora-price-compare,
+.pawora-simple-price-compare {
+  font-size: 19px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.pawora-discount-badge,
+.pawora-simple-save-pill {
+  background: var(--pawora-terracotta);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  letter-spacing: 0.3px;
+}
+
+.pawora-tax-delivery-info,
+.pawora-simple-tax-note {
+  font-size: 13px;
+  color: var(--pawora-moss);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pawora-dot-sep {
+  color: var(--pawora-sage);
+}
+
+/* Variant Selectors */
+.pawora-variant-selector-wrap,
+.pawora-simple-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.pawora-opt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pawora-opt-name,
+.pawora-simple-opt-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-opt-active-val,
+.pawora-simple-opt-val {
+  color: var(--pawora-moss);
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.pawora-size-guide-trigger {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pawora-moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.pawora-size-guide-trigger:hover {
+  color: var(--pawora-forest);
+}
+
+.pawora-pill-options,
+.pawora-simple-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pawora-pill-label,
+.pawora-simple-pill-item {
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  display: inline-flex;
+}
+
+/* Strictly hide native browser radios */
+.pawora-pill-input,
+.pawora-simple-radio {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}
+
+.pawora-pill-btn,
+.pawora-simple-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(27, 51, 32, 0.18);
+  background: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.pawora-pill-btn:hover,
+.pawora-simple-pill-btn:hover {
+  border-color: var(--pawora-forest);
+  transform: translateY(-1px);
+}
+
+.pawora-pill-input:checked + .pawora-pill-btn,
+.pawora-simple-radio:checked + .pawora-simple-pill-btn {
+  background: var(--pawora-forest) !important;
+  color: #FFFFFF !important;
+  border-color: var(--pawora-forest) !important;
+  box-shadow: 0 4px 14px rgba(27, 51, 32, 0.25) !important;
+}
+
+/* Quantity Stepper & CTA Row */
+.pawora-cta-actions-row,
+.pawora-simple-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pawora-qty-stepper,
+.pawora-simple-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(27, 51, 32, 0.18);
+  border-radius: 10px;
+  background: #FFFFFF;
+  height: 52px;
+  overflow: hidden;
+}
+
+.pawora-qty-action,
+.pawora-simple-qty-btn {
+  width: 42px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  background: var(--pawora-sand);
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+.pawora-qty-action:hover,
+.pawora-simple-qty-btn:hover {
+  background: var(--pawora-sage-light);
+}
+
+.pawora-qty-stepper input,
+.pawora-simple-qty-box input {
+  width: 48px;
+  height: 52px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+
+.pawora-qty-stepper input::-webkit-outer-spin-button,
+.pawora-qty-stepper input::-webkit-inner-spin-button,
+.pawora-simple-qty-box input::-webkit-outer-spin-button,
+.pawora-simple-qty-box input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pawora-btn-atc,
+.pawora-simple-atc-btn {
+  flex: 1;
+  height: 52px;
+  background: var(--pawora-forest);
+  color: #FFFFFF !important;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--pawora-font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(27, 51, 32, 0.18);
+}
+
+.pawora-btn-atc:hover:not(:disabled),
+.pawora-simple-atc-btn:hover:not(:disabled) {
+  background: var(--pawora-moss);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(27, 51, 32, 0.25);
+}
+
+.pawora-btn-atc:disabled,
+.pawora-simple-atc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   PAWORA DYNAMIC CHECKOUT (BUY IT NOW) BUTTON REDESIGN
+   ========================================================================== */
+.pawora-dynamic-buy-wrap,
+.pawora-simple-buy-now {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.pawora-dynamic-buy-wrap .shopify-payment-button {
+  width: 100% !important;
+}
+
+/* Base button styling overriding Dawn defaults */
+.pawora-dynamic-buy-wrap .shopify-payment-button__button,
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded,
+.pawora-dynamic-buy-wrap button.shopify-payment-button__button--unbranded,
+button.shopify-payment-button__button--unbranded {
+  width: 100% !important;
+  min-height: 52px !important;
+  height: 52px !important;
+  border-radius: 10px !important;
+  font-family: var(--pawora-font-heading) !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  outline: none !important;
+  -webkit-appearance: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Kill Dawn's harsh black border pseudo-elements & box-shadows */
+.pawora-dynamic-buy-wrap .shopify-payment-button__button::before,
+.pawora-dynamic-buy-wrap .shopify-payment-button__button::after,
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded::after,
+.pawora-dynamic-buy-wrap button.shopify-payment-button__button--unbranded::after,
+button.shopify-payment-button__button--unbranded::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Style Option 1: Warm Golden Amber (Default / Recommended) */
+.pawora-dynamic-buy-wrap.pawora-buy-style-gold .shopify-payment-button__button--unbranded,
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded,
+button.shopify-payment-button__button--unbranded {
+  background: linear-gradient(135deg, #F5B041 0%, #D97706 100%) !important;
+  color: #122215 !important;
+  border: 1px solid rgba(217, 119, 6, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.28) !important;
+}
+
+.pawora-dynamic-buy-wrap.pawora-buy-style-gold .shopify-payment-button__button--unbranded::before,
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded::before {
+  content: '⚡' !important;
+  display: inline-block !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  position: static !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.pawora-dynamic-buy-wrap.pawora-buy-style-gold .shopify-payment-button__button--unbranded:hover:not([disabled]),
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded:hover:not([disabled]),
+button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: linear-gradient(135deg, #F8BD55 0%, #E58712 100%) !important;
+  color: #122215 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.38) !important;
+}
+
+/* Style Option 2: Forest Green Outline */
+.pawora-dynamic-buy-wrap.pawora-buy-style-outline .shopify-payment-button__button--unbranded {
+  background: #FFFFFF !important;
+  color: var(--pawora-forest) !important;
+  border: 2px solid var(--pawora-forest) !important;
+  box-shadow: 0 2px 8px rgba(27, 51, 32, 0.08) !important;
+}
+
+.pawora-dynamic-buy-wrap.pawora-buy-style-outline .shopify-payment-button__button--unbranded::before {
+  content: '⚡' !important;
+  display: inline-block !important;
+  font-size: 15px !important;
+  position: static !important;
+  box-shadow: none !important;
+  border: none !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.pawora-dynamic-buy-wrap.pawora-buy-style-outline .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background: var(--pawora-forest) !important;
+  color: #FFFFFF !important;
+  border-color: var(--pawora-forest) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(27, 51, 32, 0.22) !important;
+}
+
+/* Active & Disabled states */
+.pawora-dynamic-buy-wrap .shopify-payment-button__button:active,
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded:active,
+button.shopify-payment-button__button--unbranded:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+.pawora-dynamic-buy-wrap .shopify-payment-button__button[disabled],
+.pawora-dynamic-buy-wrap .shopify-payment-button__button--unbranded[disabled] {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Shopify More Options Link */
+.pawora-dynamic-buy-wrap .shopify-payment-button__more-options {
+  font-size: 12.5px !important;
+  color: var(--pawora-text-muted) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  margin-top: 8px !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+/* Payment Reassurance Strip */
+.pawora-payment-perks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 10px 14px;
+  background: var(--pawora-sand);
+  border-radius: 8px;
+  border: 1px solid var(--pawora-border);
+}
+
+.pawora-payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pawora-pay-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  background: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(27, 51, 32, 0.08);
+}
+
+/* Best Seller Tag & Quick Benefits */
+.pawora-best-seller-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.pawora-pdp-quick-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pawora-quick-benefit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.1);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  transition: all 0.2s ease;
+}
+
+.pawora-quick-benefit-pill:hover {
+  background: #F4F7F2;
+  border-color: rgba(27, 51, 32, 0.2);
+  transform: translateY(-1px);
+}
+
+.pawora-qb-icon {
+  font-size: 13px;
+}
+
+/* Inline 4-Pillar Trust Ribbon */
+.pawora-pdp-trust-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: 12px;
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.pawora-trust-ribbon-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pawora-tri-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.pawora-trust-ribbon-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 2px;
+}
+
+.pawora-trust-ribbon-item span {
+  display: block;
+  font-size: 11px;
+  color: var(--pawora-text-muted);
+  line-height: 1.3;
+}
+
+/* Luxury Pet Parent Social Proof Card (Balances Left Column) */
+.pawora-pdp-social-card {
+  margin-top: 24px;
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.pawora-pdp-social-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pawora-pdp-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.pawora-social-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FAFBF9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-left: -10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.pawora-social-avatar:first-child {
+  margin-left: 0;
+}
+
+.pawora-avatar-1 { background: #EBF3EA; }
+.pawora-avatar-2 { background: #FEF3C7; }
+.pawora-avatar-3 { background: #E0E7FF; }
+
+.pawora-pdp-rating-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pawora-pdp-rating-summary .pawora-stars-group {
+  color: var(--pawora-gold);
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.pawora-pdp-rating-text {
+  font-size: 12.5px;
+  color: var(--pawora-forest);
+  font-weight: 700;
+}
+
+.pawora-pdp-rating-text strong {
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-pdp-quote-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 51, 32, 0.07);
+  border-radius: 14px;
+  padding: 14px 16px;
+  position: relative;
+}
+
+.pawora-pdp-quote {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+  font-style: italic;
+  margin: 0 0 10px 0;
+}
+
+.pawora-pdp-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.pawora-author-name {
+  font-weight: 700;
+  color: var(--pawora-forest);
+}
+
+.pawora-author-badge {
+  color: #15803d;
+  font-weight: 700;
+  background: #DCFCE7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+}
+
+.pawora-pdp-card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(27, 51, 32, 0.06);
+}
+
+.pawora-card-badge-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+}
+
+.pawora-cbi-icon {
+  font-size: 13px;
+}
+
+/* Full-Width Interactive Editorial Tabs Hub */
+.pawora-pdp-tabs-section {
+  width: 100%;
+  margin-top: 64px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(27, 51, 32, 0.1);
+  box-sizing: border-box;
+}
+
+.pawora-pdp-tabs-wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.pawora-pdp-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid rgba(27, 51, 32, 0.08);
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pawora-pdp-tabs-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pawora-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-family: var(--pawora-font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pawora-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 8px 8px 0 0;
+}
+
+.pawora-tab-btn:hover {
+  color: var(--pawora-forest);
+  background: rgba(27, 51, 32, 0.03);
+}
+
+.pawora-tab-btn.active {
+  color: var(--pawora-forest);
+  border-bottom-color: var(--pawora-forest);
+  background: rgba(27, 51, 32, 0.04);
+}
+
+.pawora-tab-icon {
+  font-size: 16px;
+}
+
+/* Tab Panes */
+.pawora-tab-pane {
+  display: none;
+  padding: 36px 4px 12px;
+  animation: paworaFadeIn 0.3s ease;
+}
+
+.pawora-tab-pane.active {
+  display: block;
+}
+
+@keyframes paworaFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab 1: Editorial Benefits */
+.pawora-tab-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.pawora-tab-main-copy h3 {
+  font-family: var(--pawora-font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  line-height: 1.3;
+  margin: 0 0 14px 0;
+}
+
+.pawora-tab-main-copy p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 24px 0;
+}
+
+.pawora-benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pawora-benefit-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pawora-bp-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--pawora-sage-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.pawora-benefit-point strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 3px;
+}
+
+.pawora-benefit-point p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+/* Vet Endorsement Card */
+.pawora-vet-endorsement-card {
+  background: #FAFBF9;
+  border: 1.5px solid rgba(27, 51, 32, 0.1);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+}
+
+.pawora-vec-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--pawora-forest);
+  background: var(--pawora-sage-light);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.pawora-vec-quote {
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: italic;
+  color: #1E293B;
+  margin: 0 0 16px 0;
+}
+
+.pawora-vec-author strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-vec-author span {
+  font-size: 12px;
+  color: var(--pawora-text-muted);
+}
+
+/* Tab 2: Sizing Content */
+.pawora-tab-sizing-content h3 {
+  font-family: var(--pawora-font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 10px 0;
+}
+
+.pawora-tab-sizing-content p {
+  font-size: 14.5px;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+}
+
+.pawora-chew-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+}
+
+.pawora-chew-heavy {
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 800;
+}
+
+.pawora-sizing-tip {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: var(--pawora-sage-light);
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--pawora-forest);
+  line-height: 1.5;
+}
+
+/* Tab 3: Materials & Safety */
+.pawora-tab-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.pawora-material-card {
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.pawora-mc-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.pawora-material-card h4 {
+  font-family: var(--pawora-font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 8px 0;
+}
+
+.pawora-material-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.pawora-safety-notice {
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #78350F;
+  line-height: 1.5;
+}
+
+/* Tab 4: Shipping & Guarantee */
+.pawora-tab-shipping-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.pawora-shipping-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #FAFBF9;
+  border: 1px solid rgba(27, 51, 32, 0.08);
+  border-radius: 16px;
+  padding: 22px;
+  box-sizing: border-box;
+}
+
+.pawora-sii-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.pawora-shipping-info-item h4 {
+  font-family: var(--pawora-font-heading);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 6px 0;
+}
+
+.pawora-shipping-info-item p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+/* 4-Pillar Trust Grid (Legacy fallback) */
+.pawora-trust-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.pawora-trust-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--pawora-sand);
+  border: 1px solid var(--pawora-border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 12px;
+}
+
+.pawora-tf-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.pawora-trust-feature-card strong {
+  display: block;
+  color: var(--pawora-forest);
+  font-size: 13px;
+  margin-bottom: 2px;
+  font-weight: 800;
+}
+
+.pawora-trust-feature-card p {
+  color: var(--pawora-text-muted);
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Interactive Modern Accordions */
+.pawora-accordions-container {
+  border-top: 1px solid var(--pawora-border);
+}
+
+.pawora-accordion {
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-acc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 4px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+}
+
+.pawora-acc-header:hover {
+  color: var(--pawora-moss);
+}
+
+.pawora-acc-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-acc-chevron {
+  color: var(--pawora-forest);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.pawora-accordion.active .pawora-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.pawora-acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pawora-accordion.active .pawora-acc-body {
+  max-height: 2500px;
+}
+
+.pawora-acc-content {
+  padding: 0 4px 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #334155;
+}
+
+/* Hide raw bulky external images from the narrow accordion (they are showcased in the dedicated visual section below) */
+.pawora-acc-content img {
+  display: none !important;
+}
+
+/* Visual Features Jump Button */
+.pawora-acc-visual-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: #F4F7F2;
+  border: 1px solid var(--pawora-border);
+  border-radius: 10px;
+  color: var(--pawora-forest);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pawora-acc-visual-jump:hover {
+  background: var(--pawora-sage);
+  color: var(--pawora-forest);
+  border-color: var(--pawora-moss);
+}
+
+.pawora-acc-visual-jump svg {
+  transition: transform 0.2s ease;
+}
+
+.pawora-acc-visual-jump:hover svg {
+  transform: translateY(2px);
+}
+
+.pawora-acc-content p {
+  margin-bottom: 10px;
+}
+
+.pawora-acc-content ul {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.pawora-acc-content li {
+  margin-bottom: 6px;
+}
+
+/* Size Table */
+.pawora-size-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.pawora-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pawora-size-table th,
+.pawora-size-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--pawora-border);
+  text-align: left;
+}
+
+.pawora-size-table th {
+  background: var(--pawora-sage-subtle);
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-size-table td {
+  background: #FFFFFF;
+}
+
+/* Sticky Floating Add to Cart Bar */
+.pawora-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--pawora-border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+  z-index: 999;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 12px 20px;
+}
+
+.pawora-sticky-bar.visible {
+  transform: translateY(0);
+}
+
+.pawora-sticky-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pawora-sticky-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pawora-sticky-product img {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--pawora-border);
+}
+
+.pawora-sticky-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.pawora-sticky-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-sticky-price {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pawora-moss);
+}
+
+.pawora-sticky-btn {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  font-family: var(--pawora-font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pawora-sticky-btn:hover {
+  background: var(--pawora-moss);
+}
+
+/* Modal Dialog */
+.pawora-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 34, 21, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  padding: 20px;
+}
+
+.pawora-modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pawora-modal-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pawora-modal-overlay.open .pawora-modal-card {
+  transform: scale(1);
+}
+
+.pawora-modal-header {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-modal-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0;
+}
+
+.pawora-modal-close {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--pawora-sand);
+}
+
+.pawora-modal-body {
+  padding: 24px;
+}
+
+
+/* ==========================================================================
+   11.4 PRODUCT DESCRIPTION VISUAL SLIDER / CAROUSEL SECTION
+   ========================================================================== */
+.pawora-visual-slider-section {
+  padding: 68px 20px;
+  background: #F8FAF7;
+  border-top: 1px solid var(--pawora-border);
+  border-bottom: 1px solid var(--pawora-border);
+  margin: 40px 0;
+}
+
+.pawora-vslider-header-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.pawora-vslider-header-text {
+  max-width: 680px;
+}
+
+.pawora-vslider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pawora-forest);
+  background: #E2ECE0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.pawora-vslider-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pawora-moss);
+}
+
+.pawora-vslider-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.pawora-vslider-subtitle {
+  font-size: 15.5px;
+  color: #586B5A;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Desktop Top Controls */
+.pawora-vslider-controls-desktop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--pawora-border);
+  box-shadow: 0 2px 10px rgba(18, 34, 21, 0.04);
+  flex-shrink: 0;
+}
+
+.pawora-vslider-counter {
+  font-family: var(--pawora-font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  letter-spacing: 0.06em;
+}
+
+.pawora-vslider-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.pawora-vslider-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--pawora-border);
+  background: #F8FAF7;
+  color: var(--pawora-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.pawora-vslider-btn:hover {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border-color: var(--pawora-forest);
+}
+
+/* Main Visual Stage */
+.pawora-vslider-stage-card {
+  position: relative;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(220, 228, 218, 0.9);
+  box-shadow: 0 10px 36px rgba(18, 34, 21, 0.06);
+  overflow: hidden;
+}
+
+.pawora-vslider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pawora-vslider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.pawora-vslider-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  box-sizing: border-box;
+  min-height: 480px;
+  max-height: 640px;
+  cursor: zoom-in;
+}
+
+.pawora-vslider-media-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+}
+
+.pawora-vslider-img {
+  max-width: 100% !important;
+  max-height: 560px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  border-radius: 12px !important;
+  display: block !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pawora-vslider-caption {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  text-align: center;
+}
+
+/* Floating Side Arrows */
+.pawora-vslider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(220, 228, 218, 0.95);
+  box-shadow: 0 4px 18px rgba(18, 34, 21, 0.08);
+  color: var(--pawora-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+.pawora-vslider-arrow:hover {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border-color: var(--pawora-forest);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.pawora-vslider-arrow--prev {
+  left: 20px;
+}
+
+.pawora-vslider-arrow--next {
+  right: 20px;
+}
+
+/* Zoom Hint Pill */
+.pawora-vslider-zoom-hint {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(18, 34, 21, 0.78);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.pawora-vslider-zoom-hint:hover {
+  background: var(--pawora-forest);
+  transform: scale(1.04);
+}
+
+/* Thumbnail Strip */
+.pawora-vslider-thumbs-wrap {
+  margin-top: 22px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: none;
+}
+
+.pawora-vslider-thumbs-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.pawora-vslider-thumbs-track {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.pawora-vslider-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #FFFFFF;
+  overflow: hidden;
+  padding: 4px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+}
+
+.pawora-vslider-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.pawora-vslider-thumb.active {
+  border-color: var(--pawora-moss);
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(45, 80, 52, 0.18);
+}
+
+.pawora-vslider-thumb:hover:not(.active) {
+  border-color: #C2D2C0;
+}
+
+/* Mobile Footer Dots */
+.pawora-vslider-mobile-footer {
+  display: none;
+  margin-top: 14px;
+}
+
+.pawora-vslider-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.pawora-vslider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D2DCD0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pawora-vslider-dot.active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--pawora-forest);
+}
+
+/* Fullscreen Lightbox Modal */
+.pawora-vslider-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.pawora-vslider-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pawora-vslider-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 26, 17, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.pawora-vslider-modal-dialog {
+  position: relative;
+  z-index: 10;
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pawora-vslider-modal-close {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #122215;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.pawora-vslider-modal-close:hover {
+  transform: scale(1.1);
+}
+
+.pawora-vslider-modal-content img {
+  max-width: 90vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  background: #FFFFFF;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .pawora-visual-slider-section {
+    padding: 46px 16px;
+    margin: 28px 0;
+  }
+  .pawora-vslider-header-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .pawora-vslider-controls-desktop {
+    display: flex !important;
+    margin-top: 4px;
+    align-self: flex-start;
+  }
+  .pawora-vslider-title {
+    font-size: 24px;
+  }
+  .pawora-vslider-slide {
+    min-height: 340px;
+    max-height: 420px;
+    padding: 16px;
+  }
+  .pawora-vslider-img {
+    max-height: 380px !important;
+  }
+  .pawora-vslider-arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .pawora-vslider-arrow--prev {
+    left: 8px;
+  }
+  .pawora-vslider-arrow--next {
+    right: 8px;
+  }
+  .pawora-vslider-thumbs-wrap {
+    display: none;
+  }
+  .pawora-vslider-mobile-footer {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   12. SLIDE-OUT CART DRAWER & REWARDS BAR
+   ========================================================================== */
+.pawora-cart-drawer-backdrop,
+.pawora-cart-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 34, 21, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.pawora-cart-drawer-backdrop.active,
+.pawora-cart-drawer-backdrop.open,
+.pawora-cart-drawer-overlay.active,
+.pawora-cart-drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pawora-cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 90vw;
+  background: #FFFFFF;
+  z-index: 9999;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.pawora-cart-drawer.active,
+.pawora-cart-drawer.open {
+  transform: translateX(0);
+}
+
+.pawora-drawer-header,
+.pawora-cart-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-drawer-header h3,
+.pawora-cart-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0;
+}
+
+.pawora-drawer-close,
+.pawora-cart-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pawora-sand);
+  color: var(--pawora-forest);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pawora-drawer-close:hover,
+.pawora-cart-close-btn:hover {
+  background: var(--pawora-sage-light);
+}
+
+/* Gamified Rewards Progress Bar */
+.pawora-cart-rewards-wrap {
+  padding: 12px 20px;
+  background: var(--pawora-sage-subtle);
+  border-bottom: 1px solid var(--pawora-border);
+}
+
+.pawora-rewards-msg {
+  font-size: 12.5px;
+  color: var(--pawora-forest);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.pawora-rewards-track {
+  width: 100%;
+  height: 6px;
+  background: var(--pawora-sage-light);
+  border-radius: var(--pawora-radius-full);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.pawora-rewards-fill {
+  height: 100%;
+  background: var(--pawora-moss);
+  border-radius: var(--pawora-radius-full);
+  transition: width 0.3s ease;
+}
+
+.pawora-rewards-steps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--pawora-text-muted);
+  font-weight: 700;
+}
+
+/* Items List */
+.pawora-drawer-items,
+.pawora-cart-items-list {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pawora-cart-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--pawora-sand);
+  border-radius: var(--pawora-radius-sm);
+  border: 1px solid var(--pawora-border);
+}
+
+.pawora-cart-item-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.pawora-cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pawora-cart-item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pawora-cart-item-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  line-height: 1.3;
+}
+
+.pawora-cart-item-remove {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.pawora-cart-item-remove:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.pawora-cart-item-variant {
+  font-size: 11.5px;
+  color: var(--pawora-moss);
+  font-weight: 600;
+}
+
+.pawora-cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 10px;
+}
+
+/* Quantity Stepper (+/-) in Cart Drawer */
+.pawora-drawer-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(27, 51, 32, 0.18);
+  border-radius: 6px;
+  background: #FFFFFF;
+  height: 30px;
+  overflow: hidden;
+}
+
+.pawora-drawer-qty-btn {
+  width: 26px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  background: var(--pawora-sand);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pawora-drawer-qty-btn:hover {
+  background: var(--pawora-sage-light);
+  color: var(--pawora-forest);
+}
+
+.pawora-drawer-qty-num {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  user-select: none;
+  padding: 0 4px;
+}
+
+.pawora-cart-item-price {
+  font-family: var(--pawora-font-heading);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+/* Empty State */
+.pawora-cart-empty-state {
+  text-align: center;
+  padding: 40px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pawora-cart-empty-icon {
+  font-size: 44px;
+  margin-bottom: 12px;
+}
+
+.pawora-cart-empty-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin-bottom: 6px;
+}
+
+.pawora-cart-empty-desc {
+  font-size: 13.5px;
+  color: var(--pawora-text-muted);
+  max-width: 260px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Drawer Footer */
+.pawora-drawer-footer,
+.pawora-cart-footer {
+  padding: 18px 20px;
+  border-top: 1px solid var(--pawora-border);
+  background: #FFFFFF;
+}
+
+.pawora-drawer-subtotal,
+.pawora-cart-subtotal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-family: var(--pawora-font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-checkout-btn,
+.pawora-cart-checkout-btn {
+  width: 100%;
+  background: var(--pawora-forest);
+  color: #FFFFFF !important;
+  font-family: var(--pawora-font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  padding: 14px 20px;
+  border-radius: var(--pawora-radius-sm);
+  text-align: center;
+  display: block;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
+}
+
+.pawora-checkout-btn:hover,
+.pawora-cart-checkout-btn:hover {
+  background: var(--pawora-moss);
+}
+
+.pawora-drawer-payment-note {
+  font-size: 11.5px;
+  color: var(--pawora-text-muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   13. FOOTER
+   ========================================================================== */
+.pawora-footer-section {
+  background: var(--pawora-forest-dark);
+  color: #FFFFFF;
+  padding: 60px 20px 30px;
+  margin-top: 40px;
+}
+
+.pawora-footer-grid {
+  max-width: 1360px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.pawora-footer-logo-link,
+.pawora-footer-logo-card {
+  display: inline-block;
+  margin-bottom: 18px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: none;
+  padding: 0 !important;
+}
+
+.pawora-footer-logo-img,
+.pawora-footer-logo-card img,
+.pawora-footer-logo-link img {
+  width: 170px !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 44px !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  filter: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.pawora-footer-bio {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #B4C4B6;
+  margin-bottom: 16px;
+}
+
+.pawora-footer-heading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.pawora-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pawora-footer-links a {
+  font-size: 14px;
+  color: #B4C4B6;
+  transition: color 0.2s ease;
+}
+
+.pawora-footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.pawora-newsletter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.pawora-newsletter-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 14px;
+  border-radius: var(--pawora-radius-sm);
+  color: #FFFFFF;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.pawora-newsletter-input::placeholder {
+  color: #8DA190;
+}
+
+.pawora-newsletter-submit {
+  background: var(--pawora-moss);
+  color: #FFFFFF;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: var(--pawora-radius-sm);
+  transition: background 0.2s ease;
+}
+
+.pawora-newsletter-submit:hover {
+  background: var(--pawora-sage);
+}
+
+.pawora-footer-bottom {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #8DA190;
+}
+
+/* ==========================================================================
+   14. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pawora-nav {
+    display: none;
+  }
+  .pawora-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .pawora-quiz-header-btn {
+    display: none;
+  }
+  .pawora-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .pawora-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pawora-category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pawora-ingredient-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pawora-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pawora-pdp-grid {
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    gap: 36px;
+  }
+  .pawora-simple-grid {
+    grid-template-columns: 380px 1fr;
+    gap: 32px;
+  }
+  .pawora-main-media-box {
+    height: 480px;
+  }
+  .pawora-ba-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 880px) {
+  .pawora-pdp-grid,
+  .pawora-simple-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 28px !important;
+  }
+  .pawora-pdp-gallery-wrap,
+  .pawora-simple-gallery {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .pawora-pdp-details,
+  .pawora-simple-info {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .pawora-tab-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pawora-tab-materials-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pawora-tab-shipping-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pawora-pdp-social-card {
+    margin-top: 20px;
+  }
+  .pawora-pdp-trust-ribbon {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pawora-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-hero-grid {
+    padding: 28px 20px;
+  }
+  .pawora-hero-title {
+    font-size: 30px;
+  }
+  .pawora-section-header h2 {
+    font-size: 26px;
+  }
+  .pawora-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pawora-product-grid {
+    grid-template-columns: 1fr;
+  }
+  .pawora-ingredient-grid {
+    grid-template-columns: 1fr;
+  }
+  .pawora-trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .pawora-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .pawora-quiz-container {
+    padding: 24px 18px;
+  }
+  .pawora-quiz-result-box {
+    flex-direction: column;
+    text-align: center;
+  }
+  .pawora-pdp-grid,
+  .pawora-simple-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 24px !important;
+  }
+  .pawora-pdp-gallery-wrap,
+  .pawora-simple-gallery {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .pawora-main-media-box,
+  .pawora-simple-main-img-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    max-height: 400px !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .pawora-main-img-holder {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .pawora-main-media-box > img,
+  .pawora-main-media-box #pawora-main-product-img,
+  .pawora-main-img-holder > img,
+  .pawora-main-prod-img,
+  .pawora-simple-main-img-box > img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: auto !important;
+    display: block !important;
+  }
+  .pawora-gallery-perks {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
+    gap: 8px 10px !important;
+    padding: 10px 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-perk-item {
+    justify-content: center !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  .pawora-product-title,
+  .pawora-simple-title {
+    font-size: clamp(20px, 4.5vw, 26px) !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  .pawora-cta-actions-row,
+  .pawora-simple-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-pdp-card-badges {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .pawora-pdp-quick-benefits {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+  .pawora-quick-benefit-pill {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-tab-btn {
+    padding: 12px 16px !important;
+    font-size: 13.5px !important;
+  }
+  .pawora-qty-stepper,
+  .pawora-simple-qty-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+    height: 48px !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-qty-stepper input,
+  .pawora-simple-qty-box input {
+    flex: 1 !important;
+    width: auto !important;
+    font-size: 16px !important;
+  }
+  .pawora-qty-action,
+  .pawora-simple-qty-btn {
+    width: 54px !important;
+    height: 48px !important;
+  }
+  .pawora-btn-atc,
+  .pawora-simple-atc-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 50px !important;
+    padding: 14px 18px !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    white-space: normal !important;
+  }
+  .pawora-dynamic-buy-wrap,
+  .pawora-simple-buy-now {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-dynamic-buy-wrap iframe,
+  .pawora-dynamic-buy-wrap .shopify-payment-button,
+  .pawora-dynamic-buy-wrap .shopify-payment-button__button {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-payment-perks {
+    padding: 8px 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-payment-icons {
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .pawora-pay-tag {
+    font-size: 11px !important;
+    padding: 3px 6px !important;
+  }
+  .pawora-trust-feature-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-trust-feature-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pawora-vslider-slide {
+    min-height: 280px !important;
+    max-height: 380px !important;
+    padding: 14px !important;
+  }
+  .pawora-vslider-arrow {
+    display: none !important;
+  }
+  .pawora-vslider-header-wrap {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .pawora-vslider-controls-desktop {
+    display: none !important;
+  }
+  .pawora-vslider-thumb {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .pawora-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .pawora-footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .pawora-back-to-top {
+    bottom: 14px !important;
+    right: 14px !important;
+    width: 40px !important;
+    height: 40px !important;
+    z-index: 99 !important;
+  }
+  .pawora-btt-paw-icon {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .pawora-header-container {
+    padding: 10px 14px !important;
+  }
+  .pawora-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .pawora-brand-logo img {
+    width: 130px;
+  }
+  .pawora-hero-title {
+    font-size: 26px;
+  }
+  .pawora-hero-subtitle {
+    font-size: 14.5px;
+  }
+  .pawora-hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pawora-btn-primary,
+  .pawora-btn-secondary {
+    width: 100%;
+  }
+  .pawora-product-title,
+  .pawora-simple-title {
+    font-size: 21px !important;
+  }
+  .pawora-price-main,
+  .pawora-simple-price-current {
+    font-size: 24px !important;
+  }
+  .pawora-main-media-box,
+  .pawora-simple-main-img-box {
+    max-height: 350px !important;
+    padding: 12px !important;
+  }
+  .pawora-gallery-thumbs,
+  .pawora-simple-thumbs {
+    gap: 8px !important;
+  }
+  .pawora-gallery-thumb,
+  .pawora-simple-thumb {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  .pawora-pill-btn,
+  .pawora-simple-pill-btn {
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+  .pawora-gallery-perks {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  .pawora-sticky-title {
+    display: none;
+  }
+  .pawora-newsletter-form {
+    flex-direction: column;
+  }
+  .pawora-newsletter-submit {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   14. SCROLL REVEAL ANIMATIONS & BUTTON MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Modern Scroll Entrance Transitions */
+.pawora-scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 0.08s);
+  will-change: opacity, transform;
+}
+
+.pawora-scroll-reveal.pawora-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button Micro-Interactions & Tactile Hover Physics */
+.pawora-btn-fx {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              color 0.2s ease !important;
+  will-change: transform, box-shadow;
+}
+
+.pawora-btn-fx:hover {
+  transform: translateY(-2.5px);
+  box-shadow: 0 10px 24px -4px rgba(45, 80, 52, 0.25);
+}
+
+.pawora-btn-fx:active {
+  transform: translateY(0px) scale(0.975);
+}
+
+/* Shimmer Sweep Animation on High-Converting CTAs */
+.pawora-btn-primary,
+.pawora-btn-atc,
+.pawora-checkout-btn,
+.pawora-simple-atc-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.pawora-btn-primary::after,
+.pawora-btn-atc::after,
+.pawora-checkout-btn::after,
+.pawora-simple-atc-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.pawora-btn-primary:hover::after,
+.pawora-btn-atc:hover::after,
+.pawora-checkout-btn:hover::after,
+.pawora-simple-atc-btn:hover::after {
+  animation: paworaButtonShimmer 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes paworaButtonShimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* Click Ripple Wave Effect */
+.pawora-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 140px;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  animation: paworaRippleWave 0.6s ease-out forwards;
+}
+
+@keyframes paworaRippleWave {
+  to {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Floating Back to Top Button with PAWORA Brand Paw Icon */
+.pawora-back-to-top {
+  position: fixed;
+  bottom: 86px;
+  right: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--pawora-forest);
+  border: 1.5px solid rgba(27, 51, 32, 0.14);
+  box-shadow: 0 6px 22px rgba(18, 34, 21, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.85);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+.pawora-back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.pawora-back-to-top:hover {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border-color: var(--pawora-forest);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 10px 28px rgba(18, 34, 21, 0.24);
+}
+
+.pawora-back-to-top:active {
+  transform: translateY(0) scale(0.94);
+}
+
+.pawora-btt-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pawora-btt-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+.pawora-back-to-top:hover .pawora-btt-icon {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(0) invert(1);
+}
+
+.pawora-btt-arrow {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 11px;
+  height: 11px;
+  color: var(--pawora-moss);
+  stroke-width: 3;
+  transition: all 0.25s ease;
+}
+
+.pawora-back-to-top:hover .pawora-btt-arrow {
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.pawora-btt-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.pawora-back-to-top:hover .pawora-btt-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .pawora-back-to-top {
+    bottom: 86px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+  }
+  .pawora-btt-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ==========================================================================
+   11. BRAND ICON REFINEMENTS & TOUCHPOINTS
+   ========================================================================== */
+/* Product Page Media Floating Badge Icon */
+.pawora-badge-brand-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Product Page Pet-Safe Trust Icon */
+.pawora-tf-brand-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Header Quiz Button Brand Icon */
+.pawora-header-brand-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+}
+
+.pawora-quiz-header-btn:hover .pawora-header-brand-icon {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+/* Footer Heading White Paw Icon */
+.pawora-footer-brand-paw {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+  display: inline-block;
+  margin-left: 5px;
+  opacity: 0.9;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.pawora-footer-brand-paw:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Cart Drawer Empty State Brand Icon Animation */
+.pawora-cart-empty-paw {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 8px;
+  animation: paworaPawFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes paworaPawFloat {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   12. BESPOKE PAWORA MAIN COLLECTION & CATALOG EXPERIENCE
+   ========================================================================== */
+.pawora-coll-hero {
+  background: linear-gradient(180deg, #F4F7F2 0%, #FFFFFF 100%);
+  padding: 44px 20px 32px;
+  border-bottom: 1px solid rgba(27, 51, 32, 0.06);
+  text-align: center;
+}
+
+.pawora-coll-hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pawora-coll-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 51, 32, 0.12);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--pawora-forest);
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(27, 51, 32, 0.04);
+}
+
+.pawora-coll-brand-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.pawora-coll-title {
+  font-family: var(--pawora-font-heading);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  line-height: 1.18;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.pawora-coll-subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--pawora-text-muted);
+  max-width: 660px;
+  margin: 0 auto 28px;
+}
+
+/* Category Navigation Pills */
+.pawora-coll-category-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.pawora-coll-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 51, 32, 0.12);
+  color: var(--pawora-forest);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.pawora-coll-pill:hover {
+  border-color: var(--pawora-forest);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27, 51, 32, 0.08);
+}
+
+.pawora-coll-pill.active {
+  background: var(--pawora-forest) !important;
+  color: #FFFFFF !important;
+  border-color: var(--pawora-forest) !important;
+  box-shadow: 0 4px 14px rgba(27, 51, 32, 0.2) !important;
+}
+
+/* Reassurance Strip */
+.pawora-coll-reassurance-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 24px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.pawora-coll-reassurance-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--pawora-forest);
+}
+
+.pawora-coll-reassurance-item strong {
+  font-weight: 800;
+}
+
+.pawora-r-icon {
+  font-size: 15px;
+}
+
+/* Catalog Main Section & Toolbar */
+.pawora-coll-catalog-section {
+  padding: 36px 20px 70px;
+  background: #FFFFFF;
+}
+
+.pawora-coll-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(27, 51, 32, 0.08);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pawora-coll-count {
+  font-size: 14px;
+  color: var(--pawora-forest);
+  font-weight: 600;
+}
+
+.pawora-coll-count strong {
+  font-weight: 800;
+  color: var(--pawora-moss);
+}
+
+.pawora-coll-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pawora-coll-sort-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pawora-text-muted);
+}
+
+.pawora-coll-sort-select {
+  padding: 8px 32px 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(27, 51, 32, 0.15);
+  background: #FFFFFF url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%231B3320' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pawora-forest);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.pawora-coll-sort-select:focus,
+.pawora-coll-sort-select:hover {
+  border-color: var(--pawora-forest);
+}
+
+/* Luxury Product Grid */
+.pawora-coll-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Individual Luxury Card */
+.pawora-card-luxury {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(27, 51, 32, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+}
+
+.pawora-card-luxury:hover {
+  transform: translateY(-4px);
+  border-color: var(--pawora-moss);
+  box-shadow: 0 16px 36px rgba(27, 51, 32, 0.12);
+}
+
+/* Badge Stack */
+.pawora-card-badge-row {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Image Container & Hover Switch */
+.pawora-card-img-container {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background: #F8F9F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.pawora-card-main-img,
+.pawora-card-hover-img {
+  width: auto;
+  max-width: 90%;
+  height: auto;
+  max-height: 250px;
+  object-fit: contain;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.pawora-card-hover-img {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pawora-card-luxury:hover .pawora-card-main-img {
+  transform: scale(1.03);
+}
+
+.pawora-card-luxury:hover .pawora-card-hover-img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.pawora-card-luxury:hover .pawora-card-hover-img ~ .pawora-card-main-img {
+  opacity: 0;
+}
+
+/* Card Body */
+.pawora-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pawora-card-social-proof {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.pawora-stars-star {
+  color: #E29578;
+  font-size: 13px;
+}
+
+.pawora-stars-val {
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-verified-dot {
+  color: #cbd5e1;
+  font-size: 10px;
+}
+
+.pawora-verified-label {
+  color: var(--pawora-text-muted);
+  font-weight: 600;
+}
+
+.pawora-card-heading {
+  font-family: var(--pawora-font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+.pawora-card-heading a {
+  color: var(--pawora-forest);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pawora-card-heading a:hover {
+  color: var(--pawora-moss);
+}
+
+.pawora-card-tagline {
+  font-size: 13px;
+  color: var(--pawora-text-muted);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+/* Pricing Box */
+.pawora-card-pricing-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(27, 51, 32, 0.06);
+}
+
+.pawora-card-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pawora-price-strong {
+  font-family: var(--pawora-font-heading);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--pawora-forest);
+}
+
+.pawora-price-slashed {
+  font-size: 14px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.pawora-save-pill {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--pawora-terracotta);
+  color: #FFFFFF;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+
+.pawora-tax-tag {
+  font-size: 11.5px;
+  color: var(--pawora-moss);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.pawora-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pawora-card-actions .pawora-quick-add-btn {
+  flex-grow: 1;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 10px rgba(27, 51, 32, 0.15);
+}
+
+.pawora-card-actions .pawora-quick-add-btn:hover {
+  background: var(--pawora-moss);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(27, 51, 32, 0.22);
+}
+
+.pawora-view-details-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--pawora-sand);
+  border: 1px solid rgba(27, 51, 32, 0.12);
+  color: var(--pawora-forest);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.pawora-view-details-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--pawora-forest);
+}
+
+/* Spotlight Card (Adds balance to smaller product catalog) */
+.pawora-card-spotlight {
+  background: linear-gradient(145deg, #F5F8F4 0%, #E9EFE7 100%);
+  border: 2px dashed rgba(64, 93, 67, 0.35);
+  box-shadow: none;
+}
+
+.pawora-card-spotlight:hover {
+  border-color: var(--pawora-moss);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(27, 51, 32, 0.09);
+}
+
+.pawora-spotlight-inner {
+  padding: 34px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.pawora-spotlight-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 51, 32, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 16px rgba(27, 51, 32, 0.08);
+}
+
+.pawora-spotlight-paw {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.pawora-spotlight-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--pawora-moss);
+  margin-bottom: 8px;
+}
+
+.pawora-spotlight-heading {
+  font-family: var(--pawora-font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.pawora-spotlight-desc {
+  font-size: 13.5px;
+  color: var(--pawora-text-muted);
+  line-height: 1.55;
+  margin: 0 0 20px;
+}
+
+.pawora-spotlight-btn {
+  width: 100%;
+  max-width: 260px;
+  margin-bottom: 14px;
+}
+
+.pawora-spotlight-perk {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pawora-moss);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .pawora-coll-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pawora-coll-hero {
+    padding: 32px 16px 24px;
+  }
+  .pawora-coll-title {
+    font-size: 28px;
+  }
+  .pawora-coll-subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .pawora-coll-category-pills {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .pawora-coll-category-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .pawora-coll-pill {
+    white-space: nowrap;
+    padding: 7px 14px;
+    font-size: 12.5px;
+  }
+  .pawora-coll-reassurance-bar {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .pawora-coll-reassurance-item {
+    font-size: 11.5px;
+  }
+  .pawora-coll-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .pawora-card-img-container {
+    height: 240px;
+  }
+  .pawora-card-main-img,
+  .pawora-card-hover-img {
+    max-height: 210px;
+  }
+}
+
+/* Fallback Card Styling for Search & Generic Grids */
+.template-search .card-wrapper,
+.main-collection-product-grid .card-wrapper {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  padding: 14px;
+  transition: all 0.28s ease;
+  overflow: hidden;
+}
+
+.template-search .card-wrapper:hover,
+.main-collection-product-grid .card-wrapper:hover {
+  transform: translateY(-3px);
+  border-color: var(--pawora-moss);
+  box-shadow: 0 12px 30px rgba(27, 51, 32, 0.1);
+}
+
+.template-search .card__media,
+.main-collection-product-grid .card__media {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #F8F9F7;
+}
+
+/* ==========================================================================
+   13. PAWORA VIDEO ROW SECTION (WATCH PETS IN ACTION)
+   ========================================================================== */
+.pawora-vrow-section {
+  padding: 56px 20px 68px;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(27, 51, 32, 0.06);
+  border-bottom: 1px solid rgba(27, 51, 32, 0.06);
+}
+
+.pawora-vrow-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pawora-sage-subtle);
+  border: 1px solid rgba(27, 51, 32, 0.1);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--pawora-forest);
+  margin-bottom: 12px;
+}
+
+.pawora-vrow-brand-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+/* Video Row Wrapper & Slider Track */
+.pawora-vrow-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.pawora-vrow-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 20px;
+  margin-top: 36px;
+  padding: 6px 2px 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pawora-vrow-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slider Nav Buttons on Desktop & Mobile */
+.pawora-vrow-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(20, 50, 36, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  outline: none;
+}
+
+.pawora-vrow-nav-btn:hover {
+  background: var(--pawora-forest);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pawora-vrow-prev {
+  left: -22px;
+}
+
+.pawora-vrow-next {
+  right: -22px;
+}
+
+/* Pagination Dots on Desktop & Mobile */
+.pawora-vrow-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.pawora-vrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #C5D6C8;
+  transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.pawora-vrow-dot.is-active {
+  background: var(--pawora-forest);
+  width: 24px;
+}
+
+/* Video Card Frame - Desktop Slider (4 cards visible per screen view) */
+.pawora-vcard {
+  flex: 0 0 calc((100% - (3 * 20px)) / 4);
+  width: calc((100% - (3 * 20px)) / 4);
+  min-width: calc((100% - (3 * 20px)) / 4);
+  scroll-snap-align: start;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #111A13;
+  box-shadow: 0 8px 24px rgba(18, 34, 21, 0.09);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(27, 51, 32, 0.1);
+}
+
+.pawora-vcard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(18, 34, 21, 0.2);
+  border-color: var(--pawora-moss);
+}
+
+.pawora-vcard-media-box {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+}
+
+.pawora-vcard-media-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 35%, transparent 60%, rgba(0, 0, 0, 0.65) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pawora-vcard-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.pawora-vcard:hover .pawora-vcard-video {
+  transform: scale(1.03);
+}
+
+/* Top Bar: Live Badge & Sound Toggle */
+.pawora-vcard-top-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.pawora-vcard-live-badge {
+  background: rgba(18, 34, 21, 0.8);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  letter-spacing: 0.3px;
+}
+
+.pawora-live-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E07A5F;
+  box-shadow: 0 0 8px #E07A5F;
+  animation: paworaLivePulse 1.8s infinite;
+}
+
+@keyframes paworaLivePulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.25); opacity: 1; box-shadow: 0 0 12px #E07A5F; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.pawora-vcard-sound-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.pawora-vcard-sound-btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+  transform: scale(1.1);
+}
+
+/* Caption Pill */
+.pawora-vcard-caption-pill {
+  position: absolute;
+  bottom: 74px;
+  left: 12px;
+  right: 12px;
+  z-index: 3;
+}
+
+.pawora-vcard-caption-pill span {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Pinned Bottom Product Tag */
+.pawora-vcard-product-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.pawora-vcard-prod-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pawora-vcard-prod-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.pawora-vcard-prod-price {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--pawora-moss);
+}
+
+.pawora-vcard-shop-btn {
+  flex-shrink: 0;
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.pawora-vcard-shop-btn:hover {
+  background: var(--pawora-moss);
+  transform: translateY(-1px);
+}
+
+/* Tablet: 2 Videos Visible At A Time Slider */
+@media (max-width: 1180px) and (min-width: 769px) {
+  .pawora-vcard {
+    flex: 0 0 calc((100% - 18px) / 2);
+    width: calc((100% - 18px) / 2);
+    min-width: calc((100% - 18px) / 2);
+  }
+  .pawora-vcard-media-box {
+    height: 450px;
+  }
+  .pawora-vrow-nav-btn {
+    display: flex;
+  }
+}
+
+/* Mobile: Exactly 1 Video At A Time Slider */
+@media (max-width: 768px) {
+  .pawora-vrow-section {
+    padding: 36px 16px 44px;
+    overflow: hidden;
+  }
+  .pawora-vrow-wrapper {
+    position: relative;
+    width: 100%;
+  }
+  .pawora-vrow-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 0;
+    padding: 0;
+    margin: 20px 0 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 22px;
+  }
+  .pawora-vrow-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .pawora-vcard {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    scroll-snap-align: center;
+    border-radius: 22px;
+    box-sizing: border-box;
+    transform: none !important;
+  }
+  .pawora-vcard-media-box {
+    height: 520px;
+  }
+  .pawora-vrow-nav-btn {
+    display: flex;
+    top: 48%;
+    width: 38px;
+    height: 38px;
+    opacity: 0.92;
+  }
+  .pawora-vrow-prev {
+    left: 8px;
+  }
+  .pawora-vrow-next {
+    right: 8px;
+  }
+  .pawora-vrow-dots {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   14. PAWORA LUXURY 404 RESCUE SECTION
+   ========================================================================== */
+.pawora-404-section {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: radial-gradient(circle at 50% 30%, #F5FBF6 0%, #FFFFFF 100%);
+}
+
+.pawora-404-card {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 51, 32, 0.09);
+  border-radius: 28px;
+  padding: 48px 36px;
+  box-shadow: 0 16px 44px rgba(18, 34, 21, 0.07);
+}
+
+.pawora-404-visual {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.pawora-404-code {
+  font-size: 84px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: var(--pawora-forest);
+  line-height: 1;
+  opacity: 0.12;
+}
+
+.pawora-404-emoji-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 46px;
+}
+
+.pawora-404-redirect-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--pawora-sage-subtle);
+  border: 1px solid var(--pawora-moss);
+  color: var(--pawora-forest);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  margin-bottom: 20px;
+}
+
+.pawora-404-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pawora-sage-subtle);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--pawora-forest);
+  margin-bottom: 16px;
+}
+
+.pawora-404-brand-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.pawora-404-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--pawora-forest);
+  margin: 0 0 14px;
+  line-height: 1.25;
+}
+
+.pawora-404-desc {
+  font-size: 16px;
+  color: #556B5A;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+.pawora-404-search-form {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+
+.pawora-404-search-input {
+  flex: 1;
+  border: 1.5px solid rgba(27, 51, 32, 0.15);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 14px;
+  color: var(--pawora-forest);
+  background: #FDFEFC;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.pawora-404-search-input:focus {
+  border-color: var(--pawora-forest);
+  box-shadow: 0 0 0 3px rgba(27, 51, 32, 0.1);
+}
+
+.pawora-404-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pawora-404-search-btn:hover {
+  background: var(--pawora-moss);
+}
+
+.pawora-404-cta-hub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   15. POLICY MODAL VIEWER
+   ========================================================================== */
+.pawora-policy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.pawora-policy-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pawora-policy-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 12, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.pawora-policy-card {
+  position: relative;
+  width: 90%;
+  max-width: 680px;
+  max-height: 84vh;
+  background: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.92);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.pawora-policy-modal.active .pawora-policy-card {
+  transform: scale(1);
+}
+
+.pawora-policy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(27, 51, 32, 0.08);
+  background: #F8FBF8;
+}
+
+.pawora-policy-header h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+}
+
+.pawora-policy-close-btn {
+  background: rgba(27, 51, 32, 0.07);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pawora-forest);
+  font-weight: 800;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.pawora-policy-close-btn:hover {
+  background: rgba(27, 51, 32, 0.15);
+  transform: scale(1.05);
+}
+
+.pawora-policy-content {
+  padding: 24px;
+  overflow-y: auto;
+  color: #334D38;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.pawora-policy-text h4 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 18px 0 6px;
+}
+
+.pawora-policy-text h4:first-child {
+  margin-top: 0;
+}
+
+.pawora-policy-text p {
+  margin: 0 0 10px;
+}
+
+.pawora-policy-text ul {
+  margin: 0 0 12px 18px;
+  padding: 0;
+}
+
+.pawora-policy-text li {
+  margin-bottom: 6px;
+}
+
+.pawora-policy-text a {
+  color: var(--pawora-forest);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Collection item smooth transition */
+.pawora-coll-item {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pawora-coll-pill {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   EMOTIONAL HOMEPAGE & 3D VFX GRAPHICS SYSTEM
+   ========================================================================== */
+
+
+/* 2. 3D Tilt Physics */
+[data-3d-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+/* 3. Emotional Transformation Section */
+.pawora-emotion-section {
+  padding: 80px 0;
+  background: linear-gradient(180deg, #FBF9F5 0%, #F5F1EA 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.pawora-pill-emotion {
+  background: rgba(220, 38, 38, 0.08);
+  color: #B91C1C;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  margin-bottom: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pawora-emotion-title {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.pawora-emotion-sub {
+  font-size: 17px;
+  color: var(--pawora-text-muted);
+  max-width: 680px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+}
+
+.pawora-emotion-toggle-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.pawora-etoggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1.5px solid #E5DFD5;
+  background: #FFFFFF;
+  color: var(--pawora-text-muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.pawora-etoggle-btn:hover {
+  border-color: var(--pawora-forest);
+  color: var(--pawora-forest);
+}
+
+.pawora-etoggle-btn.active {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border-color: var(--pawora-forest);
+  box-shadow: 0 6px 18px rgba(33, 71, 46, 0.25);
+  transform: translateY(-1px);
+}
+
+.pawora-emotion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .pawora-emotion-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pawora-emotion-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid #EAE5DC;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  transition: all 0.35s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.pawora-emotion-card.highlighted {
+  border-color: #2F6B48;
+  box-shadow: 0 16px 40px rgba(47, 107, 72, 0.16);
+  transform: translateY(-4px);
+}
+
+.pawora-ecard-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.pawora-ecard-badge-sad {
+  background: rgba(239, 68, 68, 0.92);
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+.pawora-ecard-badge-joy {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+.pawora-ecard-media {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #EAE5DC;
+}
+
+.pawora-ecard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pawora-emotion-card:hover .pawora-ecard-img {
+  transform: scale(1.04);
+}
+
+.pawora-overlay-muted {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(30, 41, 59, 0.45) 100%);
+}
+
+.pawora-overlay-golden {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.05) 0%, rgba(16, 185, 129, 0.25) 100%);
+}
+
+/* Interactive Pulse Markers */
+.pawora-ecard-marker {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pawora-marker-1 {
+  top: 35%;
+  left: 18%;
+}
+
+.pawora-marker-2 {
+  bottom: 22%;
+  right: 18%;
+}
+
+.pawora-marker-joy-1 {
+  top: 30%;
+  right: 15%;
+}
+
+.pawora-marker-joy-2 {
+  bottom: 20%;
+  left: 15%;
+}
+
+.pawora-pulse-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #EF4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: paworaPulseRed 1.8s infinite;
+  flex-shrink: 0;
+}
+
+.pawora-pulse-joy {
+  background: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: paworaPulseGreen 1.8s infinite;
+}
+
+@keyframes paworaPulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes paworaPulseGreen {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pawora-marker-tip {
+  background: rgba(15, 23, 42, 0.85);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  white-space: nowrap;
+}
+
+.pawora-ecard-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pawora-ecard-h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 18px;
+}
+
+.pawora-ecard-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pawora-ecard-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.pawora-li-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pawora-list-sad .pawora-li-icon {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.pawora-list-joy .pawora-li-icon {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.pawora-ecard-cta-wrap {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pawora-btn-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(47, 107, 72, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pawora-btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(47, 107, 72, 0.45);
+}
+
+.pawora-ecard-guarantee {
+  font-size: 12px;
+  color: var(--pawora-moss);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 4. Gamified Lucky Paw Gift Box & Urgency Sticky Bar */
+.pawora-floating-gift-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 14px;
+  background: linear-gradient(135deg, #1C3826 0%, #2F6B48 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 215, 0, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(28, 56, 38, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: paworaWiggle 4s ease-in-out infinite;
+}
+
+.pawora-floating-gift-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 36px rgba(28, 56, 38, 0.45);
+}
+
+@keyframes paworaWiggle {
+  0%, 80%, 100% { transform: rotate(0deg); }
+  85% { transform: rotate(-6deg); }
+  90% { transform: rotate(6deg); }
+  95% { transform: rotate(-3deg); }
+}
+
+.pawora-floating-gift-icon {
+  font-size: 24px;
+}
+
+.pawora-floating-gift-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.pawora-floating-gift-text strong {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.pawora-floating-gift-text small {
+  font-size: 11px;
+  color: #FCD34D;
+  font-weight: 700;
+}
+
+.pawora-floating-gift-ping {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #F59E0B;
+  border: 2px solid #FFFFFF;
+  animation: paworaPulseGold 1.6s infinite;
+}
+
+@keyframes paworaPulseGold {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+/* Sticky Urgency Countdown Bar */
+.pawora-urgency-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  background: linear-gradient(90deg, #1C3826 0%, #2D5A3D 50%, #1C3826 100%);
+  color: #FFFFFF;
+  padding: 10px 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  animation: paworaSlideDown 0.4s ease;
+}
+
+@keyframes paworaSlideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.pawora-urgency-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.pawora-code-tag {
+  background: #F59E0B;
+  color: #000000;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.pawora-countdown-timer {
+  font-weight: 800;
+  color: #FCD34D;
+  font-family: monospace;
+  font-size: 16px;
+  background: rgba(0,0,0,0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.pawora-urgency-cta {
+  background: #FFFFFF;
+  color: var(--pawora-forest);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.pawora-urgency-cta:hover {
+  transform: scale(1.05);
+}
+
+.pawora-urgency-close {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+/* 3D Gift Box Modal Dialog */
+.pawora-gift-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pawora-gift-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pawora-gift-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.pawora-gift-dialog {
+  position: relative;
+  z-index: 2;
+  background: #FFFFFF;
+  border-radius: 28px;
+  max-width: 480px;
+  width: 100%;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  border: 2px solid #F5F1EA;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.pawora-gift-modal.active .pawora-gift-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.pawora-confetti-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pawora-gift-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F1EFE9;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pawora-text-muted);
+  transition: all 0.2s ease;
+  z-index: 15;
+}
+
+.pawora-gift-close:hover {
+  background: #E2DDD3;
+  color: #000000;
+}
+
+.pawora-pill-gold {
+  background: rgba(245, 158, 11, 0.12);
+  color: #B45309;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.pawora-gift-h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.pawora-gift-sub {
+  font-size: 15px;
+  color: var(--pawora-text-muted);
+  margin: 0 auto 24px;
+  line-height: 1.5;
+}
+
+/* 3D Box Styling & Vibration */
+.pawora-3d-box-wrap {
+  perspective: 600px;
+  margin: 20px auto;
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px;
+}
+
+.pawora-3d-box {
+  width: 110px;
+  height: 110px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  animation: paworaFloatBox 3s ease-in-out infinite;
+}
+
+@keyframes paworaFloatBox {
+  0%, 100% { transform: translateY(0) rotateX(8deg) rotateY(-8deg); }
+  50% { transform: translateY(-8px) rotateX(12deg) rotateY(-4deg); }
+}
+
+.pawora-3d-box-wrap:hover .pawora-3d-box {
+  animation: paworaShakeBox 0.5s ease infinite;
+}
+
+@keyframes paworaShakeBox {
+  0%, 100% { transform: translateY(-4px) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-6deg); }
+  75% { transform: translateY(-4px) rotate(6deg); }
+}
+
+.pawora-box-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+  border-radius: 12px 12px 4px 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FCD34D;
+}
+
+.pawora-box-ribbon-bow {
+  font-size: 24px;
+  margin-top: -16px;
+}
+
+.pawora-box-base {
+  position: absolute;
+  top: 32px;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  background: linear-gradient(135deg, #059669 0%, #064E3B 100%);
+  border-radius: 4px 4px 14px 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(252, 211, 77, 0.4);
+}
+
+.pawora-box-icon {
+  font-size: 32px;
+}
+
+.pawora-tap-pulse {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pawora-voucher-box {
+  background: #FBF9F5;
+  border: 2px dashed #F59E0B;
+  border-radius: 16px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 12px;
+}
+
+.pawora-voucher-code {
+  font-family: monospace;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  letter-spacing: 0.08em;
+}
+
+.pawora-btn-copy {
+  background: var(--pawora-forest);
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pawora-btn-copy:hover {
+  background: var(--pawora-forest-light);
+}
+
+.pawora-voucher-note {
+  font-size: 13px;
+  color: var(--pawora-text-muted);
+  margin-bottom: 24px;
+}
+
+.pawora-gift-claim-btn {
+  width: 100%;
+  padding: 14px 28px;
+  font-size: 16px;
+}
+
+/* Exit-Intent Retention Modal */
+.pawora-exit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pawora-exit-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+.pawora-exit-dialog {
+  position: relative;
+  z-index: 2;
+  background: #FFFFFF;
+  border-radius: 28px;
+  max-width: 440px;
+  width: 100%;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  animation: paworaPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes paworaPopIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.pawora-exit-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F1EFE9;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pawora-exit-emoji-banner {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.pawora-exit-h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--pawora-forest);
+  margin: 0 0 10px;
+}
+
+.pawora-exit-p {
+  font-size: 14.5px;
+  color: var(--pawora-text-muted);
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.pawora-exit-voucher-chip {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-bottom: 24px;
+  border: 1px dashed #F59E0B;
+}
+
+.pawora-exit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pawora-exit-dismiss {
+  background: transparent;
+  border: none;
+  color: var(--pawora-text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .pawora-floating-gift-btn {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 14px 8px 10px;
+  }
+}
+
+
+
+
+
+

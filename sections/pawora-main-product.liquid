@@ -1,0 +1,1149 @@
+{% schema %}
+{
+  "name": "PAWORA Product Page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "buy_now_style",
+      "label": "Buy It Now Button Style",
+      "options": [
+        { "value": "gold", "label": "Warm Gold Accent (Recommended)" },
+        { "value": "outline", "label": "Forest Green Outline" },
+        { "value": "hidden", "label": "Hide Button (Add to Cart Only)" }
+      ],
+      "default": "gold"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Product Page"
+    }
+  ]
+}
+{% endschema %}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_image = current_variant.featured_image | default: product.featured_image -%}
+
+{%- assign display_title = product.title -%}
+{%- if product.handle contains 'fluffy-dog-bed' or product.title contains 'Fluffy Dog Bed' -%}
+  {%- assign display_title = 'PAWORA CloudFluff™ Orthopedic Calming Pet Bed & Donut Lounger' -%}
+{%- elsif product.handle contains 'communication-button' or product.title contains 'Communication Button' -%}
+  {%- assign display_title = 'PAWORA TalkPaw™ Recordable Pet Communication Buttons & Training Mat Set' -%}
+{%- elsif product.handle contains '2-in-1-pet-cat' or product.title contains '2 In 1 Pet Cat' -%}
+  {%- assign display_title = 'PAWORA SpinPounce™ 2-in-1 Feather Turntable & Interactive Cat Track' -%}
+{%- elsif product.handle contains 'smart-cat-toys' or product.title contains 'Automatic Bouncing Ball' -%}
+  {%- assign display_title = 'PAWORA Smart Bouncing Ball • Auto-Rolling Active Cat Toy' -%}
+{%- elsif product.handle contains 'smart-pet-feeder' or product.title contains 'Throwing Reward' -%}
+  {%- assign display_title = 'PAWORA Smart Tennis Ball Launcher & Treat Reward Feeder' -%}
+{%- elsif product.handle contains 'food-dispensing' or product.handle contains 'tumbler' or product.title contains 'Tumbler' -%}
+  {%- assign display_title = 'PAWORA Interactive Tumbler & Slow Feeder IQ Puzzle' -%}
+{%- elsif product.handle contains 'luminous' or product.title contains 'Luminous' -%}
+  {%- assign display_title = 'PAWORA Glow-in-the-Dark Sounding Bite Ball' -%}
+{%- elsif product.handle contains 'dog-toys-silicon-suction-cup' or product.title contains 'Suction Cup' -%}
+  {%- assign display_title = 'PAWORA Power-Tug™ Suction Ball & Dental Chew Toy' -%}
+{%- elsif product.handle contains 'summer-cooling-pet' or product.title contains 'Cooling Pet' or product.title contains 'Water Bed' -%}
+  {%- assign display_title = 'PAWORA ArcticFlow™ Orthopedic Cooling Water Bed & Play Pad' -%}
+{%- endif -%}
+
+<div class="pawora-pdp-section">
+  <div class="pawora-container">
+    
+    <!-- Minimalist Editorial Breadcrumbs -->
+    <nav class="pawora-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span class="pawora-bc-sep">/</span>
+      <a href="{{ routes.all_products_collection_url }}">Pet Toys & Enrichment</a>
+      {% if product.collections.size > 0 %}
+        <span class="pawora-bc-sep">/</span>
+        <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+      {% endif %}
+      <span class="pawora-bc-sep">/</span>
+      <span class="pawora-bc-current">{{ display_title }}</span>
+    </nav>
+
+    <!-- Balanced 50/50 Luxury Hero Grid -->
+    <div class="pawora-pdp-grid">
+      
+      <!-- Left Column: Media Gallery + Pet Parent Social Proof Card -->
+      <div class="pawora-pdp-gallery-wrap">
+        <div class="pawora-pdp-gallery">
+          
+          <!-- Main Image Frame with Floating Badge & Arrows -->
+          <div class="pawora-main-media-box" id="pawora-media-box">
+            
+            <!-- Vet-Approved Badge -->
+            <div class="pawora-media-badge">
+              <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="16" height="16" class="pawora-badge-brand-icon">
+              <span>Vet-Approved & Pet-Safe</span>
+            </div>
+
+            {%- assign has_product_video = false -%}
+            {%- for m in product.media -%}
+              {%- if m.media_type == 'video' or m.media_type == 'external_video' -%}
+                {%- assign has_product_video = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {% if has_product_video %}
+              <!-- Floating Watch Video Button -->
+              <button type="button" class="pawora-watch-video-badge" id="pawora-watch-video-btn" aria-label="Watch Product Video" title="Click to watch product video">
+                <span class="pawora-watch-video-pulse"></span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>Watch Video</span>
+              </button>
+            {% endif %}
+
+            <!-- Main Image Holder -->
+            <div class="pawora-main-img-holder" id="pawora-main-img-holder">
+              {% if featured_image %}
+                <img
+                  id="pawora-main-product-img"
+                  class="pawora-main-prod-img"
+                  src="{{ featured_image | image_url: width: 1200 }}"
+                  alt="{{ featured_image.alt | default: product.title }}"
+                  width="600"
+                  height="600"
+                  loading="eager"
+                >
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'pawora-placeholder-img' }}
+              {% endif %}
+            </div>
+
+            <!-- Main Video Holder -->
+            <div class="pawora-main-video-holder" id="pawora-main-video-holder">
+              <video
+                id="pawora-main-product-video"
+                class="pawora-main-prod-video"
+                playsinline
+                controls
+                muted
+                loop
+                preload="metadata"
+              >
+                <source id="pawora-main-video-source" src="" type="video/mp4">
+              </video>
+
+              <!-- Video Sound Toggle Overlay Button -->
+              <div class="pawora-pdp-video-controls" id="pawora-pdp-video-controls">
+                <button type="button" class="pawora-pdp-sound-toggle" id="pawora-pdp-sound-toggle" aria-label="Toggle Sound" title="Click to unmute sound">
+                  <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                    <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"></path>
+                    <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                  <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <span class="sound-label">Unmute</span>
+                </button>
+              </div>
+            </div>
+
+            {% if product.media.size > 1 %}
+              <!-- Navigation Arrows -->
+              <button type="button" class="pawora-gallery-arrow pawora-gallery-prev" id="pawora-gallery-prev" aria-label="Previous image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="pawora-gallery-arrow pawora-gallery-next" id="pawora-gallery-next" aria-label="Next image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            {% endif %}
+          </div>
+
+          <!-- Thumbnail Strip -->
+          {% if product.media.size > 1 %}
+            <div class="pawora-gallery-thumbs" id="pawora-gallery-thumbs">
+              {%- assign thumb_idx = 0 -%}
+
+              {%- comment -%} 1. First Hero Image {%- endcomment -%}
+              {%- for media in product.media -%}
+                {%- if media.media_type == 'image' -%}
+                  <button
+                    type="button"
+                    class="pawora-gallery-thumb active"
+                    data-media-type="image"
+                    data-image-src="{{ media | image_url: width: 1200 }}"
+                    data-media-id="{{ media.id }}"
+                    data-index="{{ thumb_idx }}"
+                    aria-label="View photo 1"
+                  >
+                    <img
+                      src="{{ media | image_url: width: 160, height: 160, crop: 'center' }}"
+                      alt="{{ media.alt | default: product.title }}"
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                    >
+                  </button>
+                  {%- assign first_img_id = media.id -%}
+                  {%- assign thumb_idx = thumb_idx | plus: 1 -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- comment -%} 2. Product Videos {%- endcomment -%}
+              {%- for media in product.media -%}
+                {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                  {%- assign v_url = '' -%}
+                  {%- if media.media_type == 'video' -%}
+                    {%- for source in media.sources -%}
+                      {%- if source.format == 'mp4' -%}
+                        {%- assign v_url = source.url -%}
+                        {%- if source.height >= 720 -%}
+                          {%- break -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- if v_url == blank and media.sources.size > 0 -%}
+                      {%- assign v_url = media.sources.first.url -%}
+                    {%- endif -%}
+                  {%- endif -%}
+
+                  <button
+                    type="button"
+                    class="pawora-gallery-thumb pawora-gallery-thumb--video"
+                    data-media-type="video"
+                    data-video-src="{{ v_url }}"
+                    data-image-src="{{ media.preview_image | image_url: width: 1200 }}"
+                    data-media-id="{{ media.id }}"
+                    data-index="{{ thumb_idx }}"
+                    aria-label="Play product video"
+                    title="Play Product Video"
+                  >
+                    <img
+                      src="{{ media.preview_image | image_url: width: 160, height: 160, crop: 'center' }}"
+                      alt="Product Video - {{ product.title }}"
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                    >
+                    <div class="pawora-thumb-video-badge">
+                      <svg class="pawora-thumb-play-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                      <span class="pawora-thumb-video-text">VIDEO</span>
+                    </div>
+                  </button>
+                  {%- assign thumb_idx = thumb_idx | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- comment -%} 3. Remaining Product Images {%- endcomment -%}
+              {%- for media in product.media -%}
+                {%- if media.media_type == 'image' and media.id != first_img_id -%}
+                  <button
+                    type="button"
+                    class="pawora-gallery-thumb"
+                    data-media-type="image"
+                    data-image-src="{{ media | image_url: width: 1200 }}"
+                    data-media-id="{{ media.id }}"
+                    data-index="{{ thumb_idx }}"
+                    aria-label="View photo {{ thumb_idx | plus: 1 }}"
+                  >
+                    <img
+                      src="{{ media | image_url: width: 160, height: 160, crop: 'center' }}"
+                      alt="{{ media.alt | default: product.title }}"
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                    >
+                  </button>
+                  {%- assign thumb_idx = thumb_idx | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {% endif %}
+
+          <!-- Luxury Pet Parent Social Proof & Trust Card (Balances Left Column) -->
+          <div class="pawora-pdp-social-card">
+            <div class="pawora-pdp-social-header">
+              <div class="pawora-pdp-avatar-stack">
+                <span class="pawora-social-avatar pawora-avatar-1">🐕</span>
+                <span class="pawora-social-avatar pawora-avatar-2">🐈</span>
+                <span class="pawora-social-avatar pawora-avatar-3">🦮</span>
+              </div>
+              <div class="pawora-pdp-rating-summary">
+                <div class="pawora-stars-group">★★★★★</div>
+                <div class="pawora-pdp-rating-text">
+                  <strong>4.9 / 5</strong> &bull; 18,400+ Happy Pets
+                </div>
+              </div>
+            </div>
+
+            <div class="pawora-pdp-quote-box">
+              <p class="pawora-pdp-quote">
+                “My dog usually shreds toys in under 10 minutes. With PAWORA, he was instantly engaged and it still looks brand new after 3 months!”
+              </p>
+              <div class="pawora-pdp-author">
+                <span class="pawora-author-name">Priya M. &amp; Leo (Golden Retriever)</span>
+                <span class="pawora-author-badge">✓ Verified Pet Parent</span>
+              </div>
+            </div>
+
+            <div class="pawora-pdp-card-badges">
+              <div class="pawora-card-badge-item">
+                <span class="pawora-cbi-icon">🛡️</span>
+                <span>Power-Chewer Tested</span>
+              </div>
+              <div class="pawora-card-badge-item">
+                <span class="pawora-cbi-icon">🌿</span>
+                <span>100% Non-Toxic &amp; BPA-Free</span>
+              </div>
+              <div class="pawora-card-badge-item">
+                <span class="pawora-cbi-icon">💧</span>
+                <span>Dishwasher Safe</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column: Luxury Buy Box -->
+      <div class="pawora-pdp-details">
+        
+        <!-- Live Status & Certified Header -->
+        <div class="pawora-meta-header">
+          <div class="pawora-certified-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>PAWORA™ LAB CERTIFIED</span>
+          </div>
+
+          <div class="pawora-stock-status">
+            <span class="pawora-stock-dot"></span>
+            <span>In Stock — International Warehouse (7–14 Days)</span>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="pawora-product-title">{{ display_title }}</h1>
+
+        <!-- Rating & Review Count -->
+        <div class="pawora-rating-row">
+          <div class="pawora-stars-group">
+            <span class="pawora-star">★</span>
+            <span class="pawora-star">★</span>
+            <span class="pawora-star">★</span>
+            <span class="pawora-star">★</span>
+            <span class="pawora-star">★</span>
+          </div>
+          <span class="pawora-rating-score">4.9</span>
+          <a href="#pawora-reviews" class="pawora-review-count">(184 Verified Pet Parents)</a>
+          <span class="pawora-dot-sep">•</span>
+          <span class="pawora-best-seller-tag">🔥 Best Seller</span>
+        </div>
+
+        <!-- Pricing Presentation -->
+        <div class="pawora-price-container">
+          <div class="pawora-price-row">
+            <span class="pawora-price-main" id="pawora-price-val">
+              {{ current_variant.price | money }}
+            </span>
+            {% if current_variant.compare_at_price > current_variant.price %}
+              <span class="pawora-price-compare" id="pawora-compare-val">
+                {{ current_variant.compare_at_price | money }}
+              </span>
+              {% assign discount_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price %}
+              <span class="pawora-discount-badge" id="pawora-discount-badge">
+                SAVE {{ discount_pct }}% OFF
+              </span>
+            {% endif %}
+          </div>
+          <div class="pawora-tax-delivery-info">
+            <span>✓ Inclusive of all taxes</span>
+            <span class="pawora-dot-sep">•</span>
+            <span>✈️ Tracked International Delivery (7–14 Business Days)</span>
+          </div>
+        </div>
+
+        <!-- Quick Benefit Highlights (Pills) -->
+        <div class="pawora-pdp-quick-benefits">
+          <div class="pawora-quick-benefit-pill">
+            <span class="pawora-qb-icon">🦷</span>
+            <span>Cleans Teeth &amp; Massages Gums</span>
+          </div>
+          <div class="pawora-quick-benefit-pill">
+            <span class="pawora-qb-icon">🧠</span>
+            <span>Prevents Destructive Boredom</span>
+          </div>
+          <div class="pawora-quick-benefit-pill">
+            <span class="pawora-qb-icon">⚡</span>
+            <span>Bite-Resistant Food-Grade Rubber</span>
+          </div>
+        </div>
+
+        <!-- Purchase Form -->
+        {% form 'product', product, id: 'pawora-main-form' %}
+          <input type="hidden" name="id" id="pawora-main-variant-id" value="{{ current_variant.id }}">
+
+          <!-- Variant Selectors (Pills) -->
+          {% unless product.has_only_default_variant %}
+            <div class="pawora-variant-selector-wrap">
+              {% for option in product.options_with_values %}
+                <div class="pawora-opt-group">
+                  <div class="pawora-opt-header">
+                    <label class="pawora-opt-name">
+                      {{ option.name }}:
+                      <span class="pawora-opt-active-val" id="pawora-opt-val-{{ forloop.index0 }}">{{ option.selected_value }}</span>
+                    </label>
+                    
+                    {% if option.name contains 'Size' or option.name contains 'size' %}
+                      <button type="button" class="pawora-size-guide-trigger" id="pawora-open-size-guide">
+                        <span>📏 Size Guide</span>
+                      </button>
+                    {% endif %}
+                  </div>
+                  
+                  <div class="pawora-pill-options">
+                    {% for value in option.values %}
+                      <label class="pawora-pill-label">
+                        <input
+                          type="radio"
+                          name="options[{{ option.name | escape }}]"
+                          value="{{ value | escape }}"
+                          class="pawora-pill-input"
+                          data-option-index="{{ forloop.parentloop.index0 }}"
+                          {% if option.selected_value == value %}checked{% endif %}
+                        >
+                        <span class="pawora-pill-btn">{{ value }}</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endunless %}
+
+          <!-- Quantity Stepper & Add to Cart CTA -->
+          <div class="pawora-cta-actions-row">
+            <div class="pawora-qty-stepper">
+              <button type="button" class="pawora-qty-action" id="pawora-qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" name="quantity" id="pawora-qty-input" value="1" min="1" max="99" aria-label="Product quantity">
+              <button type="button" class="pawora-qty-action" id="pawora-qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button
+              type="submit"
+              name="add"
+              class="pawora-btn-atc"
+              id="pawora-btn-atc"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              <span id="pawora-atc-label">
+                {% if current_variant.available %}
+                  Add to Cart &bull; <span id="pawora-btn-price-display">{{ current_variant.price | money }}</span> 🛒
+                {% else %}
+                  Sold Out ❌
+                {% endif %}
+              </span>
+            </button>
+          </div>
+
+          <!-- Dynamic Checkout Button (Buy Now) -->
+          {% unless section.settings.buy_now_style == 'hidden' %}
+            <div class="pawora-dynamic-buy-wrap pawora-buy-style-{{ section.settings.buy_now_style | default: 'gold' }}">
+              {{ form | payment_button }}
+            </div>
+          {% endunless %}
+        {% endform %}
+
+        <!-- Inline Reassurance Ribbon (Replaces Clunky 4-card stack in right column) -->
+        <div class="pawora-pdp-trust-ribbon">
+          <div class="pawora-trust-ribbon-item">
+            <span class="pawora-tri-icon">✈️</span>
+            <div>
+              <strong>7–14 Days Delivery</strong>
+              <span>International warehouse dispatch</span>
+            </div>
+          </div>
+          <div class="pawora-trust-ribbon-item">
+            <span class="pawora-tri-icon">🔄</span>
+            <div>
+              <strong>30-Day Happiness</strong>
+              <span>Free replacement if pet isn't thrilled</span>
+            </div>
+          </div>
+          <div class="pawora-trust-ribbon-item">
+            <span class="pawora-tri-icon">🌿</span>
+            <div>
+              <strong>100% Pet-Safe</strong>
+              <span>Food-grade, BPA &amp; lead free</span>
+            </div>
+          </div>
+          <div class="pawora-trust-ribbon-item">
+            <span class="pawora-tri-icon">⚡</span>
+            <div>
+              <strong>Safe Checkout</strong>
+              <span>UPI, COD, NetBanking &amp; Cards</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Full-Width Interactive Editorial Tabs Hub (Below the Fold) -->
+    <div class="pawora-pdp-tabs-section">
+      <div class="pawora-pdp-tabs-wrap">
+        
+        <!-- Tab Navigation Buttons -->
+        <div class="pawora-pdp-tabs-nav" role="tablist" aria-label="Product Information Tabs">
+          <button
+            type="button"
+            class="pawora-tab-btn active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="pawora-tab-benefits"
+            data-tab="benefits"
+          >
+            <span class="pawora-tab-icon">🌟</span>
+            <span>Enrichment &amp; Benefits</span>
+          </button>
+          
+          <button
+            type="button"
+            class="pawora-tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="pawora-tab-sizing"
+            data-tab="sizing"
+          >
+            <span class="pawora-tab-icon">🐶</span>
+            <span>Sizing &amp; Breed Guide</span>
+          </button>
+
+          <button
+            type="button"
+            class="pawora-tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="pawora-tab-materials"
+            data-tab="materials"
+          >
+            <span class="pawora-tab-icon">🧼</span>
+            <span>Safety, Materials &amp; Care</span>
+          </button>
+
+          <button
+            type="button"
+            class="pawora-tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="pawora-tab-shipping"
+            data-tab="shipping"
+          >
+            <span class="pawora-tab-icon">🚚</span>
+            <span>Shipping &amp; 30-Day Guarantee</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Enrichment & Benefits -->
+        <div class="pawora-tab-pane active" id="pawora-tab-benefits" role="tabpanel">
+          <div class="pawora-tab-editorial-grid">
+            <div class="pawora-tab-main-copy">
+              <h3>Engineered for High-Enrichment Play &amp; Cognitive Stimulation</h3>
+              <p>
+                At PAWORA, we design play equipment that mirrors natural foraging, chewing, and hunting instincts. 
+                Whether your pet is an energetic puppy, an active adult, or a power-chewer, this toy provides both mental exercise and emotional relief.
+              </p>
+              <div class="pawora-benefits-list">
+                <div class="pawora-benefit-point">
+                  <div class="pawora-bp-icon">🧠</div>
+                  <div>
+                    <strong>Battles Boredom &amp; Separation Anxiety</strong>
+                    <p>Redirects nervous chewing energy away from household furniture, shoes, and rugs into focused, rewarding play.</p>
+                  </div>
+                </div>
+                <div class="pawora-benefit-point">
+                  <div class="pawora-bp-icon">🦷</div>
+                  <div>
+                    <strong>Cleans Teeth &amp; Massages Gums</strong>
+                    <p>Textured nubs and 3D dental grooves gently scrape away plaque, tartar, and food residues while massaging sensitive gums.</p>
+                  </div>
+                </div>
+                <div class="pawora-benefit-point">
+                  <div class="pawora-bp-icon">⚡</div>
+                  <div>
+                    <strong>Encourages Healthy Physical Exercise</strong>
+                    <p>Unpredictable bounces and interactive movements trigger instinctive sprint-and-chase reflexes to burn excess calories.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pawora-tab-side-box">
+              <div class="pawora-vet-endorsement-card">
+                <div class="pawora-vec-badge">🐾 VETERINARIAN INSIGHT</div>
+                <p class="pawora-vec-quote">
+                  “Mental stimulation burns just as much energy as a brisk walk. High-enrichment interactive toys significantly reduce stress barking, chewing, and hyperactivity.”
+                </p>
+                <div class="pawora-vec-author">
+                  <strong>Dr. Shalini K., BVSc</strong>
+                  <span>Canine Behavioral Consultant</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Sizing & Breed Guide -->
+        <div class="pawora-tab-pane" id="pawora-tab-sizing" role="tabpanel">
+          <div class="pawora-tab-sizing-content">
+            <h3>Find the Perfect Fit for Your Pet</h3>
+            <p>
+              Selecting the appropriate size ensures optimal jaw safety and longevity. 
+              If your pet is an aggressive power-chewer or falls right on the boundary between two sizes, we always advise sizing up!
+            </p>
+            <div class="pawora-size-table-wrap">
+              <table class="pawora-size-table">
+                <thead>
+                  <tr>
+                    <th>Toy Size</th>
+                    <th>Pet Weight</th>
+                    <th>Recommended Dog / Cat Breeds</th>
+                    <th>Chew Rating</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Small (S)</strong></td>
+                    <td>Up to 10 kg</td>
+                    <td>Puppies, Shih Tzus, Pugs, Maltipoos, Pomeranians, Indoor Cats</td>
+                    <td><span class="pawora-chew-tag">Light to Moderate</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Medium (M)</strong></td>
+                    <td>10 – 25 kg</td>
+                    <td>Beagles, Cocker Spaniels, Indies, French Bulldogs, Border Collies</td>
+                    <td><span class="pawora-chew-tag">Moderate to Strong</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Large (L)</strong></td>
+                    <td>25 – 45+ kg</td>
+                    <td>Labradors, Golden Retrievers, German Shepherds, Boxers, Rottweilers</td>
+                    <td><span class="pawora-chew-tag pawora-chew-heavy">Power Chewer</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pawora-sizing-tip">
+              💡 <strong>Pro Tip:</strong> For dogs with high jaw torque, choose the Large size for maximum surface contact and enhanced bite durability.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Materials, Safety & Care -->
+        <div class="pawora-tab-pane" id="pawora-tab-materials" role="tabpanel">
+          <div class="pawora-tab-materials-grid">
+            <div class="pawora-material-card">
+              <div class="pawora-mc-icon">🌱</div>
+              <h4>Food-Grade Natural Rubber</h4>
+              <p>Crafted exclusively from purified natural tree rubber and premium food-safe TPR. 100% free of BPA, phthalates, lead, and toxic chemical dyes.</p>
+            </div>
+            <div class="pawora-material-card">
+              <div class="pawora-mc-icon">🛡️</div>
+              <h4>Extensively Bite-Tested</h4>
+              <p>Rigorously laboratory stress-tested against thousands of bite cycles to ensure extreme puncture resistance and tear resilience.</p>
+            </div>
+            <div class="pawora-material-card">
+              <div class="pawora-mc-icon">🧼</div>
+              <h4>Effortless Sanitation</h4>
+              <p>Dishwasher safe on top rack or easily rinsed under warm water with pet-friendly soap. Completely odor-resistant and non-porous.</p>
+            </div>
+          </div>
+          <div class="pawora-safety-notice">
+            <strong>⚠️ Safety Commitment:</strong> While engineered for heavy play, no pet toy is 100% indestructible. We always recommend supervising your pet during initial play sessions and inspecting toys periodically for natural wear.
+          </div>
+        </div>
+
+        <!-- Tab 4: Shipping & Guarantee -->
+        <div class="pawora-tab-pane" id="pawora-tab-shipping" role="tabpanel">
+          <div class="pawora-tab-shipping-grid">
+            <div class="pawora-shipping-info-item">
+              <span class="pawora-sii-icon">📦</span>
+              <div>
+                <h4>International Warehouse Dispatch</h4>
+                <p>Every order is quality-checked, sanitized, and dispatched directly from our international warehouse facility.</p>
+              </div>
+            </div>
+            <div class="pawora-shipping-info-item">
+              <span class="pawora-sii-icon">✈️</span>
+              <div>
+                <h4>Tracked Delivery (7 to 14 Business Days)</h4>
+                <p>Delivered safely to your doorstep within 7 to 14 business days across India, complete with active real-time international and domestic tracking updates via SMS and WhatsApp.</p>
+              </div>
+            </div>
+            <div class="pawora-shipping-info-item">
+              <span class="pawora-sii-icon">🔄</span>
+              <div>
+                <h4>30-Day Happy Tail Guarantee</h4>
+                <p>If your pet doesn't love their new PAWORA toy or you encounter any sizing issues, contact us within 30 days for a prompt, hassle-free replacement or return.</p>
+              </div>
+            </div>
+            <div class="pawora-shipping-info-item">
+              <span class="pawora-sii-icon">💳</span>
+              <div>
+                <h4>Safe &amp; Flexible Payments</h4>
+                <p>Zero checkout fees with instant UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, NetBanking, and Cash on Delivery (COD).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Sticky Floating Add to Cart Bar on Scroll -->
+<div class="pawora-sticky-bar" id="pawora-sticky-bar">
+  <div class="pawora-sticky-inner">
+    <div class="pawora-sticky-product">
+      {% if featured_image %}
+        <img src="{{ featured_image | image_url: width: 120, height: 120, crop: 'center' }}" id="pawora-sticky-thumb" alt="{{ product.title }}" width="48" height="48">
+      {% endif %}
+      <div class="pawora-sticky-info">
+        <div class="pawora-sticky-title">{{ display_title }}</div>
+        <div class="pawora-sticky-price" id="pawora-sticky-price-display">{{ current_variant.price | money }}</div>
+      </div>
+    </div>
+    
+    <button type="button" class="pawora-sticky-btn" id="pawora-sticky-btn">
+      <span>Add to Cart 🛒</span>
+    </button>
+  </div>
+</div>
+
+<!-- Size Guide Modal -->
+<div class="pawora-modal-overlay" id="pawora-size-modal">
+  <div class="pawora-modal-card">
+    <div class="pawora-modal-header">
+      <h3>🐾 PAWORA Pet Size &amp; Fit Guide</h3>
+      <button type="button" class="pawora-modal-close" id="pawora-close-size-modal" aria-label="Close size guide">✕</button>
+    </div>
+    <div class="pawora-modal-body">
+      <p style="margin-bottom: 16px; color: var(--pawora-text-muted);">
+        Choosing the correct toy size ensures maximum engagement and optimal jaw safety. When in doubt, we recommend sizing up!
+      </p>
+      <div class="pawora-size-table-wrap">
+        <table class="pawora-size-table">
+          <thead>
+            <tr>
+              <th>Toy Size</th>
+              <th>Pet Weight</th>
+              <th>Ideal For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Small (S)</strong></td>
+              <td>Up to 10 kg</td>
+              <td>Puppies, Shih Tzus, Pugs, Maltipoos, Pomeranians, Indoor Cats</td>
+            </tr>
+            <tr>
+              <td><strong>Medium (M)</strong></td>
+              <td>10 – 25 kg</td>
+              <td>Beagles, Cocker Spaniels, Indies, Frenchies, Bull Terriers</td>
+            </tr>
+            <tr>
+              <td><strong>Large (L)</strong></td>
+              <td>25 – 45+ kg</td>
+              <td>Labradors, Golden Retrievers, German Shepherds, Boxers, Huskies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 16px; font-size: 13px; color: var(--pawora-moss); font-weight: 700;">
+        💡 Tip: For aggressive power-chewers, choose one size up for added chew durability.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product JSON for live dynamic updates -->
+<script type="application/json" id="pawora-pdp-product-json">
+  {{ product | json }}
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const productJsonEl = document.getElementById('pawora-pdp-product-json');
+    let productData = null;
+    try {
+      if (productJsonEl) productData = JSON.parse(productJsonEl.textContent);
+    } catch(e) {}
+
+    // 1. Gallery Media Switching (Images + Full Video Player)
+    const mainImgHolder = document.getElementById('pawora-main-img-holder');
+    const mainImg = document.getElementById('pawora-main-product-img');
+    const videoHolder = document.getElementById('pawora-main-video-holder');
+    const videoEl = document.getElementById('pawora-main-product-video');
+    const thumbs = document.querySelectorAll('.pawora-gallery-thumb');
+    const prevArrow = document.getElementById('pawora-gallery-prev');
+    const nextArrow = document.getElementById('pawora-gallery-next');
+    const watchVideoBtn = document.getElementById('pawora-watch-video-btn');
+    const soundToggleBtn = document.getElementById('pawora-pdp-sound-toggle');
+    let currentIndex = 0;
+
+    function setGalleryMedia(index) {
+      if (!thumbs.length) return;
+      if (index < 0) index = thumbs.length - 1;
+      if (index >= thumbs.length) index = 0;
+      currentIndex = index;
+
+      thumbs.forEach((t, i) => {
+        if (i === index) {
+          t.classList.add('active');
+          t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          t.classList.remove('active');
+        }
+      });
+
+      const activeThumb = thumbs[index];
+      if (!activeThumb) return;
+
+      const mediaType = activeThumb.dataset.mediaType || 'image';
+      const videoSrc = activeThumb.dataset.videoSrc;
+      const imgSrc = activeThumb.dataset.imageSrc;
+
+      if (mediaType === 'video' && videoSrc) {
+        if (mainImgHolder) mainImgHolder.style.setProperty('display', 'none', 'important');
+        if (videoHolder) {
+          videoHolder.classList.add('is-active');
+          videoHolder.style.setProperty('display', 'flex', 'important');
+        }
+
+        if (videoEl) {
+          if (videoEl.getAttribute('data-loaded-src') !== videoSrc) {
+            videoEl.src = videoSrc;
+            videoEl.setAttribute('data-loaded-src', videoSrc);
+            if (imgSrc) videoEl.poster = imgSrc;
+            videoEl.load();
+          }
+          var p = videoEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function() {});
+          }
+        }
+      } else {
+        if (videoEl && !videoEl.paused) {
+          videoEl.pause();
+        }
+        if (videoHolder) {
+          videoHolder.classList.remove('is-active');
+          videoHolder.style.setProperty('display', 'none', 'important');
+        }
+        if (mainImgHolder) {
+          mainImgHolder.style.setProperty('display', 'flex', 'important');
+        }
+
+        if (mainImg && imgSrc) {
+          mainImg.style.opacity = '0.3';
+          mainImg.src = imgSrc;
+          setTimeout(() => {
+            mainImg.style.opacity = '1';
+          }, 60);
+        }
+      }
+    }
+
+    window.paworaSetGalleryMedia = setGalleryMedia;
+
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener('click', () => setGalleryMedia(i));
+    });
+
+    if (prevArrow) {
+      prevArrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setGalleryMedia(currentIndex - 1);
+      });
+    }
+    if (nextArrow) {
+      nextArrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setGalleryMedia(currentIndex + 1);
+      });
+    }
+
+    // Touch swipe gestures on media box for mobile / tablet
+    const mediaBox = document.getElementById('pawora-media-box');
+    if (mediaBox) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchEndX = 0;
+      let touchEndY = 0;
+
+      mediaBox.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          touchStartX = e.changedTouches[0].screenX;
+          touchStartY = e.changedTouches[0].screenY;
+        }
+      }, { passive: true });
+
+      mediaBox.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          touchEndX = e.changedTouches[0].screenX;
+          touchEndY = e.changedTouches[0].screenY;
+          const diffX = touchEndX - touchStartX;
+          const diffY = touchEndY - touchStartY;
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+            if (diffX < 0) {
+              setGalleryMedia(currentIndex + 1);
+            } else {
+              setGalleryMedia(currentIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+    }
+
+    if (watchVideoBtn) {
+      watchVideoBtn.addEventListener('click', () => {
+        let videoIdx = -1;
+        thumbs.forEach((t, i) => {
+          if (t.dataset.mediaType === 'video' && videoIdx === -1) {
+            videoIdx = i;
+          }
+        });
+        if (videoIdx !== -1) {
+          setGalleryMedia(videoIdx);
+        }
+      });
+    }
+
+    if (soundToggleBtn && videoEl) {
+      soundToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        videoEl.muted = !videoEl.muted;
+        const isMuted = videoEl.muted;
+        const mutedIcon = soundToggleBtn.querySelector('.icon-muted');
+        const unmutedIcon = soundToggleBtn.querySelector('.icon-unmuted');
+        const soundLabel = soundToggleBtn.querySelector('.sound-label');
+        if (mutedIcon) mutedIcon.style.display = isMuted ? 'inline-block' : 'none';
+        if (unmutedIcon) unmutedIcon.style.display = isMuted ? 'none' : 'inline-block';
+        if (soundLabel) soundLabel.textContent = isMuted ? 'Unmute' : 'Mute';
+      });
+    }
+
+    // 2. Quantity Stepper
+    const qtyInput = document.getElementById('pawora-qty-input');
+    const decBtn = document.getElementById('pawora-qty-dec');
+    const incBtn = document.getElementById('pawora-qty-inc');
+
+    if (qtyInput && decBtn && incBtn) {
+      decBtn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value) || 1;
+        if (val > 1) qtyInput.value = val - 1;
+      });
+      incBtn.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value) || 1;
+        if (val < 99) qtyInput.value = val + 1;
+      });
+    }
+
+    // 3. Variant Switching
+    const radios = document.querySelectorAll('.pawora-pill-input');
+    const variantIdInput = document.getElementById('pawora-main-variant-id');
+    const priceValEl = document.getElementById('pawora-price-val');
+    const compareValEl = document.getElementById('pawora-compare-val');
+    const discountBadgeEl = document.getElementById('pawora-discount-badge');
+    const atcBtn = document.getElementById('pawora-btn-atc');
+    const atcLabel = document.getElementById('pawora-atc-label');
+    const atcBtnPriceDisplay = document.getElementById('pawora-btn-price-display');
+    const stickyPriceDisplay = document.getElementById('pawora-sticky-price-display');
+    const stickyThumb = document.getElementById('pawora-sticky-thumb');
+
+    function formatMoney(cents) {
+      const rupees = (cents / 100).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      return 'Rs. ' + rupees;
+    }
+
+    function onVariantChange() {
+      if (!productData || !productData.variants) return;
+
+      const selectedOpts = [];
+      const groups = document.querySelectorAll('.pawora-opt-group');
+
+      groups.forEach((g, idx) => {
+        const checked = g.querySelector('.pawora-pill-input:checked');
+        if (checked) {
+          selectedOpts.push(checked.value);
+          const label = document.getElementById('pawora-opt-val-' + idx);
+          if (label) label.textContent = checked.value;
+        }
+      });
+
+      const matched = productData.variants.find(v => {
+        return v.options.every((opt, i) => opt === selectedOpts[i]);
+      });
+
+      if (matched) {
+        if (variantIdInput) variantIdInput.value = matched.id;
+        const formattedPrice = formatMoney(matched.price);
+        if (priceValEl) priceValEl.textContent = formattedPrice;
+        if (atcBtnPriceDisplay) atcBtnPriceDisplay.textContent = formattedPrice;
+        if (stickyPriceDisplay) stickyPriceDisplay.textContent = formattedPrice;
+
+        if (matched.compare_at_price > matched.price) {
+          if (compareValEl) {
+            compareValEl.textContent = formatMoney(matched.compare_at_price);
+            compareValEl.style.display = 'inline';
+          }
+          if (discountBadgeEl) {
+            const pct = Math.round(((matched.compare_at_price - matched.price) / matched.compare_at_price) * 100);
+            discountBadgeEl.textContent = 'SAVE ' + pct + '% OFF';
+            discountBadgeEl.style.display = 'inline-block';
+          }
+        } else {
+          if (compareValEl) compareValEl.style.display = 'none';
+          if (discountBadgeEl) discountBadgeEl.style.display = 'none';
+        }
+
+        if (atcBtn) {
+          if (matched.available) {
+            atcBtn.disabled = false;
+            atcLabel.innerHTML = 'Add to Cart &bull; <span id="pawora-btn-price-display">' + formattedPrice + '</span> 🛒';
+          } else {
+            atcBtn.disabled = true;
+            atcLabel.textContent = 'Sold Out ❌';
+          }
+        }
+
+        if (matched.featured_image && matched.featured_image.src) {
+          let src = matched.featured_image.src;
+          if (src.startsWith('//')) src = 'https:' + src;
+
+          let targetIdx = -1;
+          thumbs.forEach((t, i) => {
+            if (t.dataset.mediaId == matched.featured_image.id) {
+              targetIdx = i;
+            }
+          });
+
+          if (targetIdx !== -1) {
+            setGalleryMedia(targetIdx);
+          } else {
+            if (videoEl && !videoEl.paused) videoEl.pause();
+            if (videoHolder) videoHolder.style.display = 'none';
+            if (mainImgHolder) mainImgHolder.style.display = 'flex';
+            if (mainImg) mainImg.src = src;
+          }
+
+          if (stickyThumb) stickyThumb.src = src;
+        }
+      }
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', onVariantChange);
+    });
+
+    // 4. Interactive Tabs Hub Switching
+    const tabBtns = document.querySelectorAll('.pawora-tab-btn');
+    const tabPanes = document.querySelectorAll('.pawora-tab-pane');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanes.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const activePane = document.getElementById('pawora-tab-' + target);
+        if (activePane) activePane.classList.add('active');
+      });
+    });
+
+    // 5. Size Guide Modal
+    const openSizeBtn = document.getElementById('pawora-open-size-guide');
+    const closeSizeBtn = document.getElementById('pawora-close-size-modal');
+    const sizeModal = document.getElementById('pawora-size-modal');
+
+    if (openSizeBtn && sizeModal) {
+      openSizeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        sizeModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    }
+    if (closeSizeBtn && sizeModal) {
+      closeSizeBtn.addEventListener('click', () => {
+        sizeModal.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+      sizeModal.addEventListener('click', (e) => {
+        if (e.target === sizeModal) {
+          sizeModal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    // 6. AJAX Add to Cart
+    const mainForm = document.getElementById('pawora-main-form');
+    if (mainForm) {
+      mainForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (atcBtn) atcBtn.disabled = true;
+        if (atcLabel) atcLabel.textContent = 'Adding to Cart...';
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          body: new FormData(this)
+        })
+        .then(res => res.json())
+        .then(() => {
+          if (atcLabel) atcLabel.textContent = '✓ Added to Cart!';
+          setTimeout(() => {
+            if (atcBtn) atcBtn.disabled = false;
+            onVariantChange();
+          }, 1200);
+
+          if (window.openPaworaCart) window.openPaworaCart();
+          if (window.refreshCartDrawer) window.refreshCartDrawer();
+        })
+        .catch(() => {
+          if (atcBtn) atcBtn.disabled = false;
+          onVariantChange();
+          if (window.openPaworaCart) window.openPaworaCart();
+        });
+      });
+    }
+
+    // 7. Sticky Add to Cart Trigger
+    const stickyBar = document.getElementById('pawora-sticky-bar');
+    const stickyBtn = document.getElementById('pawora-sticky-btn');
+
+    if (stickyBar && atcBtn) {
+      window.addEventListener('scroll', () => {
+        const rect = atcBtn.getBoundingClientRect();
+        if (rect.bottom < 0) {
+          stickyBar.classList.add('visible');
+        } else {
+          stickyBar.classList.remove('visible');
+        }
+      }, { passive: true });
+
+      if (stickyBtn) {
+        stickyBtn.addEventListener('click', () => {
+          if (atcBtn) atcBtn.click();
+        });
+      }
+    }
+  });
+</script>

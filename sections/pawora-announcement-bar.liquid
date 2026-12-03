@@ -1,0 +1,74 @@
+{% schema %}
+{
+  "name": "PAWORA Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message_1",
+      "label": "Message 1",
+      "default": "🎾 Premium Dog & Cat Toys • Mental Enrichment & Active Play"
+    },
+    {
+      "type": "text",
+      "id": "message_2",
+      "label": "Message 2",
+      "default": "✈️ Free International Delivery on Orders Above ₹499 (7–14 Business Days)"
+    },
+    {
+      "type": "text",
+      "id": "message_3",
+      "label": "Message 3",
+      "default": "🐾 100% Non-Toxic, BPA-Free, Heavy-Chewer & Claw Tested"
+    },
+    {
+      "type": "text",
+      "id": "message_4",
+      "label": "Message 4",
+      "default": "🎁 Use Code 'PLAYFIRST' for ₹100 Off Your First Toy Box"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Announcement Bar"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="pawora-announcement-wrapper">
+  <div class="pawora-ticker-track">
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_1 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_2 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_3 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_4 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <!-- Duplicated for seamless loop -->
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_1 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_2 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_3 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+    <div class="pawora-ticker-item">
+      <span>{{ section.settings.message_4 }}</span>
+      <span class="pawora-ticker-dot"></span>
+    </div>
+  </div>
+</div>

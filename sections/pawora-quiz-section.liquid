@@ -1,0 +1,141 @@
+{% schema %}
+{
+  "name": "PAWORA Pet Toy Quiz",
+  "settings": [],
+  "presets": [
+    {
+      "name": "PAWORA Pet Toy Quiz"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="pawora-quiz-section" id="pawora-quiz">
+  <div class="pawora-quiz-container">
+    <div class="pawora-quiz-progress-wrap">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="pawora-quiz-step-label">Step 1 of 3</span>
+        <span style="font-size: 15px; font-weight: 700; color: var(--pawora-moss);">🐾 60-Second Pet Toy Match</span>
+      </div>
+      <div class="pawora-quiz-progress-bar">
+        <div class="pawora-quiz-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Step 1: Pet Type -->
+    <div class="pawora-quiz-step active" data-step="1">
+      <h3 class="pawora-quiz-title">Who are we choosing toys for today? 🐾</h3>
+      <p class="pawora-quiz-desc">Select your pet type so we can match the right chew strength, size, and stimulation.</p>
+
+      <div class="pawora-quiz-options-grid">
+        <div class="pawora-quiz-option-card selected" data-value="dog">
+          <span class="pawora-quiz-icon">🐕</span>
+          <div class="pawora-quiz-opt-title">Good Doggo</div>
+          <div class="pawora-quiz-opt-desc">Puppy, Adult or Senior Dog (Rubber, Puzzles, Snuffle)</div>
+        </div>
+
+        <div class="pawora-quiz-option-card" data-value="cat">
+          <span class="pawora-quiz-icon">🐈</span>
+          <div class="pawora-quiz-opt-title">Curious Kitty</div>
+          <div class="pawora-quiz-opt-desc">Kitten, Adult or Senior Cat (Catnip, Wands, Lasers, Mazes)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Chewing & Play Style -->
+    <div class="pawora-quiz-step" data-step="2">
+      <h3 class="pawora-quiz-title">What is their play & energy style? ⚡</h3>
+      <p class="pawora-quiz-desc">Pick the option that best describes how your furry friend plays.</p>
+
+      <div class="pawora-quiz-options-grid">
+        <div class="pawora-quiz-option-card selected" data-value="chewer">
+          <span class="pawora-quiz-icon">🦷</span>
+          <div class="pawora-quiz-opt-title">Power Chewer / Fierce Pouncer</div>
+          <div class="pawora-quiz-opt-desc">Loves intense gnawing, scratching, and heavy-duty materials</div>
+        </div>
+
+        <div class="pawora-quiz-option-card" data-value="thinker">
+          <span class="pawora-quiz-icon">🧩</span>
+          <div class="pawora-quiz-opt-title">Curious Problem Solver</div>
+          <div class="pawora-quiz-opt-desc">Loves maze sliding, foraging treats, gets bored easily</div>
+        </div>
+
+        <div class="pawora-quiz-option-card" data-value="fetcher">
+          <span class="pawora-quiz-icon">🎾</span>
+          <div class="pawora-quiz-opt-title">High-Energy Chaser & Jumper</div>
+          <div class="pawora-quiz-opt-desc">Obsessed with fetch balls, wand teasers, laser dots & running</div>
+        </div>
+
+        <div class="pawora-quiz-option-card" data-value="cuddler">
+          <span class="pawora-quiz-icon">🧸</span>
+          <div class="pawora-quiz-opt-title">Gentle Snuggler & Catnip Lover</div>
+          <div class="pawora-quiz-opt-desc">Enjoys plush burrows, crinkle sounds, squeakers & catnip mats</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Main Goal -->
+    <div class="pawora-quiz-step" data-step="3">
+      <h3 class="pawora-quiz-title">What is your top goal for playtime? 🎯</h3>
+      <p class="pawora-quiz-desc">Select the main benefit you'd like to unlock for your pet.</p>
+
+      <div class="pawora-quiz-options-grid">
+        <div class="pawora-quiz-option-card selected" data-value="boredom">
+          <span class="pawora-quiz-icon">🧠</span>
+          <div class="pawora-quiz-opt-title">Boredom & Destructive Relief</div>
+          <div class="pawora-quiz-opt-desc">Save furniture, curtains, and shoes with engaging toys</div>
+        </div>
+
+        <div class="pawora-quiz-option-card" data-value="anxiety">
+          <span class="pawora-quiz-icon">🌿</span>
+          <div class="pawora-quiz-opt-title">Calming & Anxiety Reduction</div>
+          <div class="pawora-quiz-opt-desc">Snuffle foraging, lick mats & organic catnip soothing</div>
+        </div>
+
+        <div class="pawora-quiz-option-card" data-value="bonding">
+          <span class="pawora-quiz-icon">⚡</span>
+          <div class="pawora-quiz-opt-title">Interactive Bonding & Daily Fitness</div>
+          <div class="pawora-quiz-opt-desc">Active daily cardio, hunting instincts, and tug-of-war fun</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Customized Result Match -->
+    <div class="pawora-quiz-step" data-step="4">
+      <div class="pawora-quiz-result-box">
+        <img id="pawora-res-img" class="pawora-result-img" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=300&q=80" alt="Pet Toy Match" width="140" height="140">
+        
+        <div class="pawora-result-details">
+          <div class="pawora-pill-tag" style="margin-bottom: 8px;">
+            <span>✨ 99% Playtime Match</span>
+          </div>
+          <h3 id="pawora-res-title" style="font-size: 24px; margin-bottom: 6px;">PAWORA Ultimate Pet Enrichment Bundle</h3>
+          <p id="pawora-res-desc" style="font-size: 16px; color: var(--pawora-text-muted); margin-bottom: 14px; line-height: 1.5;">
+            Engineered with safe food-grade materials and multi-sensory stimulation. Eliminates boredom and provides 45+ minutes of daily engagement.
+          </p>
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <span id="pawora-res-price" style="font-size: 22px; font-weight: 800; color: var(--pawora-forest);">₹999 (Save 25%)</span>
+            <a id="pawora-res-link" href="{{ routes.all_products_collection_url }}" class="pawora-btn-primary" style="padding: 12px 28px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+              <span id="pawora-res-btn-text">Explore Play Bundle 🐾</span>
+            </a>
+            <button id="pawora-quiz-restart" style="background: transparent; border: none; text-decoration: underline; color: var(--pawora-moss); font-size: 15px; cursor: pointer; font-weight: 700;">
+              Retake Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="pawora-quiz-nav-actions">
+      <button id="pawora-quiz-prev" class="pawora-btn-secondary" style="display: none; padding: 10px 20px;">
+        ← Back
+      </button>
+      <div style="margin-left: auto;">
+        <button id="pawora-quiz-next" class="pawora-btn-primary" style="padding: 12px 28px;">
+          Next Step →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

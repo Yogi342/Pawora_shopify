@@ -1,0 +1,116 @@
+{% schema %}
+{
+  "name": "PAWORA Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Footer Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 240,
+      "step": 10,
+      "default": 170,
+      "unit": "px",
+      "label": "Logo Width"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWORA Footer"
+    }
+  ]
+}
+{% endschema %}
+
+<footer class="pawora-footer-section">
+  <div class="pawora-footer-grid">
+    <!-- Brand Info -->
+    <div class="pawora-footer-brand">
+      <a href="{{ routes.root_url }}" class="pawora-footer-logo-link" aria-label="PAWORA Home">
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 400 }}" alt="{{ shop.name }}" width="{{ section.settings.logo_width }}" height="auto" loading="lazy" class="pawora-footer-logo-img">
+        {%- else -%}
+          <img src="{{ 'pawora-footer-logo.png' | asset_url }}" alt="PAWORA Pet Enrichment" width="170" height="36" loading="lazy" class="pawora-footer-logo-img">
+        {%- endif -%}
+      </a>
+      <p class="pawora-footer-bio">
+        India's premium dog & cat enrichment toy brand. Engineered to combat boredom, satisfy natural chewing & hunting instincts, and boost pet happiness.
+      </p>
+      <div style="display: flex; gap: 12px; font-size: 1.3rem;">
+        <span style="cursor: pointer;">🐕</span>
+        <span style="cursor: pointer;">🐈</span>
+        <span style="cursor: pointer;">🎾</span>
+        <span style="cursor: pointer;">🧶</span>
+      </div>
+    </div>
+
+    <!-- Pet Toy Categories -->
+    <div>
+      <div class="pawora-footer-heading">Shop Toys</div>
+      <ul class="pawora-footer-links">
+        <li><a href="{{ routes.all_products_collection_url }}?category=dog">Dog Toys 🐶</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}?category=cat">Cat Toys 🐱</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}?category=interactive">Interactive Toys 🎾</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}?category=puzzle">Puzzle & IQ 🧩</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}?category=feeder">Treat Feeders 🍖</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">All Pet Gear 🐾</a></li>
+      </ul>
+    </div>
+
+    <!-- Brand & Trust -->
+    <div>
+      <div class="pawora-footer-heading">Why PAWORA</div>
+      <ul class="pawora-footer-links">
+        <li><a href="{{ routes.root_url }}#pawora-science">Toy Engineering & Materials</a></li>
+        <li><a href="{{ routes.root_url }}#pawora-quiz">Pet Toy Finder Quiz 🐾</a></li>
+        <li><a href="{{ routes.root_url }}#pawora-science">Our Pet Mission 🌿</a></li>
+        <li><a href="{{ routes.root_url }}pages/contact">Contact Play Experts 💬</a></li>
+        <li><a href="{{ routes.root_url }}pages/contact?subject=Track+Order">Track Your Order 🚚</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter VIP Club -->
+    <div>
+      <div class="pawora-footer-heading">
+        Join the Pack <img src="{{ 'pawora-icon-white.png' | asset_url }}" alt="PAWORA" width="16" height="16" class="pawora-footer-brand-paw" loading="lazy">
+      </div>
+      <p style="font-size: 15px; color: #B4C4B6; line-height: 1.5; margin-bottom: 12px;">
+        Subscribe to get ₹100 off your first toy box + weekly dog & cat enrichment tips.
+      </p>
+      <form class="pawora-newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to the PAWORA Family! Code PLAYFIRST applied for ₹100 off.');">
+        <input type="email" class="pawora-newsletter-input" placeholder="Enter your email" required>
+        <button type="submit" class="pawora-newsletter-submit">Join</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="pawora-footer-bottom">
+    <div>
+      © {{ 'now' | date: '%Y' }} PAWORA Pet Enrichment. All Rights Reserved. Crafted with love for pets in India.
+    </div>
+    <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+      <button type="button" class="pawora-policy-trigger" data-policy="returns" style="background: none; border: none; color: #8DA190; font-size: inherit; font-family: inherit; cursor: pointer; padding: 0;">Refund & Returns</button>
+      <button type="button" class="pawora-policy-trigger" data-policy="shipping" style="background: none; border: none; color: #8DA190; font-size: inherit; font-family: inherit; cursor: pointer; padding: 0;">Shipping & Guarantee</button>
+      <button type="button" class="pawora-policy-trigger" data-policy="privacy" style="background: none; border: none; color: #8DA190; font-size: inherit; font-family: inherit; cursor: pointer; padding: 0;">Privacy Policy</button>
+      <button type="button" class="pawora-policy-trigger" data-policy="terms" style="background: none; border: none; color: #8DA190; font-size: inherit; font-family: inherit; cursor: pointer; padding: 0;">Terms of Service</button>
+    </div>
+  </div>
+
+  <!-- Policy Slide-Over / Modal -->
+  <div class="pawora-policy-modal" id="pawora-policy-modal" aria-hidden="true">
+    <div class="pawora-policy-overlay" data-policy-close></div>
+    <div class="pawora-policy-card">
+      <div class="pawora-policy-header">
+        <h3 id="pawora-policy-title">PAWORA Policies</h3>
+        <button type="button" class="pawora-policy-close-btn" data-policy-close aria-label="Close">✕</button>
+      </div>
+      <div class="pawora-policy-content" id="pawora-policy-body">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+</footer>

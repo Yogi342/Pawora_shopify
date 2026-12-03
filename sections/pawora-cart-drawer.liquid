@@ -1,0 +1,98 @@
+{% schema %}
+{
+  "name": "PAWORA Cart Drawer",
+  "settings": [],
+  "presets": [
+    {
+      "name": "PAWORA Cart Drawer"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Cart Drawer Backdrop -->
+<div class="pawora-cart-drawer-backdrop" data-pawora-close-cart></div>
+
+<!-- Slide-Out Drawer -->
+<div class="pawora-cart-drawer" id="pawora-cart-drawer">
+  <div class="pawora-drawer-header">
+    <h3>Your Pet Play Cart (<span class="pawora-cart-count-badge-inline">{{ cart.item_count }}</span>)</h3>
+    <button class="pawora-drawer-close" data-pawora-close-cart aria-label="Close Cart">✕</button>
+  </div>
+
+  <!-- Gamified Rewards Progress Bar -->
+  <div class="pawora-cart-rewards-wrap">
+    <div class="pawora-rewards-msg">
+      ✈️ Add <strong>₹499</strong> for <strong>FREE International Delivery</strong> (7–14 Days)!
+    </div>
+    <div class="pawora-rewards-track">
+      <div class="pawora-rewards-fill"></div>
+    </div>
+    <div class="pawora-rewards-steps">
+      <span>₹499 (Free Delivery)</span>
+      <span>₹999 (Free Toy)</span>
+      <span>₹1,499 (10% Off)</span>
+    </div>
+  </div>
+
+  <!-- Drawer Items -->
+  <div class="pawora-drawer-items" id="pawora-drawer-items-list">
+    {%- if cart.item_count > 0 -%}
+      {%- for item in cart.items -%}
+        <div class="pawora-cart-item" data-key="{{ item.key }}">
+          {%- if item.image -%}
+            <img class="pawora-cart-item-img" src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="64" height="64">
+          {%- else -%}
+            <img class="pawora-cart-item-img" src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=160&q=80" alt="{{ item.title }}" width="64" height="64">
+          {%- endif -%}
+          <div class="pawora-cart-item-info">
+            <div class="pawora-cart-item-header">
+              <div class="pawora-cart-item-title">{{ item.product.title }}</div>
+              <button type="button" class="pawora-cart-item-remove" onclick="changeCartItemQty('{{ item.key }}', 0)" title="Remove item" aria-label="Remove item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+            {%- if item.variant.title != blank and item.variant.title != 'Default Title' -%}
+              <div class="pawora-cart-item-variant">{{ item.variant.title }}</div>
+            {%- endif -%}
+            <div class="pawora-cart-item-bottom">
+              <div class="pawora-drawer-qty-stepper">
+                <button type="button" class="pawora-drawer-qty-btn" onclick="changeCartItemQty('{{ item.key }}', {{ item.quantity | minus: 1 }})" aria-label="Decrease quantity">−</button>
+                <span class="pawora-drawer-qty-num">{{ item.quantity }}</span>
+                <button type="button" class="pawora-drawer-qty-btn" onclick="changeCartItemQty('{{ item.key }}', {{ item.quantity | plus: 1 }})" aria-label="Increase quantity">+</button>
+              </div>
+              <div class="pawora-cart-item-price">{{ item.final_line_price | money }}</div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="pawora-cart-empty-state">
+        <div class="pawora-cart-empty-icon">
+          <img src="{{ 'pawora-icon.png' | asset_url }}" alt="PAWORA" width="60" height="60" class="pawora-cart-empty-paw" loading="lazy">
+        </div>
+        <div class="pawora-cart-empty-title">Your pet play cart is empty!</div>
+        <p class="pawora-cart-empty-desc">Discover our vet-approved puzzle toys, chews, and catnip teasers.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="pawora-btn-primary pawora-btn-sm" data-pawora-close-cart>
+          <span>Explore All Toys →</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Drawer Footer -->
+  <div class="pawora-drawer-footer">
+    <div class="pawora-drawer-subtotal">
+      <span>Subtotal</span>
+      <span id="pawora-drawer-subtotal-val">{{ cart.total_price | money }}</span>
+    </div>
+
+    <a href="/checkout" class="pawora-checkout-btn">
+      <span>Proceed to Secure Checkout 🔒</span>
+    </a>
+
+    <div class="pawora-drawer-payment-note">
+      ⚡ Instant UPI, Google Pay, PhonePe, Cards & Cash on Delivery Accepted
+    </div>
+  </div>
+</div>

@@ -1,0 +1,121 @@
+{
+  "sections": {
+    "pawora_hero": {
+      "type": "pawora-hero-banner",
+      "settings": {
+        "badge_text": "🐾 The Happiness Your Pet Deserves",
+        "heading": "Turn Their Lonely Hours Into Pure Tail-Wagging Joy",
+        "subheading": "Pets spend 8+ hours waiting by the door every day. We engineer vet-approved enrichment toys & calming beds that banish anxiety and ignite pure daily bliss."
+      }
+    },
+    "pawora_trust": {
+      "type": "pawora-trust-bar",
+      "settings": {}
+    },
+    "pawora_emotion": {
+      "type": "pawora-emotional-slider",
+      "settings": {
+        "badge": "💔 Separation Anxiety to Pure Daily Bliss",
+        "heading": "What Happens While You're Away?",
+        "subheading": "78% of indoor pets suffer from silent loneliness, pacing, and stress. See how PAWORA transforms their daily life into active joy and restorative peace."
+      }
+    },
+    "pawora_categories": {
+      "type": "pawora-category-pills",
+      "settings": {
+        "heading": "Shop Pet Toys by Play Style",
+        "subheading": "Vet-approved canine & feline enrichment toys designed to beat boredom, reduce anxiety, and stimulate your pet's natural instincts."
+      }
+    },
+    "pawora_quiz": {
+      "type": "pawora-quiz-section",
+      "settings": {}
+    },
+    "pawora_products": {
+      "type": "pawora-featured-products",
+      "settings": {
+        "heading": "Best Selling Dog & Cat Toys",
+        "subheading": "Vet-approved enrichment toys engineered for heavy chewers, hunting cats, and curious minds."
+      }
+    },
+    "pawora_science": {
+      "type": "pawora-ingredient-hotspots",
+      "settings": {}
+    },
+    "pawora_videos": {
+      "type": "pawora-video-row",
+      "blocks": {
+        "video_ball": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/b18108687e0444908d8aa74161563583/b18108687e0444908d8aa74161563583.SD-480p-1.0Mbps-94013601.mp4",
+            "poster_url": "https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/b18108687e0444908d8aa74161563583.thumbnail.0000000000.jpg?v=1789040082",
+            "live_badge": "🐱 Active Hunt & Auto-Roll",
+            "pet_caption": "Interactive USB Motion Sensor",
+            "product_title": "Smart Bouncing Ball • Cat Toy",
+            "product_price": "₹1,599",
+            "product_url": "/products/smart-cat-toys-rolling-ball-pet-cat-owner-interactive-pets-toys-automatic-bouncing-ball-usb-self-hi-teasing-kittens-jumping-ball"
+          }
+        },
+        "video_feeder": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/39dd1a9d6bcd49e4a520720322aaf982/39dd1a9d6bcd49e4a520720322aaf982.SD-480p-1.0Mbps-93919509.mp4",
+            "poster_url": "https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/39dd1a9d6bcd49e4a520720322aaf982.thumbnail.0000000000.jpg?v=1788964256",
+            "live_badge": "🐶 Mental IQ & Treat Fetch",
+            "pet_caption": "Automatic Throw & Reward Machine",
+            "product_title": "Smart Tennis Ball Feeder",
+            "product_price": "₹4,499",
+            "product_url": "/products/smart-pet-feeder-tennis-ball-missing-device-throwing-reward-machine"
+          }
+        },
+        "video_tumbler": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/b8f9484451504544b0944ae8dccc86cf/b8f9484451504544b0944ae8dccc86cf.SD-480p-1.0Mbps-94017889.mp4",
+            "poster_url": "https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/b8f9484451504544b0944ae8dccc86cf.thumbnail.0000000000.jpg?v=1789043006",
+            "live_badge": "🧠 Slow Feeder IQ Puzzle",
+            "pet_caption": "Wobble Dispenser & Digestion Guard",
+            "product_title": "Tumbler Leaky Food Ball",
+            "product_price": "₹2,299",
+            "product_url": "/products/food-dispensing-dog-toy-tumbler-leaky-food-ball-puzzle-toys-interactive-slowly-feeding-protect-stomach-increase-intelligence-pets-toy-pet-products"
+          }
+        },
+        "video_glow": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/9968aed37e914d799ba09ecac3eb8fe7/9968aed37e914d799ba09ecac3eb8fe7.SD-480p-0.9Mbps-94017714.mp4",
+            "poster_url": "https://cdn.shopify.com/s/files/1/0754/9275/3519/files/preview_images/9968aed37e914d799ba09ecac3eb8fe7.thumbnail.0000000000.jpg?v=1789042774",
+            "live_badge": "✨ Glowing Sound Fetch",
+            "pet_caption": "High-Bounce Night Fetch & Squeak",
+            "product_title": "Luminous Sounding Dog Ball",
+            "product_price": "₹2,099",
+            "product_url": "/products/luminous-sounding-dog-toy-ball"
+          }
+        }
+      },
+      "block_order": [
+        "video_ball",
+        "video_feeder",
+        "video_tumbler",
+        "video_glow"
+      ],
+      "settings": {}
+    },
+    "pawora_reviews": {
+      "type": "pawora-reviews-ugc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "pawora_hero",
+    "pawora_trust",
+    "pawora_emotion",
+    "pawora_categories",
+    "pawora_quiz",
+    "pawora_products",
+    "pawora_science",
+    "pawora_videos",
+    "pawora_reviews"
+  ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 110" fill="none" style="display:block; width:100%; height:auto;">
+  <g fill="#1D3320">
+    <!-- P -->
+    <path d="M28 88V22h32c18 0 30 11 30 25s-12 25-30 25H48v16H28zm20-33h12c7 0 12-4 12-9s-5-9-12-9H48v18z" />
+    
+    <!-- A -->
+    <path d="M125 88l28-66h22l28 66h-21l-5-14h-26l-5 14h-21zm31-29h16l-8-23-8 23z" />
+    
+    <!-- W -->
+    <path d="M210 22h21l14 44 14-44h20l14 44 14-44h21l-24 66h-22l-13-41-13 41h-22L210 22z" />
+  </g>
+  
+  <!-- O: Botanical Paw with Leaf Inside -->
+  <g fill="#566B38">
+    <!-- Top Toe 1 -->
+    <ellipse cx="340" cy="30" rx="9" ry="12" transform="rotate(-15 340 30)" />
+    <!-- Top Toe 2 -->
+    <ellipse cx="363" cy="22" rx="9.5" ry="13" transform="rotate(-5 363 22)" />
+    <!-- Top Toe 3 -->
+    <ellipse cx="387" cy="22" rx="9.5" ry="13" transform="rotate(5 387 22)" />
+    <!-- Top Toe 4 -->
+    <ellipse cx="410" cy="30" rx="9" ry="12" transform="rotate(15 410 30)" />
+    
+    <!-- Main Center Paw Pad with Leaf Negative-Space Cutout -->
+    <path d="M375 42c-24 0-38 18-38 34 0 13 10 20 20 20 8 0 13-4 18-4s10 4 18 4c10 0 20-7 20-20 0-16-14-34-38-34zm-3 44c-4-4-7-10-5-16 2-7 9-14 17-18-1 7-3 15-8 21-2 5-6 9-9 13 3-5 7-9 11-13 3-3 6-5 8-6-1 5-4 11-8 15-3 4-8 7-9 5z" />
+    <!-- Leaf stem & vein detail -->
+    <path d="M363 86c5-8 12-18 19-24" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  
+  <g fill="#1D3320">
+    <!-- R -->
+    <path d="M435 88V22h32c16 0 28 9 28 23 0 11-7 19-17 22l19 21h-24l-16-19h-4v19h-18zm18-34h12c7 0 11-4 11-8s-4-8-11-8h-12v16z" />
+    
+    <!-- A -->
+    <path d="M500 88l28-66h22l28 66h-21l-5-14h-26l-5 14h-21zm31-29h16l-8-23-8 23z" />
+  </g>
+</svg>
