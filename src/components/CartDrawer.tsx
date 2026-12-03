@@ -8,7 +8,9 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { StoreLink } from '../context/RouterContext';
 import { CART_UPSELL_ITEMS } from '../data/products';
 import { formatCurrency } from '../utils/formatMoney';
 import { CartUpsellCard } from './CartUpsellCard';
@@ -43,15 +45,19 @@ export function CartDrawer() {
     addUpsellItem,
     updateQuantity,
     removeItem,
+    clearCart,
     closeCart,
     isUpsellInCart,
   } = useCart();
+  const { isAuthenticated, openAuthModal, recordOrder } = useAuth();
 
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
+  const [confirmedOrderNumber, setConfirmedOrderNumber] = useState<string | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!isOpen) {
-      setCheckoutNotice(false);
+      setConfirmedOrderNumber(null);
       return;
     }
 
@@ -76,10 +82,22 @@ export function CartDrawer() {
     CART_UPSELL_ITEMS[0];
 
   const handleCheckout = () => {
-    setCheckoutNotice(true);
-    window.setTimeout(() => {
-      setCheckoutNotice(false);
-    }, 3500);
+    if (items.length === 0) return;
+    const leadTitle = items[0]?.productTitle ?? 'PAWORA Enrichment Box';
+    const summaryTitle =
+      items.length > 1
+        ? `${leadTitle} + ${items.length - 1} more`
+        : leadTitle;
+
+    const created = recordOrder({
+      itemCount: totalQuantity,
+      totalAmount: subtotal,
+      currencyCode,
+      summaryTitle,
+    });
+
+    clearCart();
+    setConfirmedOrderNumber(created.orderNumber);
   };
 
   return (
@@ -309,14 +327,34 @@ export function CartDrawer() {
             </span>
           </div>
 
-          {checkoutNotice && (
+          {confirmedOrderNumber && (
             <div
               role="status"
-              className="mb-3 rounded-lg border border-[#4A6B36]/30 bg-[#E4ECE0] px-3 py-2 text-xs font-semibold text-[#1B3320]"
+              className="animate-celebrate-pop mb-3 rounded-xl border border-[#4A6B36]/30 bg-[#E4ECE0] px-3.5 py-2.5 text-xs font-semibold text-[#1B3320]"
             >
-              Shopify Storefront Checkout ready — connect your Storefront API
-              token in <code className="font-mono">products.ts</code> to launch
-              live checkout!
+              <p>
+                Order <strong>{confirmedOrderNumber}</strong> confirmed! 🎉
+              </p>
+              {isAuthenticated ? (
+                <StoreLink
+                  to="/account"
+                  onClick={closeCart}
+                  className="mt-1 inline-block font-bold text-[#4A6B36] underline"
+                >
+                  View in My Account &rarr;
+                </StoreLink>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeCart();
+                    openAuthModal('signup');
+                  }}
+                  className="mt-1 cursor-pointer font-bold text-[#4A6B36] underline"
+                >
+                  Create an account to save &amp; track orders &rarr;
+                </button>
+              )}
             </div>
           )}
 
@@ -324,7 +362,7 @@ export function CartDrawer() {
             type="button"
             disabled={items.length === 0}
             onClick={handleCheckout}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B3320] px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#25462C] disabled:cursor-not-allowed disabled:opacity-45"
+            className="btn-shine flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B3320] px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#25462C] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <Lock className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
             <span>

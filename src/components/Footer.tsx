@@ -73,6 +73,11 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
+                <StoreLink to="/account" className="hover:text-white">
+                  My Account &amp; Orders
+                </StoreLink>
+              </li>
+              <li>
                 <StoreLink to="/pages/science" className="hover:text-white">
                   Vet Science
                 </StoreLink>

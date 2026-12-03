@@ -52,7 +52,7 @@ export function ProductCard({ product, isActive }: ProductCardProps) {
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(27,51,32,0.1)] ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(27,51,32,0.1)] ${
         isActive
           ? 'border-[#1B3320] ring-2 ring-[#1B3320]/15'
           : 'border-[#1B3320]/10'

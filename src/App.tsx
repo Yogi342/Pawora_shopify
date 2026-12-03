@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
+import { AccountPage } from './components/AccountPage';
 import { AnnouncementBar } from './components/AnnouncementBar';
+import { AuthModal } from './components/AuthModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CollectionPage } from './components/CollectionPage';
 import { Footer } from './components/Footer';
@@ -12,6 +14,7 @@ import {
   SciencePage,
 } from './components/InfoPages';
 import { ProductDetailPage } from './components/ProductDetailPage';
+import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import {
   RouterProvider,
@@ -30,10 +33,10 @@ function getDocumentTitle(route: RouteMatch): string {
       return `Shop ${route.category === 'all' ? 'All Enrichment' : route.category} | PAWORA™`;
     case 'product': {
       const matched = findProductByHandle(route.handle);
-      return matched
-        ? matched.seo.title
-        : 'Product Not Found | PAWORA™';
+      return matched ? matched.seo.title : 'Product Not Found | PAWORA™';
     }
+    case 'account':
+      return 'Member Account | PAWORA™';
     case 'science':
       return 'Vet Science & Non-Toxic Materials | PAWORA™';
     case 'contact':
@@ -77,6 +80,8 @@ function StorefrontRoutes() {
         />
       );
     }
+    case 'account':
+      return <AccountPage />;
     case 'science':
       return <SciencePage />;
     case 'contact':
@@ -93,19 +98,22 @@ function StorefrontRoutes() {
 export function App() {
   return (
     <RouterProvider>
-      <CartProvider>
-        <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-white text-[#1C241D]">
-          <AnnouncementBar />
-          <Header />
+      <AuthProvider>
+        <CartProvider>
+          <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-white text-[#1C241D]">
+            <AnnouncementBar />
+            <Header />
 
-          <main className="flex-1">
-            <StorefrontRoutes />
-          </main>
+            <main className="flex-1">
+              <StorefrontRoutes />
+            </main>
 
-          <Footer />
-          <CartDrawer />
-        </div>
-      </CartProvider>
+            <Footer />
+            <CartDrawer />
+            <AuthModal />
+          </div>
+        </CartProvider>
+      </AuthProvider>
     </RouterProvider>
   );
 }

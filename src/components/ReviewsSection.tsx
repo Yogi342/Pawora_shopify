@@ -1,4 +1,5 @@
 import { CheckCircle2, Star } from 'lucide-react';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface ReviewItem {
   readonly id: string;
@@ -53,11 +54,9 @@ export function ReviewsSection() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#1B3320]/10 bg-[#F8F9F6] p-5"
-            >
+          {REVIEWS.map((review, idx) => (
+            <RevealOnScroll key={review.id} delayMs={idx * 90} className="h-full">
+              <article className="flex h-full flex-col justify-between rounded-2xl border border-[#1B3320]/10 bg-[#F8F9F6] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <div>
                 <div
                   className="mb-3 flex items-center gap-0.5 text-[#E5A93C]"
@@ -95,6 +94,7 @@ export function ReviewsSection() {
                 </p>
               </div>
             </article>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

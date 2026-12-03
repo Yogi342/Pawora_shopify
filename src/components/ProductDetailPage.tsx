@@ -252,7 +252,12 @@ export function ProductDetailPage({
           {/* Status + Rating */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E4ECE0] px-3 py-1 text-xs font-bold text-[#1B3320]">
-              <span className="h-2 w-2 rounded-full bg-[#4A6B36]" />
+              <span className="relative flex h-2 w-2">
+                {activeVariant.availableForSale && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4A6B36] opacity-75" />
+                )}
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4A6B36]" />
+              </span>
               {activeVariant.availableForSale
                 ? `In Stock (${activeVariant.quantityAvailable} left)`
                 : 'Temporarily Sold Out'}
@@ -378,7 +383,7 @@ export function ProductDetailPage({
               type="button"
               disabled={!activeVariant.availableForSale}
               onClick={handleAddToCart}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B3320] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(27,51,32,0.22)] transition hover:bg-[#25462C] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
+              className="btn-shine flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B3320] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(27,51,32,0.22)] transition hover:bg-[#25462C] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
             >
               <ShoppingBag
                 className="h-4 w-4 text-[#E5A93C]"

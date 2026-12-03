@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { PetPlayStyle, ProductNode } from '../types/shopify';
 import { ProductCard } from './ProductCard';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface ProductGridProps {
   readonly products: readonly ProductNode[];
@@ -76,12 +77,13 @@ export function ProductGrid({
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              isActive={product.id === activeProductId}
-            />
+          {filteredProducts.map((product, idx) => (
+            <RevealOnScroll key={product.id} delayMs={idx * 75} className="h-full">
+              <ProductCard
+                product={product}
+                isActive={product.id === activeProductId}
+              />
+            </RevealOnScroll>
           ))}
         </div>
       </div>

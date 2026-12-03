@@ -14,6 +14,7 @@ export type RouteMatch =
   | { readonly page: 'home' }
   | { readonly page: 'collections'; readonly category: string }
   | { readonly page: 'product'; readonly handle: string }
+  | { readonly page: 'account' }
   | { readonly page: 'science' }
   | { readonly page: 'contact' }
   | { readonly page: 'shipping-policy' }
@@ -58,6 +59,10 @@ export function matchRoute(pathname: string): RouteMatch {
     if (handle) {
       return { page: 'product', handle };
     }
+  }
+
+  if (clean === '/account' || clean === '/login' || clean === '/signup') {
+    return { page: 'account' };
   }
 
   if (clean === '/pages/science' || clean === '/science') {

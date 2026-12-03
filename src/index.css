@@ -49,8 +49,8 @@
 
 @keyframes pawora-celebrate-pop {
   0% {
-    transform: scale(0.92);
-    opacity: 0.7;
+    transform: scale(0.94);
+    opacity: 0.75;
   }
   50% {
     transform: scale(1.03);
@@ -59,6 +59,68 @@
   100% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+@keyframes pawora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pawora-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pawora-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pawora-float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pawora-badge-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pawora-cta-shine {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
   }
 }
 
@@ -74,4 +136,64 @@
 
 .animate-celebrate-pop {
   animation: pawora-celebrate-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-up {
+  animation: pawora-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: pawora-fade-in 0.28s ease-out both;
+}
+
+.animate-modal-in {
+  animation: pawora-modal-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: pawora-float-gentle 4.5s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: pawora-badge-pop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  animation: pawora-cta-shine 0.85s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pawora-marquee,
+  .animate-celebrate-pop,
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-modal-in,
+  .animate-float-gentle,
+  .animate-badge-pop {
+    animation: none !important;
+  }
+
+  .btn-shine::after {
+    display: none;
+  }
 }
