@@ -206,6 +206,36 @@ export function CartProvider({ children }: { readonly children: ReactNode }) {
         return prev.filter((item) => item.key !== key);
       }
       const clamped = Math.min(99, Math.round(nextQuantity));
+      const target = prev.find((item) => item.key === key);
+      if (!target) return prev;
+
+      // Prevent keeping a 2-pack bundle discount if quantity drops below 2
+      if (target.purchaseOption === 'bundle2' && clamped < 2) {
+        const singleKey = buildLineKey(target.variantId, 'single');
+        const withoutTarget = prev.filter((item) => item.key !== key);
+        const existingSingle = withoutTarget.find(
+          (item) => item.key === singleKey,
+        );
+
+        if (existingSingle) {
+          return withoutTarget.map((item) =>
+            item.key === singleKey
+              ? { ...item, quantity: Math.min(99, item.quantity + clamped) }
+              : item,
+          );
+        }
+
+        const downgraded: CartLineItem = {
+          ...target,
+          key: singleKey,
+          purchaseOption: 'single',
+          discountRate: 0,
+          effectiveUnitAmount: target.baseUnitAmount,
+          quantity: clamped,
+        };
+        return [...withoutTarget, downgraded];
+      }
+
       return prev.map((item) =>
         item.key === key ? { ...item, quantity: clamped } : item,
       );

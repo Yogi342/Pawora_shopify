@@ -28,6 +28,7 @@ import {
 import { BundleSelector } from './BundleSelector';
 import { ProductAccordions } from './ProductAccordions';
 import { ProductCard } from './ProductCard';
+import { ReviewsSection } from './ReviewsSection';
 import { SafeImage } from './SafeImage';
 import { StickyAddToCartBar } from './StickyAddToCartBar';
 import { TrustStrip } from './TrustStrip';
@@ -36,11 +37,13 @@ import { VariantSwatches } from './VariantSwatches';
 interface ProductDetailPageProps {
   readonly product: ProductNode;
   readonly showRelated?: boolean;
+  readonly headingLevel?: 'h1' | 'h2';
 }
 
 export function ProductDetailPage({
   product,
   showRelated = false,
+  headingLevel = 'h1',
 }: ProductDetailPageProps) {
   const { addItem } = useCart();
 
@@ -103,11 +106,16 @@ export function ProductDetailPage({
 
   const finalTotalAmount = planPricing.totalPrice * quantityMultiplier;
   const totalUnitsAdded = planPricing.unitCount * quantityMultiplier;
+  const effectiveCompareTotal =
+    (compareAtUnitAmount !== null && compareAtUnitAmount > planPricing.unitPrice
+      ? compareAtUnitAmount
+      : baseUnitAmount) * totalUnitsAdded;
 
   const retailDiscountPct = calculateDiscountPercent(
     baseUnitAmount,
     compareAtUnitAmount,
   );
+  const HeadingTag = headingLevel;
 
   const handleSelectOption = (optionName: string, value: string) => {
     setSelectedOptions((prev) => ({
@@ -174,7 +182,7 @@ export function ProductDetailPage({
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left: Media Gallery */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <div className="lg:sticky lg:top-24">
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[#1B3320]/10 bg-[#F8F9F6] shadow-[0_12px_32px_rgba(27,51,32,0.07)]">
               <SafeImage
@@ -227,7 +235,7 @@ export function ProductDetailPage({
                         alt={img.altText}
                         width={img.width}
                         height={img.height}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="h-full w-full object-cover"
                       />
@@ -240,7 +248,7 @@ export function ProductDetailPage({
         </div>
 
         {/* Right: High-Converting Buy Box */}
-        <div className="space-y-5 lg:col-span-6">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           {/* Status + Rating */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E4ECE0] px-3 py-1 text-xs font-bold text-[#1B3320]">
@@ -270,9 +278,9 @@ export function ProductDetailPage({
 
           {/* Title & Subtitle */}
           <div>
-            <h1 className="text-2xl font-extrabold leading-tight text-[#1B3320] sm:text-3xl">
+            <HeadingTag className="text-2xl font-extrabold leading-tight text-[#1B3320] sm:text-3xl">
               {product.title}
-            </h1>
+            </HeadingTag>
             <p className="mt-1.5 text-sm leading-relaxed text-[#556258] sm:text-base">
               {product.subtitle}
             </p>
@@ -281,26 +289,25 @@ export function ProductDetailPage({
           {/* Live Price Display */}
           <div className="flex flex-wrap items-baseline gap-2.5 rounded-xl bg-[#F8F9F6] px-4 py-3">
             <span className="text-2xl font-extrabold text-[#1B3320] sm:text-3xl">
-              {formatCurrency(planPricing.unitPrice, currencyCode)}
+              {formatCurrency(finalTotalAmount, currencyCode)}
             </span>
-            {compareAtUnitAmount !== null &&
-              compareAtUnitAmount > planPricing.unitPrice && (
-                <span className="text-base font-medium text-[#556258] line-through">
-                  {formatCurrency(compareAtUnitAmount, currencyCode)}
-                </span>
-              )}
+            {effectiveCompareTotal > finalTotalAmount && (
+              <span className="text-base font-medium text-[#556258] line-through">
+                {formatCurrency(effectiveCompareTotal, currencyCode)}
+              </span>
+            )}
             {(retailDiscountPct > 0 || planPricing.discountRate > 0) && (
               <span className="rounded-full bg-[#E07A5F]/15 px-2.5 py-0.5 text-xs font-extrabold text-[#c45538]">
                 {planPricing.discountRate > 0
-                  ? `Extra ${Math.round(planPricing.discountRate * 100)}% Bundle Off`
+                  ? `Extra ${Math.round(planPricing.discountRate * 100)}% Off`
                   : `Save ${retailDiscountPct}%`}
               </span>
             )}
-            {activeVariant.weightLabel && (
-              <span className="ml-auto text-xs font-semibold text-[#556258]">
-                {activeVariant.weightLabel}
-              </span>
-            )}
+            <span className="ml-auto text-xs font-semibold text-[#556258]">
+              {totalUnitsAdded > 1
+                ? `${totalUnitsAdded} units • ${formatCurrency(planPricing.unitPrice, currencyCode)}/ea`
+                : (activeVariant.weightLabel ?? '')}
+            </span>
           </div>
 
           {/* Quick Benefit Bullets */}
@@ -395,32 +402,38 @@ export function ProductDetailPage({
         </div>
       </div>
 
-      {/* Related Products (Shown on standalone Product Pages) */}
+      {/* Related Products & Reviews (Shown on standalone Product Pages) */}
       {showRelated && (
-        <div className="mt-16 border-t border-[#1B3320]/10 pt-10">
-          <div className="mb-6 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-extrabold text-[#1B3320] sm:text-2xl">
-              Pair With Other Enrichment Favorites
-            </h2>
-            <StoreLink
-              to="/collections/all"
-              className="text-xs font-bold text-[#4A6B36] hover:text-[#1B3320]"
-            >
-              View All &rarr;
-            </StoreLink>
+        <>
+          <div className="mt-16 border-t border-[#1B3320]/10 pt-10">
+            <div className="mb-6 flex items-center justify-between gap-3">
+              <h2 className="text-xl font-extrabold text-[#1B3320] sm:text-2xl">
+                Pair With Other Enrichment Favorites
+              </h2>
+              <StoreLink
+                to="/collections/all"
+                className="text-xs font-bold text-[#4A6B36] hover:text-[#1B3320]"
+              >
+                View All &rarr;
+              </StoreLink>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {STORE_PRODUCTS.filter((p) => p.id !== product.id)
+                .slice(0, 3)
+                .map((related) => (
+                  <ProductCard
+                    key={related.id}
+                    product={related}
+                    isActive={false}
+                  />
+                ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {STORE_PRODUCTS.filter((p) => p.id !== product.id)
-              .slice(0, 3)
-              .map((related) => (
-                <ProductCard
-                  key={related.id}
-                  product={related}
-                  isActive={false}
-                />
-              ))}
+
+          <div className="mt-12 border-t border-[#1B3320]/10">
+            <ReviewsSection />
           </div>
-        </div>
+        </>
       )}
 
       {/* Mobile Sticky Add-to-Cart Bar */}

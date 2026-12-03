@@ -21,8 +21,8 @@ export function Footer() {
               <img
                 src="/pawora-brand-logo-white.png"
                 alt="PAWORA"
-                width={994}
-                height={208}
+                width={153}
+                height={32}
                 loading="lazy"
                 decoding="async"
                 className="h-8 w-auto object-contain sm:h-9"

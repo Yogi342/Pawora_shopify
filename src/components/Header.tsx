@@ -37,17 +37,18 @@ export function Header() {
 
           <StoreLink
             to="/"
+            onClick={() => setMobileMenuOpen(false)}
             className="flex shrink-0 items-center focus:outline-none"
             aria-label="PAWORA Home"
           >
             <img
               src="/pawora-brand-logo.png"
               alt="PAWORA"
-              width={1024}
-              height={228}
+              width={144}
+              height={32}
               loading="eager"
               decoding="async"
-              className="h-8 w-auto object-contain mix-blend-multiply sm:h-9"
+              className="h-7 w-auto object-contain mix-blend-multiply sm:h-9"
             />
           </StoreLink>
         </div>
@@ -79,7 +80,10 @@ export function Header() {
 
         <button
           type="button"
-          onClick={openCart}
+          onClick={() => {
+            setMobileMenuOpen(false);
+            openCart();
+          }}
           className="relative inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#1B3320]/15 bg-[#F8F9F6] px-3.5 py-2 text-xs font-bold text-[#1B3320] transition hover:border-[#1B3320] hover:bg-[#E4ECE0] sm:text-sm"
           aria-label={`Open shopping cart with ${totalQuantity} items`}
         >

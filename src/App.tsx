@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { CartDrawer } from './components/CartDrawer';
 import { CollectionPage } from './components/CollectionPage';
@@ -12,13 +13,46 @@ import {
 } from './components/InfoPages';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { CartProvider } from './context/CartContext';
-import { RouterProvider, useRouter } from './context/RouterContext';
+import {
+  RouterProvider,
+  useRouter,
+  type RouteMatch,
+} from './context/RouterContext';
 import { findProductByHandle, STORE_PRODUCTS } from './data/products';
 
 const FLAGSHIP_PRODUCT = STORE_PRODUCTS[0];
 
+function getDocumentTitle(route: RouteMatch): string {
+  switch (route.page) {
+    case 'home':
+      return 'PAWORA™ — Vet-Approved Pet Enrichment Toys & Calming Gear';
+    case 'collections':
+      return `Shop ${route.category === 'all' ? 'All Enrichment' : route.category} | PAWORA™`;
+    case 'product': {
+      const matched = findProductByHandle(route.handle);
+      return matched
+        ? matched.seo.title
+        : 'Product Not Found | PAWORA™';
+    }
+    case 'science':
+      return 'Vet Science & Non-Toxic Materials | PAWORA™';
+    case 'contact':
+      return 'Contact & Order Tracker | PAWORA™';
+    case 'shipping-policy':
+      return 'Tracked Shipping Policy | PAWORA™';
+    case 'returns-policy':
+      return '30-Day Happy Tail Guarantee | PAWORA™';
+    case 'not-found':
+      return 'Page Not Found | PAWORA™';
+  }
+}
+
 function StorefrontRoutes() {
   const { route } = useRouter();
+
+  useEffect(() => {
+    document.title = getDocumentTitle(route);
+  }, [route]);
 
   if (!FLAGSHIP_PRODUCT) {
     throw new Error('STORE_PRODUCTS must include at least one product.');
@@ -34,7 +68,14 @@ function StorefrontRoutes() {
       if (!matched) {
         return <NotFoundPage path={`/products/${route.handle}`} />;
       }
-      return <ProductDetailPage product={matched} showRelated />;
+      return (
+        <ProductDetailPage
+          key={matched.id}
+          product={matched}
+          showRelated
+          headingLevel="h1"
+        />
+      );
     }
     case 'science':
       return <SciencePage />;
@@ -53,7 +94,7 @@ export function App() {
   return (
     <RouterProvider>
       <CartProvider>
-        <div className="flex min-h-screen flex-col bg-white text-[#1C241D]">
+        <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-white text-[#1C241D]">
           <AnnouncementBar />
           <Header />
 

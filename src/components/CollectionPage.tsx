@@ -61,6 +61,18 @@ const COLLECTION_PILLS = [
   { slug: 'sniffer', label: 'Snuffle Mats' },
 ] as const;
 
+function parseSortOption(value: string): SortOption {
+  if (
+    value === 'featured' ||
+    value === 'price-asc' ||
+    value === 'price-desc' ||
+    value === 'rating'
+  ) {
+    return value;
+  }
+  return 'featured';
+}
+
 export function CollectionPage({ category }: CollectionPageProps) {
   const { navigate } = useRouter();
   const [sortBy, setSortBy] = useState<SortOption>('featured');
@@ -159,7 +171,7 @@ export function CollectionPage({ category }: CollectionPageProps) {
             <select
               id="collection-sort"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              onChange={(e) => setSortBy(parseSortOption(e.target.value))}
               className="rounded-xl border border-[#1B3320]/15 bg-white px-3 py-2 text-xs font-bold text-[#1B3320] focus:border-[#1B3320] focus:outline-none"
             >
               <option value="featured">Featured</option>

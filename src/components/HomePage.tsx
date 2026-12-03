@@ -52,7 +52,7 @@ export function HomePage({ flagshipProduct }: HomePageProps) {
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#F4F7F2] via-[#F8F9F6] to-white pb-10 pt-8 sm:pb-14 sm:pt-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-          <div className="space-y-5 lg:col-span-6">
+          <div className="min-w-0 space-y-5 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#1B3320]/12 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1B3320] shadow-xs">
               <Sparkles className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
               <span>Vet-Approved Pet Enrichment &amp; Calming Gear</span>
@@ -106,7 +106,7 @@ export function HomePage({ flagshipProduct }: HomePageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#1B3320]/10 bg-[#E4ECE0] shadow-[0_20px_50px_rgba(27,51,32,0.12)]">
               <SafeImage
                 src={flagshipProduct.featuredImage.url}
@@ -173,7 +173,7 @@ export function HomePage({ flagshipProduct }: HomePageProps) {
 
       {/* Flagship Product Spotlight (Full CRO PDP) */}
       <div className="border-t border-[#1B3320]/8 bg-white">
-        <ProductDetailPage product={flagshipProduct} />
+        <ProductDetailPage product={flagshipProduct} headingLevel="h2" />
       </div>
 
       {/* Full Enrichment Catalog Grid */}

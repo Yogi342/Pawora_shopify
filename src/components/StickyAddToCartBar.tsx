@@ -27,6 +27,7 @@ export function StickyAddToCartBar({
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    setIsVisible(false);
     const targetElement = targetRef.current;
     if (!targetElement) return;
 
@@ -46,7 +47,7 @@ export function StickyAddToCartBar({
 
     observer.observe(targetElement);
     return () => observer.disconnect();
-  }, [targetRef]);
+  }, [targetRef, productTitle]);
 
   return (
     <div
