@@ -485,25 +485,16 @@ export const STOREFRONT_PRODUCTS_RESPONSE: StorefrontProductsResponse = {
               tags: ['puzzle', 'slow-feeder', 'dogs', 'cats'],
               featuredImage: {
                 id: 'gid://shopify/ProductImage/891002-1',
-                url: '/pawora-video-poster-3.jpg',
-                altText: 'PAWORA IQ Treat Tumbler Slow Feeder Puzzle',
-                width: 800,
-                height: 800,
+                url: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85',
+                altText: 'Dog playing with PAWORA IQ Treat Tumbler Slow Feeder Puzzle',
+                width: 900,
+                height: 900,
               },
               images: {
                 edges: [
                   {
                     node: {
                       id: 'gid://shopify/ProductImage/891002-1',
-                      url: '/pawora-video-poster-3.jpg',
-                      altText: 'PAWORA IQ Treat Tumbler Slow Feeder Puzzle',
-                      width: 800,
-                      height: 800,
-                    },
-                  },
-                  {
-                    node: {
-                      id: 'gid://shopify/ProductImage/891002-2',
                       url: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85',
                       altText: 'Dog nudging treat dispensing tumbler',
                       width: 900,
@@ -541,10 +532,10 @@ export const STOREFRONT_PRODUCTS_RESPONSE: StorefrontProductsResponse = {
                       ],
                       image: {
                         id: 'gid://shopify/ProductImage/891002-1',
-                        url: '/pawora-video-poster-3.jpg',
+                        url: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85',
                         altText: 'PAWORA IQ Treat Tumbler',
-                        width: 800,
-                        height: 800,
+                        width: 900,
+                        height: 900,
                       },
                     },
                   },
@@ -563,10 +554,10 @@ export const STOREFRONT_PRODUCTS_RESPONSE: StorefrontProductsResponse = {
                       ],
                       image: {
                         id: 'gid://shopify/ProductImage/891002-1',
-                        url: '/pawora-video-poster-3.jpg',
+                        url: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85',
                         altText: 'PAWORA IQ Treat Tumbler with Salmon Treats',
-                        width: 800,
-                        height: 800,
+                        width: 900,
+                        height: 900,
                       },
                     },
                   },
@@ -699,23 +690,14 @@ export const STOREFRONT_PRODUCTS_RESPONSE: StorefrontProductsResponse = {
                 'Triggers natural stalk-and-pounce instincts with smart obstacle avoidance, 3 speed modes, and silent silicone shell for hardwood floors.',
               tags: ['cat', 'interactive', 'usb-c', 'catnip'],
               featuredImage: {
-                id: 'gid://shopify/ProductImage/891003-1',
-                url: '/pawora-video-poster-1.jpg',
-                altText: 'PAWORA SmartBite Auto-Rolling Cat Toy Ball',
-                width: 800,
-                height: 800,
+                id: 'gid://shopify/ProductImage/891003-2',
+                url: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85',
+                altText: 'Indoor cat alert and ready to pounce on PAWORA SmartBite Ball',
+                width: 900,
+                height: 900,
               },
               images: {
                 edges: [
-                  {
-                    node: {
-                      id: 'gid://shopify/ProductImage/891003-1',
-                      url: '/pawora-video-poster-1.jpg',
-                      altText: 'PAWORA SmartBite Auto-Rolling Cat Toy Ball',
-                      width: 800,
-                      height: 800,
-                    },
-                  },
                   {
                     node: {
                       id: 'gid://shopify/ProductImage/891003-2',
@@ -723,6 +705,15 @@ export const STOREFRONT_PRODUCTS_RESPONSE: StorefrontProductsResponse = {
                       altText: 'Indoor cat alert and ready to pounce',
                       width: 900,
                       height: 900,
+                    },
+                  },
+                  {
+                    node: {
+                      id: 'gid://shopify/ProductImage/891003-1',
+                      url: '/pawora-video-poster-1.jpg',
+                      altText: 'PAWORA SmartBite Auto-Rolling Cat Toy Ball in action',
+                      width: 800,
+                      height: 800,
                     },
                   },
                 ],

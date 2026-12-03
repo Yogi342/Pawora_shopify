@@ -31,12 +31,16 @@ export function StickyAddToCartBar({
     const targetElement = targetRef.current;
     if (!targetElement) return;
 
+    const updateFromBounds = () => {
+      const rect = targetElement.getBoundingClientRect();
+      setIsVisible(rect.bottom < 0);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
-        // Show sticky bar only after the user scrolls past the main ATC button
         const scrolledPast =
-          !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
         setIsVisible(scrolledPast);
       },
       {
@@ -46,7 +50,13 @@ export function StickyAddToCartBar({
     );
 
     observer.observe(targetElement);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', updateFromBounds, { passive: true });
+    updateFromBounds();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateFromBounds);
+    };
   }, [targetRef, productTitle]);
 
   return (
